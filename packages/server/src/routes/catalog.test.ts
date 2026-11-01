@@ -230,7 +230,7 @@ describe('GET /api/catalog/spell/facets', () => {
       label: 'AI — Acquisition Incorporated',
       count: 4,
     });
-    expect(body).toMatchObject({ ritual: 2 });
+    expect(body).toMatchObject({ ritual: 3 });
   });
 });
 
