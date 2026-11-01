@@ -11,5 +11,23 @@
     "consumptionCondition": "Кровь расходуется, если из неё создаётся защитный круг.",
     "special": "Кровь Гуманоида, убитого за последние 24 часа."
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Показатель опасности",
+        "base": {
+          "dice": "5"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 5,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["materials: v0.1 scripts/spell-materials.mjs", "scaling: вручную, этап 3.5 — ПО"]
 }

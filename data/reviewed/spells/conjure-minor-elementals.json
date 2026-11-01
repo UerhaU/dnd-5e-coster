@@ -1,0 +1,110 @@
+{
+  "id": "spell:conjure-minor-elementals",
+  "dndsuId": 271,
+  "nameRu": "Призыв малых элементалей",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "ПО 2",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 6,
+              "value": {
+                "dice": "2"
+              }
+            },
+            {
+              "level": 8,
+              "value": {
+                "dice": "3"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "ПО 1",
+        "base": {
+          "dice": "2"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 6,
+              "value": {
+                "dice": "4"
+              }
+            },
+            {
+              "level": 8,
+              "value": {
+                "dice": "6"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "ПО 1/2",
+        "base": {
+          "dice": "4"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 6,
+              "value": {
+                "dice": "8"
+              }
+            },
+            {
+              "level": 8,
+              "value": {
+                "dice": "12"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "ПО 1/4",
+        "base": {
+          "dice": "8"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 6,
+              "value": {
+                "dice": "16"
+              }
+            },
+            {
+              "level": 8,
+              "value": {
+                "dice": "24"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — кратно по вариантам"]
+}

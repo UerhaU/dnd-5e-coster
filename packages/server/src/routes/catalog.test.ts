@@ -55,8 +55,8 @@ describe('GET /api/catalog/categories', () => {
   it('категории и число объектов', async () => {
     const body = categoriesResponseSchema.parse((await get('/api/catalog/categories')).body);
     expect(body.categories).toEqual([
-      { id: 'spell', nameRu: 'Заклинания', count: 22 },
-      { id: 'item', nameRu: 'Снаряжение', count: 61 },
+      { id: 'spell', nameRu: 'Заклинания', count: 41 },
+      { id: 'item', nameRu: 'Снаряжение', count: 68 },
       { id: 'race', nameRu: 'Расы', count: 19 },
       { id: 'skill', nameRu: 'Навыки', count: 18 },
       { id: 'language', nameRu: 'Языки', count: 65 },
@@ -76,27 +76,36 @@ describe('GET /api/catalog/spell — список', () => {
       (await get('/api/catalog/spell?pageSize=5&page=2')).body,
     );
 
-    expect(first).toMatchObject({ total: 22, page: 1, pageSize: 5 });
+    expect(first).toMatchObject({ total: 41, page: 1, pageSize: 5 });
     expect(first.items.map((item) => item.nameRu)).toEqual([
       'Адское возмездие',
       'Антипатия/симпатия',
+      'Божественное оружие',
       'Божественное слово',
-      'Власть над огнём',
-      'Власть над погодой',
+      'Быстрые друзья',
     ]);
-    expect(second.items[0]?.nameRu).toBe('Волшебная стрела Джима');
+    expect(second.items[0]?.nameRu).toBe('Вихрь искривления');
   });
 
   it('фильтры: уровень, школа, класс, источник, ритуал, концентрация', async () => {
     expect(await names('level=0')).toEqual([
       'Власть над огнём',
+      'Громовой клинок',
       'Иссушающий укол',
       'Кодировка мыслей',
+      'Мистический заряд',
+      'Огненный снаряд',
+      'Погребальный звон',
     ]);
     expect(await names('level=3&school=evocation')).toEqual(['Леомундова хижина', 'Огненный шар']);
-    expect(await names('ritual=true')).toEqual(['Леомундова хижина', 'Обнаружение магии']);
+    expect(await names('ritual=true')).toEqual([
+      'Леомундова хижина',
+      'Обнаружение магии',
+      'Почтовое животное',
+    ]);
     expect(await names('concentration=true&level=8')).toEqual(['Власть над погодой']);
     expect(await names('source=ai')).toEqual([
+      'Быстрые друзья',
       'Волшебная стрела Джима',
       'Подарок болтуна',
       'Сверкающая монета Джима',
@@ -173,7 +182,11 @@ describe('GET /api/catalog/spell — список', () => {
 describe('GET /api/catalog/spell?q= — поиск FTS5', () => {
   it('«огнен» находит Огненный шар и Огненные ладони, название важнее текста', async () => {
     const found = await names('q=огнен');
-    expect(found.slice(0, 2).sort()).toEqual(['Огненные ладони', 'Огненный шар']);
+    expect(found.slice(0, 3).sort()).toEqual([
+      'Огненные ладони',
+      'Огненный снаряд',
+      'Огненный шар',
+    ]);
   });
 
   it('«ё» = «е» в обе стороны, регистр не важен', async () => {
@@ -200,22 +213,22 @@ describe('GET /api/catalog/spell?q= — поиск FTS5', () => {
   it('знаки FTS5 в запросе не ломают поиск', async () => {
     const { status } = await get(`/api/catalog/spell?q=${encodeURIComponent('"огн* OR (')}`);
     expect(status).toBe(200);
-    expect(await names(`q=${encodeURIComponent('***')}`)).toHaveLength(22);
+    expect(await names(`q=${encodeURIComponent('***')}`)).toHaveLength(25);
   });
 });
 
 describe('GET /api/catalog/spell/facets', () => {
   it('значения фильтров с подписями и числом заклинаний', async () => {
     const body = spellFacetsResponseSchema.parse((await get('/api/catalog/spell/facets')).body);
-    expect(body.level[0]).toEqual({ value: 0, label: 'Заговор', count: 3 });
-    expect(body.school).toContainEqual({ value: 'evocation', label: 'Воплощение', count: 6 });
+    expect(body.level[0]).toEqual({ value: 0, label: 'Заговор', count: 7 });
+    expect(body.school).toContainEqual({ value: 'evocation', label: 'Воплощение', count: 14 });
     expect(body.class).toContainEqual(
       expect.objectContaining({ value: 'class:wizard', label: 'Волшебник' }),
     );
     expect(body.source).toContainEqual({
       value: 'ai',
       label: 'AI — Acquisition Incorporated',
-      count: 3,
+      count: 4,
     });
     expect(body).toMatchObject({ ritual: 2 });
   });

@@ -36,8 +36,27 @@
       }
     ]
   },
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Пул хитов",
+        "base": {
+          "dice": "6d10"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "2d10",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
   "provenance": [
     "rules: v0.1 scripts/spell-reviewed-rules.mjs",
-    "materials: v0.1 scripts/spell-materials.mjs"
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — пул хитов, не урон"
   ]
 }

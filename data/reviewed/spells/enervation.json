@@ -1,0 +1,27 @@
+{
+  "id": "spell:enervation",
+  "dndsuId": 486,
+  "nameRu": "Обессиливание",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "label": "Урон при провале",
+        "damageType": "necrotic",
+        "base": {
+          "dice": "4d8"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 6,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "scaling: вручную, этап 3.5 — две базы (успех и провал); рост записан на урон при провале, см. вопрос в отчёте"
+  ]
+}

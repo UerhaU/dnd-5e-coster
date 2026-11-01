@@ -15,5 +15,26 @@
       }
     ]
   },
-  "provenance": ["rules: v0.1 scripts/spell-reviewed-rules.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "projectiles",
+        "label": "Лучи",
+        "base": {
+          "dice": "3"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 3,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "rules: v0.1 scripts/spell-reviewed-rules.mjs",
+    "scaling: вручную, этап 3.5 — лучи"
+  ]
 }

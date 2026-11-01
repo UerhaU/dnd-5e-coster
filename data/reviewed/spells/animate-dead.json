@@ -28,5 +28,25 @@
       }
     ]
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "creatures",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "2",
+          "startLevel": 4,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — число нежити"
+  ]
 }

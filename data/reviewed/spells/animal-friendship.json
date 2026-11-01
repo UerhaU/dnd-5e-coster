@@ -9,5 +9,25 @@
     "unit": "piece",
     "consumption": "not_consumed"
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "targets",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — база целей"
+  ]
 }

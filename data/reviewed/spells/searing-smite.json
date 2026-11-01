@@ -1,0 +1,25 @@
+{
+  "id": "spell:searing-smite",
+  "dndsuId": 224,
+  "nameRu": "Палящая кара",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "label": "Урон при попадании",
+        "damageType": "fire",
+        "base": {
+          "dice": "1d6"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d6",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — растёт только первичный"]
+}

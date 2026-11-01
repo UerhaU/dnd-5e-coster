@@ -10,5 +10,91 @@
     "consumption": "consumed",
     "minimumValueCp": 2500
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Максимальная нагрузка",
+        "base": {
+          "dice": "4000",
+          "unit": "pound"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 4,
+              "value": {
+                "dice": "8000",
+                "unit": "pound"
+              }
+            },
+            {
+              "level": 6,
+              "value": {
+                "dice": "20000",
+                "unit": "pound"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Прибавка к Сл сдвига",
+        "base": {
+          "dice": "0"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 4,
+              "value": {
+                "dice": "5"
+              }
+            },
+            {
+              "level": 6,
+              "value": {
+                "dice": "10"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "1",
+          "unit": "hour"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 4,
+              "value": {
+                "dice": "24",
+                "unit": "hour"
+              }
+            },
+            {
+              "level": 6,
+              "value": {
+                "special": "until_dispelled"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — три значения"
+  ]
 }

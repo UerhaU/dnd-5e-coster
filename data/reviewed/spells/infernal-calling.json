@@ -10,5 +10,23 @@
     "consumption": "not_consumed",
     "minimumValueCp": 99900
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Показатель опасности",
+        "base": {
+          "dice": "6"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 6,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["materials: v0.1 scripts/spell-materials.mjs", "scaling: вручную, этап 3.5 — ПО"]
 }

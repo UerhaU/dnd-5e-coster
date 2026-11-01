@@ -32,9 +32,28 @@
     "unit": "piece",
     "consumption": "not_consumed"
   },
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Хиты",
+        "base": {
+          "dice": "5"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "5",
+          "startLevel": 3,
+          "step": 1
+        }
+      }
+    ]
+  },
   "provenance": [
     "rules: v0.1 scripts/spell-reviewed-rules.mjs",
     "targets: v0.1 scripts/spell-reviewed-rules.mjs",
-    "materials: v0.1 scripts/spell-materials.mjs"
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — хиты, не урон"
   ]
 }

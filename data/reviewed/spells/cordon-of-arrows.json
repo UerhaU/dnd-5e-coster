@@ -21,5 +21,25 @@
       }
     ]
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "projectiles",
+        "base": {
+          "dice": "4"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "2",
+          "startLevel": 3,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — боеприпасы"
+  ]
 }

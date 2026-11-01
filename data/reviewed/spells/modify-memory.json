@@ -1,0 +1,51 @@
+{
+  "id": "spell:modify-memory",
+  "dndsuId": 119,
+  "nameRu": "Изменение памяти",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Давность воспоминаний",
+        "base": {
+          "dice": "1",
+          "unit": "day"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 6,
+              "value": {
+                "dice": "7",
+                "unit": "day"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "30",
+                "unit": "day"
+              }
+            },
+            {
+              "level": 8,
+              "value": {
+                "dice": "1",
+                "unit": "year"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "special": "any_time"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — таблица"]
+}

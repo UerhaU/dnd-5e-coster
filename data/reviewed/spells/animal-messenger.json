@@ -9,5 +9,26 @@
     "unit": "piece",
     "consumption": "not_consumed"
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "24",
+          "unit": "hour"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "48",
+          "startLevel": 3,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — длительность"
+  ]
 }

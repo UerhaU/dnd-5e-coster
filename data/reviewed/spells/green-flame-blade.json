@@ -11,5 +11,76 @@
     "minimumValueCp": 10,
     "selector": "melee_weapon"
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "character_level",
+        "what": "damage",
+        "variant": "Рукопашная атака",
+        "damageType": "fire",
+        "base": {
+          "dice": "0"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "1d8"
+              }
+            },
+            {
+              "level": 11,
+              "value": {
+                "dice": "2d8"
+              }
+            },
+            {
+              "level": 17,
+              "value": {
+                "dice": "3d8"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "character_level",
+        "what": "damage",
+        "variant": "Второе существо",
+        "damageType": "fire",
+        "base": {
+          "dice": "SC"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "1d8+SC"
+              }
+            },
+            {
+              "level": 11,
+              "value": {
+                "dice": "2d8+SC"
+              }
+            },
+            {
+              "level": 17,
+              "value": {
+                "dice": "3d8+SC"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — два броска; у второго существа модификатор сохраняется при росте"
+  ]
 }

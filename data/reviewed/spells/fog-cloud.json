@@ -1,0 +1,25 @@
+{
+  "id": "spell:fog-cloud",
+  "dndsuId": 351,
+  "nameRu": "Туманное облако",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "area",
+        "label": "Радиус",
+        "base": {
+          "dice": "20",
+          "unit": "foot"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "20",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — радиус"]
+}

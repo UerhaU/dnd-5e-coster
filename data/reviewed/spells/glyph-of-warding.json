@@ -22,5 +22,41 @@
     ],
     "minimumGroupValueCp": 20000
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "variant": "Взрывная руна",
+        "base": {
+          "dice": "5d8"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 4,
+          "step": 1
+        }
+      },
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Уровень хранимого заклинания",
+        "variant": "Заклинательная руна",
+        "base": {
+          "dice": "3"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 4,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — два варианта"
+  ]
 }

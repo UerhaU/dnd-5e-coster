@@ -1,10 +1,24 @@
-import { spellDataSchema, textBlocksToPlain } from '@koster/shared';
+import {
+  SPELL_RULES_SCHEMA_VERSION,
+  spellDataSchema,
+  spellRulesSchema,
+  textBlocksToPlain,
+  type SpellData,
+  type SpellRules,
+  type SpellScaling,
+} from '@koster/shared';
 import { z } from 'zod';
 import type { SpellCache } from '../dndsu/spell-cache.ts';
 import type { ImportIssue } from '../report/issues.ts';
-import { applyReviewed, type ReviewedSpellSet } from '../reviewed/reviewed-spells.ts';
+import {
+  applyReviewed,
+  type ReviewedSpell,
+  type ReviewedSpellSet,
+} from '../reviewed/reviewed-spells.ts';
 import { SpellNormalizer } from '../spells/normalize-spell.ts';
 import { PageParseError, parseSpellPage } from '../spells/parse-page.ts';
+import { parseSpellScaling, type ScalingParseResult } from '../spells/parse-scaling.ts';
+import { compareScalingWithEffects, hasGrowthText } from '../spells/scaling-check.ts';
 import type { CatalogEntity } from './catalog-entity.ts';
 
 // Шаги parse → normalize → review → validate для заклинаний.
@@ -17,6 +31,46 @@ export interface CollectStats {
   collected: number;
   reviewedApplied: number;
   rulesVerified: number;
+  scaling: ScalingStats;
+}
+
+export interface ScalingStats {
+  /** Заклинаний с ростом, записанным разбором, вручную и (хотя бы частично) только текстом. */
+  parser: number;
+  manual: number;
+  textOnly: number;
+  /** Записей роста по видам, источникам и форме. */
+  byWhat: Record<string, number>;
+  bySource: Record<string, number>;
+  byGrowth: Record<string, number>;
+}
+
+function emptyScalingStats(): ScalingStats {
+  return { parser: 0, manual: 0, textOnly: 0, byWhat: {}, bySource: {}, byGrowth: {} };
+}
+
+function countScaling(stats: ScalingStats, scaling: SpellScaling): void {
+  stats[scaling.origin] += 1;
+  if (scaling.textOnly) {
+    stats.textOnly += 1;
+  }
+  for (const entry of scaling.entries) {
+    stats.byWhat[entry.what] = (stats.byWhat[entry.what] ?? 0) + 1;
+    stats.bySource[entry.source] = (stats.bySource[entry.source] ?? 0) + 1;
+    stats.byGrowth[entry.growth.kind] = (stats.byGrowth[entry.growth.kind] ?? 0) + 1;
+  }
+}
+
+/** Рост заклинания: ручная запись важнее разбора; текст о росте без записи — `unresolved`. */
+function resolveScaling(data: SpellData, review: ReviewedSpell | undefined): ScalingParseResult {
+  if (review?.scaling) {
+    return { kind: 'parsed', scaling: { origin: 'manual', ...review.scaling } };
+  }
+  const parsed = parseSpellScaling(data);
+  if (parsed.kind === 'none' && hasGrowthText(data)) {
+    return { kind: 'unresolved', reason: 'в тексте есть рост, разбор его не нашёл' };
+  }
+  return parsed;
 }
 
 export function collectSpells(
@@ -33,6 +87,7 @@ export function collectSpells(
     collected: 0,
     reviewedApplied: 0,
     rulesVerified: 0,
+    scaling: emptyScalingStats(),
   };
   const entities = new Map<string, CatalogEntity>();
   const usedReviewed = new Set<string>();
@@ -101,7 +156,7 @@ export function collectSpells(
       }
 
       const review = reviewed.byId.get(spell.id);
-      const { rules } = applyReviewed(spell, review, issues);
+      const { rules: verified } = applyReviewed(spell, review, issues);
       if (review) {
         usedReviewed.add(spell.id);
         stats.reviewedApplied += 1;
@@ -112,8 +167,48 @@ export function collectSpells(
         fail(`${spell.id}: данные не прошли схему spell/v1: ${z.prettifyError(valid.error)}`);
         continue;
       }
-      if (rules) {
+      if (verified) {
         stats.rulesVerified += 1;
+      }
+
+      const scaling = resolveScaling(valid.data, review);
+      if (scaling.kind === 'unresolved') {
+        issues.push({
+          severity: 'error',
+          entityId: spell.id,
+          dndsuId: card.siteId,
+          field: 'scaling',
+          message: `Рост не записан: ${scaling.reason}. Нужна запись в data/reviewed/spells/`,
+        });
+      }
+      const growth = scaling.kind === 'parsed' ? scaling.scaling : undefined;
+      if (growth) {
+        countScaling(stats.scaling, growth);
+      }
+      // Заклинание с одним только ростом остаётся parsed и display_only (бриф этапа 3.5).
+      const rules: SpellRules | null =
+        verified || growth
+          ? {
+              schemaVersion: SPELL_RULES_SCHEMA_VERSION,
+              effects: verified?.effects ?? [],
+              ...(growth ? { scaling: growth } : {}),
+            }
+          : null;
+      if (rules) {
+        const parsedRules = spellRulesSchema.safeParse(rules);
+        if (!parsedRules.success) {
+          fail(`${spell.id}: rules_json не прошёл схему: ${z.prettifyError(parsedRules.error)}`);
+          continue;
+        }
+        for (const problem of verified ? compareScalingWithEffects(rules, valid.data) : []) {
+          issues.push({
+            severity: 'error',
+            entityId: spell.id,
+            dndsuId: card.siteId,
+            field: 'scaling',
+            message: `Рост расходится с проверенным правилом: ${problem}`,
+          });
+        }
       }
 
       entities.set(spell.id, {
@@ -123,8 +218,8 @@ export function collectSpells(
         nameEn: spell.nameEn,
         aliases: [],
         edition: spell.edition,
-        reviewStatus: rules ? 'rules_verified' : 'parsed',
-        automation: rules ? 'assisted' : 'display_only',
+        reviewStatus: verified ? 'rules_verified' : 'parsed',
+        automation: verified ? 'assisted' : 'display_only',
         schemaVersion: valid.data.schemaVersion,
         data: valid.data,
         rules,

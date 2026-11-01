@@ -41,5 +41,37 @@
       }
     ]
   },
-  "provenance": ["rules: v0.1 scripts/spell-reviewed-rules.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Бонус к атаке и урону",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 4,
+              "value": {
+                "dice": "2"
+              }
+            },
+            {
+              "level": 6,
+              "value": {
+                "dice": "3"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "rules: v0.1 scripts/spell-reviewed-rules.mjs",
+    "scaling: вручную, этап 3.5 — таблица"
+  ]
 }

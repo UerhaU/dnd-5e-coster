@@ -302,7 +302,7 @@ describe('снаряжение в сборке (этап 2)', () => {
     expect(result.items).toMatchObject({ collected: 42, failed: 0 });
     read((catalog) => {
       // 42 строки статей и 19 «компонентов заклинания» (Р60).
-      expect(catalog.db.select().from(itemIndex).all()).toHaveLength(61);
+      expect(catalog.db.select().from(itemIndex).all()).toHaveLength(68);
       expect(catalog.db.select().from(itemIndexProperties).all().length).toBeGreaterThan(10);
       const links = catalog.db.select().from(contentLinks).all();
       expect(links).toContainEqual({
@@ -332,7 +332,7 @@ describe('снаряжение в сборке (этап 2)', () => {
 
   it('материальные компоненты: связи, itemId у листьев, «компонент заклинания» (Р60)', () => {
     const result = withItems();
-    expect(result.materials).toMatchObject({ components: 19, linkedSpells: 8 });
+    expect(result.materials).toMatchObject({ components: 26, linkedSpells: 14 });
     read((catalog) => {
       const links = catalog.db.select().from(contentLinks).all();
       expect(links).toContainEqual({
@@ -373,7 +373,7 @@ describe('снаряжение в сборке (этап 2)', () => {
     const again = withItems({ ledgerDir, now: new Date('2026-10-28T10:00:00Z') });
     expect(again.write).toMatchObject({ newRevisions: 0, catalogVersion: 1 });
     const lines = fs.readFileSync(path.join(ledgerDir, 'item.jsonl'), 'utf8').trim().split('\n');
-    expect(lines).toHaveLength(61);
+    expect(lines).toHaveLength(68);
     expect(lines.join('\n')).not.toContain('Стёганый');
   });
 });

@@ -41,5 +41,61 @@
       }
     ]
   },
-  "provenance": ["rules: v0.1 scripts/spell-reviewed-rules.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Бонус к атаке",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "2"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "3"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "damage",
+        "base": {
+          "dice": "1d4"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "2d4"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "3d4"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "rules: v0.1 scripts/spell-reviewed-rules.mjs",
+    "scaling: вручную, этап 3.5 — таблица"
+  ]
 }

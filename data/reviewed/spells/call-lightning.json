@@ -1,0 +1,24 @@
+{
+  "id": "spell:call-lightning",
+  "dndsuId": 272,
+  "nameRu": "Призыв молнии",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "damageType": "lightning",
+        "base": {
+          "dice": "3d10"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d10",
+          "startLevel": 4,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — в описании ещё прибавка от шторма"]
+}

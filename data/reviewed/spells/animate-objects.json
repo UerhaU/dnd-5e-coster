@@ -1,0 +1,23 @@
+{
+  "id": "spell:animate-objects",
+  "dndsuId": 364,
+  "nameRu": "Оживление вещей",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "creatures",
+        "base": {
+          "dice": "10"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "2",
+          "startLevel": 6,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — число предметов"]
+}

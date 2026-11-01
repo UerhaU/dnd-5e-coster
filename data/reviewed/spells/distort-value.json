@@ -1,0 +1,25 @@
+{
+  "id": "spell:distort-value",
+  "dndsuId": 2018,
+  "nameRu": "Искажение цены",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Максимальная длина предмета",
+        "base": {
+          "dice": "1",
+          "unit": "foot"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — длина предмета"]
+}

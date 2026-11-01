@@ -1,0 +1,41 @@
+{
+  "id": "spell:shadow-blade",
+  "dndsuId": 470,
+  "nameRu": "Теневой клинок",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "damageType": "psychic",
+        "base": {
+          "dice": "2d8"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 3,
+              "value": {
+                "dice": "3d8"
+              }
+            },
+            {
+              "level": 5,
+              "value": {
+                "dice": "4d8"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "5d8"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — таблица"]
+}

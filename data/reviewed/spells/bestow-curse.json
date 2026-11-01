@@ -1,0 +1,53 @@
+{
+  "id": "spell:bestow-curse",
+  "dndsuId": 285,
+  "nameRu": "Проклятие",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "1",
+          "unit": "minute"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 4,
+              "value": {
+                "dice": "10",
+                "unit": "minute"
+              }
+            },
+            {
+              "level": 5,
+              "value": {
+                "dice": "8",
+                "unit": "hour",
+                "noConcentration": true
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "24",
+                "unit": "hour",
+                "noConcentration": true
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "special": "until_dispelled",
+                "noConcentration": true
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — таблица длительности"]
+}

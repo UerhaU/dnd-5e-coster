@@ -1,0 +1,39 @@
+{
+  "id": "spell:catapult",
+  "dndsuId": 386,
+  "nameRu": "Катапульта",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Максимальный вес предмета",
+        "base": {
+          "dice": "5",
+          "unit": "pound"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "5",
+          "startLevel": 2,
+          "step": 1
+        }
+      },
+      {
+        "source": "slot",
+        "what": "damage",
+        "damageType": "bludgeoning",
+        "base": {
+          "dice": "3d8"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — два значения"]
+}

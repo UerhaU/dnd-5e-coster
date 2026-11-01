@@ -1,0 +1,24 @@
+{
+  "id": "spell:bones-of-the-earth",
+  "dndsuId": 387,
+  "nameRu": "Кости земли",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Столбы",
+        "base": {
+          "dice": "6"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "2",
+          "startLevel": 7,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — число столбов"]
+}

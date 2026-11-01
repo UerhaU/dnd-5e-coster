@@ -1,0 +1,44 @@
+{
+  "id": "spell:dominate-beast",
+  "dndsuId": 239,
+  "nameRu": "Подчинение зверя",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "1",
+          "unit": "minute"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "10",
+                "unit": "minute"
+              }
+            },
+            {
+              "level": 6,
+              "value": {
+                "dice": "1",
+                "unit": "hour"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "8",
+                "unit": "hour"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — таблица длительности"]
+}

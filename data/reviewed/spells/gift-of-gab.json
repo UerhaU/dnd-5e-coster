@@ -7,9 +7,34 @@
       "verbal": true,
       "somatic": true,
       "material": null,
-      "royalty": { "text": "2 зм", "costCp": 200 }
+      "royalty": {
+        "text": "2 зм",
+        "costCp": 200
+      }
     },
     "reason": "На DnD.su «М (А 2 зм)»: это компонент А (гонорар) за 2 зм, материального компонента нет. Подтвердил автор, как в v0.1."
   },
-  "provenance": ["fixes: решение автора по сверке с v0.1, этап 1"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Стоимость (обычно)",
+        "base": {
+          "dice": "2",
+          "unit": "gp"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 3,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "fixes: решение автора по сверке с v0.1, этап 1",
+    "scaling: вручную, этап 3.5 — стоимость в описании, блока нет"
+  ]
 }

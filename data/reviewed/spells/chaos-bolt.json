@@ -1,0 +1,26 @@
+{
+  "id": "spell:chaos-bolt",
+  "dndsuId": 464,
+  "nameRu": "Снаряд хаоса",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "label": "Кость к6 (ещё 2к8 без роста)",
+        "base": {
+          "dice": "1d6"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d6",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "scaling: вручную, этап 3.5 — база 2к8 + 1к6 не складывается в одну формулу; растёт только к6"
+  ]
+}

@@ -4,6 +4,7 @@ import {
   entityIdSchema,
   materialLeaves,
   materialNodeSchema,
+  reviewedSpellScalingSchema,
   spellComponentsSchema,
   spellRulesSchema,
   type SpellRules,
@@ -22,6 +23,8 @@ export const reviewedSpellSchema = z.strictObject({
   nameRu: z.string().min(1),
   /** Проверенная механика → rules_json, review_status: rules_verified. */
   rules: spellRulesSchema.optional(),
+  /** Рост, записанный вручную: заменяет разбор текста → rules_json.scaling, статус не меняет. */
+  scaling: reviewedSpellScalingSchema.optional(),
   /** Состав материального компонента → data_json.components.material.recipe. */
   materials: materialNodeSchema.optional(),
   /** Число целей → data_json.targets. */

@@ -11,5 +11,14 @@
     "minimumValueCp": 150000,
     "special": "Надет на голову перед накладыванием."
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [],
+    "textOnly": {
+      "reason": "Предел показателя опасности равен уровню персонажа: это условие выбора облика, а не значение с базой"
+    }
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — блока нет, предел в описании"
+  ]
 }

@@ -28,5 +28,43 @@
       }
     ]
   },
-  "provenance": ["rules: v0.1 scripts/spell-reviewed-rules.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "character_level",
+        "what": "projectiles",
+        "label": "Лучи",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "2"
+              }
+            },
+            {
+              "level": 11,
+              "value": {
+                "dice": "3"
+              }
+            },
+            {
+              "level": 17,
+              "value": {
+                "dice": "4"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "rules: v0.1 scripts/spell-reviewed-rules.mjs",
+    "scaling: вручную, этап 3.5 — лучи от уровня персонажа"
+  ]
 }

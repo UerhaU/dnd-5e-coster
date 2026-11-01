@@ -1,0 +1,23 @@
+{
+  "id": "spell:heal",
+  "dndsuId": 250,
+  "nameRu": "Полное исцеление",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "healing",
+        "base": {
+          "dice": "70"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "10",
+          "startLevel": 7,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — число без кости"]
+}

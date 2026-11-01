@@ -335,6 +335,41 @@ test('справочник: заклинания жреца — огненный
   await expect(fireball).toContainText('через подкласс: Домен света');
 });
 
+// Сценарий этапа 3.5: строка с ростом под текстом заклинания — от ячейки и от уровня персонажа.
+test('справочник: рост заклинания числами в карточке', async () => {
+  const { window } = running;
+  const openSpell = async (query: string, name: string) => {
+    await window.getByRole('link', { name: 'Справочник' }).click();
+    await window.getByRole('link', { name: /Заклинания/ }).click();
+    await window.getByRole('searchbox', { name: 'Поиск заклинаний' }).fill(query);
+    await window
+      .getByRole('list', { name: 'Результаты поиска' })
+      .getByRole('link', { name })
+      .click();
+    await expect(window.getByRole('heading', { level: 1, name })).toBeVisible();
+  };
+
+  await openSpell('огненный шар', 'Огненный шар');
+  await expect(window.getByTestId('spell-scaling')).toHaveText(
+    'Урон: ячейка 4: 9к6, ячейка 5: 10к6, ячейка 6: 11к6, ячейка 7: 12к6, ячейка 8: 13к6, ячейка 9: 14к6',
+  );
+
+  await openSpell('огненный снаряд', 'Огненный снаряд');
+  await expect(window.getByTestId('spell-scaling')).toHaveText(
+    'Урон: уровень 5: 2к10, уровень 11: 3к10, уровень 17: 4к10',
+  );
+
+  await openSpell('сглаз', 'Сглаз');
+  await expect(window.getByTestId('spell-scaling')).toHaveText(
+    'Длительность: ячейка 3: 8 ч., ячейка 5: 24 ч.',
+  );
+
+  // Без роста и «только текст» — строки нет.
+  await openSpell('падение перышком', 'Падение пёрышком');
+  await expect(window.getByRole('heading', { level: 1, name: 'Падение пёрышком' })).toBeVisible();
+  await expect(window.getByTestId('spell-scaling')).toHaveCount(0);
+});
+
 test('программа пишет только в data/ рядом с Koster.exe', async () => {
   const data = path.join(running.folder, 'data');
   expect(fs.existsSync(data)).toBe(true);

@@ -1,0 +1,40 @@
+{
+  "id": "spell:storm-sphere",
+  "dndsuId": 411,
+  "nameRu": "Сфера бури",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "variant": "Внутри сферы",
+        "damageType": "bludgeoning",
+        "base": {
+          "dice": "2d6"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d6",
+          "startLevel": 5,
+          "step": 1
+        }
+      },
+      {
+        "source": "slot",
+        "what": "damage",
+        "variant": "Молния",
+        "damageType": "lightning",
+        "base": {
+          "dice": "4d6"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d6",
+          "startLevel": 5,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — два броска"]
+}

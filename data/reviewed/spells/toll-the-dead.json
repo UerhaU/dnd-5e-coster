@@ -29,5 +29,76 @@
       }
     ]
   },
-  "provenance": ["rules: v0.1 scripts/spell-reviewed-rules.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "character_level",
+        "what": "damage",
+        "variant": "Цель с полными хитами",
+        "damageType": "necrotic",
+        "base": {
+          "dice": "1d8"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "2d8"
+              }
+            },
+            {
+              "level": 11,
+              "value": {
+                "dice": "3d8"
+              }
+            },
+            {
+              "level": 17,
+              "value": {
+                "dice": "4d8"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "character_level",
+        "what": "damage",
+        "variant": "У цели недостаёт хитов",
+        "damageType": "necrotic",
+        "base": {
+          "dice": "1d12"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "2d12"
+              }
+            },
+            {
+              "level": 11,
+              "value": {
+                "dice": "3d12"
+              }
+            },
+            {
+              "level": 17,
+              "value": {
+                "dice": "4d12"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "rules: v0.1 scripts/spell-reviewed-rules.mjs",
+    "scaling: вручную, этап 3.5 — две кости"
+  ]
 }

@@ -1,0 +1,25 @@
+{
+  "id": "spell:hail-of-thorns",
+  "dndsuId": 50,
+  "nameRu": "Град шипов",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "damageType": "piercing",
+        "base": {
+          "dice": "1d10"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d10",
+          "startLevel": 2,
+          "step": 1,
+          "max": "6d10"
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — предел роста"]
+}

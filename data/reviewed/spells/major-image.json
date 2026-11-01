@@ -9,5 +9,32 @@
     "unit": "piece",
     "consumption": "not_consumed"
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "10",
+          "unit": "minute"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 6,
+              "value": {
+                "special": "until_dispelled",
+                "noConcentration": true
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — замена длительности"
+  ]
 }

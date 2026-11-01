@@ -1,0 +1,36 @@
+{
+  "id": "spell:geas",
+  "dndsuId": 189,
+  "nameRu": "Обет",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "30",
+          "unit": "day"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 7,
+              "value": {
+                "dice": "1",
+                "unit": "year"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "special": "until_dispelled"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — таблица длительности"]
+}

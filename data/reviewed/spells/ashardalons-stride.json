@@ -1,0 +1,39 @@
+{
+  "id": "spell:ashardalons-stride",
+  "dndsuId": 3813,
+  "nameRu": "Ашардалонова поступь",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Прибавка к скорости",
+        "base": {
+          "dice": "20",
+          "unit": "foot"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "5",
+          "startLevel": 4,
+          "step": 1
+        }
+      },
+      {
+        "source": "slot",
+        "what": "damage",
+        "damageType": "fire",
+        "base": {
+          "dice": "1d6"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d6",
+          "startLevel": 4,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — два значения"]
+}

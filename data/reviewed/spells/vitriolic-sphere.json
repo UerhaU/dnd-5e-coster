@@ -9,5 +9,27 @@
     "unit": "drop",
     "consumption": "not_consumed"
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "label": "Первичный урон",
+        "damageType": "acid",
+        "base": {
+          "dice": "10d4"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "2d4",
+          "startLevel": 5,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — растёт только первичный"
+  ]
 }

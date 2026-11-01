@@ -33,6 +33,7 @@ export function summaryLines(result: BuildResult): string[] {
     `Новых ревизий: ${write.newRevisions}, всего ревизий: ${write.revisionsTotal}, восстановлено по журналу: ${write.restoredFromLedger}`,
     `Нет страницы в кэше: ${collect.missingPages}; ошибок разбора: ${collect.failed}; пропущено: ${collect.skipped}`,
     `Ручных исправлений применено: ${collect.reviewedApplied}; проверенных правил: ${collect.rulesVerified}`,
+    `Рост заклинаний: разбор ${collect.scaling.parser}, вручную ${collect.scaling.manual}, с «только текст» ${collect.scaling.textOnly}; записей по видам: ${JSON.stringify(collect.scaling.byWhat)}, по источникам: ${JSON.stringify(collect.scaling.bySource)}, по форме: ${JSON.stringify(collect.scaling.byGrowth)}`,
     ...(items
       ? [
           `Снаряжение: статей ${items.pages} (нет в кэше ${items.missingPages}, не разобрано ${items.failedPages}); предметов ${items.collected}, с механикой ${items.withRules}, не попало ${items.failed}`,

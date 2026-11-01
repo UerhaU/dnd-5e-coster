@@ -1,0 +1,23 @@
+{
+  "id": "spell:tiny-servant",
+  "dndsuId": 474,
+  "nameRu": "Крошечный слуга",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "creatures",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "2",
+          "startLevel": 4,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — объекты"]
+}

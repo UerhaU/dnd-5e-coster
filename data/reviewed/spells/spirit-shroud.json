@@ -1,0 +1,25 @@
+{
+  "id": "spell:spirit-shroud",
+  "dndsuId": 3051,
+  "nameRu": "Покров духа",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "base": {
+          "dice": "1d8"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 5,
+          "step": 2
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "scaling: вручную, этап 3.5 — на сайте начало роста — ячейка 4, по шагу в два уровня первая прибавка на ячейке 5"
+  ]
+}

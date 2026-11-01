@@ -34,8 +34,27 @@
       }
     ]
   },
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Временные хиты",
+        "base": {
+          "dice": "1d4+4"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "5",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
   "provenance": [
     "rules: v0.1 scripts/spell-reviewed-rules.mjs",
-    "materials: v0.1 scripts/spell-materials.mjs"
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — временные хиты"
   ]
 }

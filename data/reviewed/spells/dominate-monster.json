@@ -1,0 +1,30 @@
+{
+  "id": "spell:dominate-monster",
+  "dndsuId": 241,
+  "nameRu": "Подчинение чудовища",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "1",
+          "unit": "hour"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 9,
+              "value": {
+                "dice": "8",
+                "unit": "hour"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — таблица длительности"]
+}

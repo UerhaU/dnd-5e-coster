@@ -74,8 +74,8 @@ describe('GET /api/catalog/item — список', () => {
     expect(await list(query)).toMatchObject({ items: [], total: 0 });
 
     const components = await list('kind=spell_component&pageSize=100');
-    expect(components.total).toBe(19);
-    expect(components.items).toHaveLength(19);
+    expect(components.total).toBe(26);
+    expect(components.items).toHaveLength(26);
     expect(components.items.every((item) => item.kind === 'spell_component')).toBe(true);
     const filtered = await list(`kind=spell_component&${query}`);
     expect(filtered.total).toBe(1);
@@ -151,7 +151,7 @@ describe('GET /api/catalog/item/facets', () => {
     expect(facets.kind).toContainEqual({
       value: 'spell_component',
       label: 'Компонент заклинания',
-      count: 19,
+      count: 26,
     });
     expect(facets.property).toContainEqual({
       value: 'versatile',

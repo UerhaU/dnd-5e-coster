@@ -1,0 +1,23 @@
+{
+  "id": "spell:charm-monster",
+  "dndsuId": 479,
+  "nameRu": "Очарование чудовища",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "targets",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 5,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — база целей"]
+}

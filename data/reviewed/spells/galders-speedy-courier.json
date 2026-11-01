@@ -22,5 +22,14 @@
     ],
     "minimumGroupValueCp": 2500
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [],
+    "textOnly": {
+      "reason": "На ячейке 8 меняется возможность (доставка на другой план), числа нет"
+    }
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — качественное изменение"
+  ]
 }

@@ -14,4 +14,5 @@ export * from './race-rules.ts';
 export * from './reference.ts';
 export * from './spell.ts';
 export * from './spell-rules.ts';
+export * from './spell-scaling.ts';
 export * from './text-blocks.ts';

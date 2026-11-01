@@ -47,5 +47,27 @@
       }
     ]
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "area",
+        "label": "Ребро куба",
+        "base": {
+          "dice": "100",
+          "unit": "foot"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "100",
+          "startLevel": 5,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — ребро куба"
+  ]
 }

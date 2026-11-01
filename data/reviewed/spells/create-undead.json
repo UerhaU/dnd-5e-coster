@@ -30,5 +30,87 @@
       }
     ]
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "Упыри",
+        "base": {
+          "dice": "3"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 7,
+              "value": {
+                "dice": "4"
+              }
+            },
+            {
+              "level": 8,
+              "value": {
+                "dice": "5"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "dice": "6"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "Вурдалаки или умертвия",
+        "base": {
+          "dice": "0"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 8,
+              "value": {
+                "dice": "2"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "dice": "3"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "Мумии",
+        "base": {
+          "dice": "0"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 9,
+              "value": {
+                "dice": "2"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — таблица по вариантам"
+  ]
 }

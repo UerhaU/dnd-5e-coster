@@ -28,5 +28,43 @@
       }
     ]
   },
-  "provenance": ["rules: v0.1 scripts/spell-reviewed-rules.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "character_level",
+        "what": "damage",
+        "damageType": "psychic",
+        "base": {
+          "dice": "1d6"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "2d6"
+              }
+            },
+            {
+              "level": 11,
+              "value": {
+                "dice": "3d6"
+              }
+            },
+            {
+              "level": 17,
+              "value": {
+                "dice": "4d6"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "rules: v0.1 scripts/spell-reviewed-rules.mjs",
+    "scaling: вручную, этап 3.5 — в описании ещё штраф 1к4"
+  ]
 }

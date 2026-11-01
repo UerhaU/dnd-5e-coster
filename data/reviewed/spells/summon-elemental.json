@@ -11,5 +11,14 @@
     "minimumValueCp": 40000,
     "special": "Содержит воздух, гальку, пепел и воду."
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [],
+    "textOnly": {
+      "reason": "Рост записан в блоке статистики призываемого существа; блока нет ни в описании, ни в каталоге (бестиарий — позже)"
+    }
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — блок статистики"
+  ]
 }

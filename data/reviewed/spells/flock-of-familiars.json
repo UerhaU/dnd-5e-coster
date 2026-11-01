@@ -1,0 +1,23 @@
+{
+  "id": "spell:flock-of-familiars",
+  "dndsuId": 3847,
+  "nameRu": "Стая фамильяров",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "creatures",
+        "base": {
+          "dice": "3"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 3,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — фамильяры"]
+}

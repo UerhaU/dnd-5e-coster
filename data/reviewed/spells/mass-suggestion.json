@@ -33,5 +33,45 @@
       }
     ]
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "24",
+          "unit": "hour"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 7,
+              "value": {
+                "dice": "10",
+                "unit": "day"
+              }
+            },
+            {
+              "level": 8,
+              "value": {
+                "dice": "30",
+                "unit": "day"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "special": "year_and_day"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — таблица длительности"
+  ]
 }

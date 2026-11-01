@@ -15,5 +15,39 @@
       }
     ]
   },
-  "provenance": ["rules: v0.1 scripts/spell-reviewed-rules.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "duration",
+        "base": {
+          "dice": "1",
+          "unit": "hour"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 3,
+              "value": {
+                "dice": "8",
+                "unit": "hour"
+              }
+            },
+            {
+              "level": 5,
+              "value": {
+                "dice": "24",
+                "unit": "hour"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "rules: v0.1 scripts/spell-reviewed-rules.mjs",
+    "scaling: вручную, этап 3.5 — таблица длительности"
+  ]
 }

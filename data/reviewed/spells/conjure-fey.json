@@ -1,0 +1,24 @@
+{
+  "id": "spell:conjure-fey",
+  "dndsuId": 274,
+  "nameRu": "Призыв феи",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Показатель опасности",
+        "base": {
+          "dice": "6"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 7,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — ПО"]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "spell:counterspell",
+  "dndsuId": 132,
+  "nameRu": "Контрзаклинание",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Автоматически до уровня заклинания",
+        "base": {
+          "dice": "3"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1",
+          "startLevel": 4,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — порог равен уровню ячейки"]
+}

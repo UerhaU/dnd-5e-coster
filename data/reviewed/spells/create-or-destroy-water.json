@@ -23,5 +23,42 @@
       }
     ]
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Вода",
+        "base": {
+          "dice": "10",
+          "unit": "gallon"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "10",
+          "startLevel": 2,
+          "step": 1
+        }
+      },
+      {
+        "source": "slot",
+        "what": "area",
+        "label": "Ребро куба",
+        "base": {
+          "dice": "30",
+          "unit": "foot"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "5",
+          "startLevel": 2,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — два значения"
+  ]
 }

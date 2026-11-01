@@ -1,4 +1,4 @@
-import type { SpellEntityResponse } from '@koster/shared';
+import { formatScaling, type SpellEntityResponse } from '@koster/shared';
 import { Link } from 'react-router';
 import {
   classesText,
@@ -34,6 +34,8 @@ export function SpellCardBody({ card }: { card: SpellEntityResponse }) {
     a.nameRu.localeCompare(b.nameRu, 'ru'),
   );
   const subclassLinks = linksOf(card, 'spell_subclass', 'to');
+  // Рост числами (этап 3.5): только показ, стиль задаст Д1.
+  const scalingLines = card.rules?.scaling ? formatScaling(card.rules.scaling) : [];
 
   return (
     <article aria-labelledby="spell-name">
@@ -123,8 +125,18 @@ export function SpellCardBody({ card }: { card: SpellEntityResponse }) {
           <TextBlocks blocks={data.higherLevels} />
         </>
       )}
+      {scalingLines.length > 0 && (
+        <p className="muted" data-testid="spell-scaling">
+          {scalingLines.map((line, index) => (
+            <span key={line}>
+              {index > 0 && <br />}
+              {line}
+            </span>
+          ))}
+        </p>
+      )}
 
-      {card.rules && (
+      {card.rules && card.rules.effects.length > 0 && (
         <p className="muted">
           Механика проверена вручную: эффектов {card.rules.effects.length}. Применение — на
           следующих этапах.

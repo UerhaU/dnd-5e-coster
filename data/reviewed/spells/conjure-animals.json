@@ -1,0 +1,134 @@
+{
+  "id": "spell:conjure-animals",
+  "dndsuId": 267,
+  "nameRu": "Призыв животных",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "ПО 2",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "2"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "3"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "dice": "4"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "ПО 1",
+        "base": {
+          "dice": "2"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "4"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "6"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "dice": "8"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "ПО 1/2",
+        "base": {
+          "dice": "4"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "8"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "12"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "dice": "16"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "ПО 1/4",
+        "base": {
+          "dice": "8"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 5,
+              "value": {
+                "dice": "16"
+              }
+            },
+            {
+              "level": 7,
+              "value": {
+                "dice": "24"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "dice": "32"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — кратно по вариантам"]
+}

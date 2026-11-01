@@ -1,0 +1,34 @@
+{
+  "id": "spell:etherealness",
+  "dndsuId": 64,
+  "nameRu": "Эфирность",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "targets",
+        "base": {
+          "dice": "1"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 8,
+              "value": {
+                "dice": "3"
+              }
+            },
+            {
+              "level": 9,
+              "value": {
+                "dice": "6"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — три цели за уровень, не прибавка к одной"]
+}

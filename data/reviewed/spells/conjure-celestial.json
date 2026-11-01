@@ -1,0 +1,29 @@
+{
+  "id": "spell:conjure-celestial",
+  "dndsuId": 273,
+  "nameRu": "Призыв небожителя",
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "other",
+        "label": "Показатель опасности",
+        "base": {
+          "dice": "4"
+        },
+        "growth": {
+          "kind": "table",
+          "rows": [
+            {
+              "level": 9,
+              "value": {
+                "dice": "5"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "provenance": ["scaling: вручную, этап 3.5 — замена"]
+}

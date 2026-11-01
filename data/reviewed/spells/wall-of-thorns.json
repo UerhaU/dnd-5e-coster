@@ -9,5 +9,42 @@
     "unit": "handful",
     "consumption": "not_consumed"
   },
-  "provenance": ["materials: v0.1 scripts/spell-materials.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "variant": "Колющий",
+        "damageType": "piercing",
+        "base": {
+          "dice": "7d8"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 7,
+          "step": 1
+        }
+      },
+      {
+        "source": "slot",
+        "what": "damage",
+        "variant": "Рубящий",
+        "damageType": "slashing",
+        "base": {
+          "dice": "7d8"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 7,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "materials: v0.1 scripts/spell-materials.mjs",
+    "scaling: вручную, этап 3.5 — два вида урона"
+  ]
 }

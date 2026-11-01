@@ -16,5 +16,26 @@
       }
     ]
   },
-  "provenance": ["rules: v0.1 scripts/spell-reviewed-rules.mjs"]
+  "scaling": {
+    "entries": [
+      {
+        "source": "slot",
+        "what": "damage",
+        "damageType": "force",
+        "base": {
+          "dice": "1d8+SC"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 4,
+          "step": 2
+        }
+      }
+    ]
+  },
+  "provenance": [
+    "rules: v0.1 scripts/spell-reviewed-rules.mjs",
+    "scaling: вручную, этап 3.5 — на сайте начало роста — ячейка 3, по шагу в два уровня первая прибавка на ячейке 4 (так и в проверенном правиле)"
+  ]
 }
