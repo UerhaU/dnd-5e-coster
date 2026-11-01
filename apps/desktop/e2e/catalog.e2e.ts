@@ -339,32 +339,36 @@ test('справочник: заклинания жреца — огненный
 test('справочник: рост заклинания числами в карточке', async () => {
   const { window } = running;
   const openSpell = async (query: string, name: string) => {
-    await window.getByRole('link', { name: 'Справочник' }).click();
-    await window.getByRole('link', { name: /Заклинания/ }).click();
     await window.getByRole('searchbox', { name: 'Поиск заклинаний' }).fill(query);
     await window
       .getByRole('list', { name: 'Результаты поиска' })
-      .getByRole('link', { name })
+      .getByRole('link', { name: new RegExp(`^${name}`) })
       .click();
     await expect(window.getByRole('heading', { level: 1, name })).toBeVisible();
   };
+  const backToList = () => window.getByRole('link', { name: 'Все заклинания' }).click();
 
+  await window.getByRole('link', { name: 'Справочник' }).click();
+  await window.getByRole('link', { name: /Заклинания/ }).click();
   await openSpell('огненный шар', 'Огненный шар');
   await expect(window.getByTestId('spell-scaling')).toHaveText(
     'Урон: ячейка 4: 9к6, ячейка 5: 10к6, ячейка 6: 11к6, ячейка 7: 12к6, ячейка 8: 13к6, ячейка 9: 14к6',
   );
 
+  await backToList();
   await openSpell('огненный снаряд', 'Огненный снаряд');
   await expect(window.getByTestId('spell-scaling')).toHaveText(
     'Урон: уровень 5: 2к10, уровень 11: 3к10, уровень 17: 4к10',
   );
 
+  await backToList();
   await openSpell('сглаз', 'Сглаз');
   await expect(window.getByTestId('spell-scaling')).toHaveText(
     'Длительность: ячейка 3: 8 ч., ячейка 5: 24 ч.',
   );
 
-  // Без роста и «только текст» — строки нет.
+  // Без роста — строки нет.
+  await backToList();
   await openSpell('падение перышком', 'Падение пёрышком');
   await expect(window.getByRole('heading', { level: 1, name: 'Падение пёрышком' })).toBeVisible();
   await expect(window.getByTestId('spell-scaling')).toHaveCount(0);
