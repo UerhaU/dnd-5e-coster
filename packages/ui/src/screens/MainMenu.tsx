@@ -3,11 +3,11 @@ import { Link } from 'react-router';
 import { useApi } from '../api/api-context';
 import { describeHealth } from '../health-status';
 
-// Главное меню (Р33). На этапе 1 работает только «Справочник»,
+// Главное меню (Р33). Работают «Мои персонажи» (этап 4.1) и «Справочник»,
 // остальные пункты видны, но неактивны.
 const ITEMS: { label: string; to?: string }[] = [
   { label: 'Подключиться к игре' },
-  { label: 'Мои персонажи' },
+  { label: 'Мои персонажи', to: '/characters' },
   { label: 'Мои кампании' },
   { label: 'Справочник', to: '/reference' },
   { label: 'Хоумбрю' },

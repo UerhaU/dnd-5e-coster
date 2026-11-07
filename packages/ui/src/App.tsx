@@ -3,6 +3,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router';
 import { ApiProvider } from './api/api-context';
+import { CharacterList } from './screens/CharacterList';
+import { CharacterSheet } from './screens/CharacterSheet';
 import { EntityCard } from './screens/EntityCard';
 import { ItemList } from './screens/ItemList';
 import { RaceList } from './screens/RaceList';
@@ -32,6 +34,8 @@ const router = createHashRouter([
     element: <ReferenceList key={category} category={category} />,
   })),
   { path: '/reference/entity/:id', element: <EntityCard /> },
+  { path: '/characters', element: <CharacterList /> },
+  { path: '/characters/:id', element: <CharacterSheet /> },
 ]);
 
 /** Приложение: общий клиент API, TanStack Query и роутер. Временная тема (Р14). */

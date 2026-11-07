@@ -7,6 +7,8 @@ import {
   prepareDataFolders,
   resolveCatalogFile,
   resolvePortablePaths,
+  resolveUserMigrationsFolder,
+  userDbFiles,
 } from './paths';
 
 describe('resolvePortablePaths', () => {
@@ -99,5 +101,30 @@ describe('prepareDataFolders', () => {
 
     expect(() => prepareDataFolders(paths)).toThrow(DataFolderError);
     expect(() => prepareDataFolders(paths)).toThrow(/не может сохранять данные/);
+  });
+});
+
+describe('user.db', () => {
+  it('в собранной программе миграции — в resources/migrations/user, база — в data/', () => {
+    const input = {
+      isPackaged: true,
+      exePath: 'D:\\Koster\\Koster.exe',
+      appPath: 'D:\\Koster\\resources\\app.asar',
+    };
+    expect(resolveUserMigrationsFolder(input)).toBe(
+      path.join('D:\\Koster', 'resources', 'migrations', 'user'),
+    );
+    const files = userDbFiles(resolvePortablePaths(input));
+    expect(files.file).toBe(path.join('D:\\Koster', 'data', 'user.db'));
+    expect(files.backupDir).toBe(path.join('D:\\Koster', 'data', 'backups'));
+  });
+
+  it('в разработке миграции — из packages/db/drizzle/user', () => {
+    const folder = resolveUserMigrationsFolder({
+      isPackaged: false,
+      exePath: 'D:\\repo\\electron.exe',
+      appPath: 'D:\\repo\\apps\\desktop',
+    });
+    expect(folder).toBe(path.resolve('D:\\repo', 'packages', 'db', 'drizzle', 'user'));
   });
 });

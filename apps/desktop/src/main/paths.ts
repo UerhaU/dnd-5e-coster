@@ -46,6 +46,21 @@ export function resolveCatalogFile(input: PathsInput): string {
   return path.join(resources, 'catalog.db');
 }
 
+/**
+ * Миграции user.db (раздел 5.6): в собранной программе — `resources/migrations/user`
+ * (electron-builder копирует их из packages/db/drizzle/user), в разработке — из пакета.
+ */
+export function resolveUserMigrationsFolder(input: PathsInput): string {
+  return input.isPackaged
+    ? path.join(path.dirname(input.appPath), 'migrations', 'user')
+    : path.resolve(input.appPath, '..', '..', 'packages', 'db', 'drizzle', 'user');
+}
+
+/** Файл user.db и папка бэкапов — в `data/` (раздел 4.2). */
+export function userDbFiles(paths: PortablePaths): { file: string; backupDir: string } {
+  return { file: path.join(paths.data, 'user.db'), backupDir: path.join(paths.data, 'backups') };
+}
+
 export class DataFolderError extends Error {
   readonly folder: string;
   readonly reason: unknown;

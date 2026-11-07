@@ -19,6 +19,9 @@ files:
 extraResources:
   - from: resources/catalog.db
     to: catalog.db
+  # Миграции user.db применяются при запуске программы (раздел 5.6).
+  - from: ../../packages/db/drizzle/user
+    to: migrations/user
 extraFiles:
   - from: resources/README.txt
     to: README.txt

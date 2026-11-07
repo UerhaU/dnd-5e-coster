@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@koster/rules": "2.0.0-alpha.0",
     "@koster/shared": "2.0.0-alpha.0",
     "@tanstack/react-query": "~5.104.2",
     "react": "^19.3.1",

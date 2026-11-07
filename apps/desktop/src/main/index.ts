@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { openUserDb } from '@koster/db';
 import { createServer, listenLocal } from '@koster/server';
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import { IPC_GET_SERVER_URL } from '../shared/ipc';
@@ -10,6 +11,8 @@ import {
   prepareDataFolders,
   resolveCatalogFile,
   resolvePortablePaths,
+  resolveUserMigrationsFolder,
+  userDbFiles,
   type PathsInput,
   type PortablePaths,
 } from './paths';
@@ -59,11 +62,21 @@ async function start(paths: PortablePaths, log: (message: string) => void): Prom
 
   const catalog = openProgramCatalog(resolveCatalogFile(pathsInput()), app.isPackaged, log);
 
+  // user.db: миграции при запуске, перед миграцией — бэкап (раздел 5.6).
+  const userFiles = userDbFiles(paths);
+  const user = openUserDb(userFiles.file, {
+    backupDir: userFiles.backupDir,
+    migrationsFolder: resolveUserMigrationsFolder(pathsInput()),
+  });
+  if (user.backupFile) log(`Бэкап user.db перед миграцией: ${user.backupFile}`);
+  log(`user.db: ${userFiles.file}, применено миграций: ${user.applied}`);
+
   const server = createServer({
     appVersion: app.getVersion(),
     sqliteVersion: readSqliteVersion(),
     allowedOrigins: [rendererOrigin],
     catalog,
+    userDb: user.connection,
   });
   const serverUrl = await listenLocal(server);
   log(`Сервер слушает ${serverUrl}`);
@@ -71,6 +84,7 @@ async function start(paths: PortablePaths, log: (message: string) => void): Prom
   app.on('before-quit', () => {
     void server.close();
     catalog?.close();
+    user.connection.close();
   });
 
   ipcMain.handle(IPC_GET_SERVER_URL, (event) => {

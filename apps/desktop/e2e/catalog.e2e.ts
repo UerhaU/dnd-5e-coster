@@ -22,9 +22,9 @@ test('справочник: найти «Огненный шар» по «огн
 
   await expect(window.getByRole('heading', { name: 'Костёр' })).toBeVisible();
   await expect(window.getByTestId('health-status')).toContainText('Сервер работает');
-  // Остальные пункты меню видны, но неактивны.
-  await expect(window.getByText('Мои персонажи')).toBeVisible();
-  await expect(window.getByRole('link', { name: 'Мои персонажи' })).toHaveCount(0);
+  // Пункты меню будущих этапов видны, но неактивны.
+  await expect(window.getByText('Мои кампании')).toBeVisible();
+  await expect(window.getByRole('link', { name: 'Мои кампании' })).toHaveCount(0);
 
   await window.getByRole('link', { name: 'Справочник' }).click();
   await window.getByRole('link', { name: /Заклинания/ }).click();
