@@ -9,6 +9,10 @@ export const API_ERROR_CODES = [
   'not_found',
   /** Программа запущена без catalog.db (бывает только в разработке). */
   'catalog_unavailable',
+  /** Действие невозможно в текущем состоянии: финализировать персонажа с ошибками, удалить готового. */
+  'conflict',
+  /** Программа запущена без user.db (бывает только в тестах каталога). */
+  'user_db_unavailable',
   'internal',
 ] as const;
 

@@ -30,6 +30,16 @@ import {
   type SpellListParams,
   type SpellListResponse,
 } from './catalog.ts';
+import {
+  characterComputedSchema,
+  characterDeleteResponseSchema,
+  characterListResponseSchema,
+  characterResponseSchema,
+  type CharacterComputed,
+  type CharacterListParams,
+  type CharacterListResponse,
+  type CharacterResponse,
+} from './characters.ts';
 import { apiErrorSchema, type ApiErrorCode } from './errors.ts';
 
 // Общий клиент API (раздел 8.4): интерфейс обращается к серверу только через него.
@@ -67,6 +77,16 @@ export interface ApiClient {
   search(params: CatalogSearchParams): Promise<CatalogSearchResponse>;
   /** Карточка объекта любой категории. */
   entity(id: string, revision?: number): Promise<EntityResponse>;
+  /** «Мои персонажи» (этап 4.1). */
+  characters(params: CharacterListParams): Promise<CharacterListResponse>;
+  character(id: string): Promise<CharacterResponse>;
+  /** Новый черновик; `build` — сборка `character-build/v1`. */
+  createCharacter(build: unknown): Promise<CharacterResponse>;
+  updateCharacter(id: string, build: unknown): Promise<CharacterResponse>;
+  deleteCharacter(id: string): Promise<void>;
+  /** Расчёт листа без сохранения: без `build` — сохранённой сборки. */
+  previewCharacter(id: string, build?: unknown): Promise<CharacterComputed>;
+  finalizeCharacter(id: string): Promise<CharacterResponse>;
 }
 
 /** Строка запроса без пустых значений: `{ q: '', level: 3 }` → `?level=3`. */
@@ -85,23 +105,44 @@ export function createApiClient(
   getBaseUrl: () => Promise<string>,
   fetchImpl: typeof fetch = (input, init) => fetch(input, init),
 ): ApiClient {
-  async function get<T extends z.ZodType>(path: string, schema: T): Promise<z.infer<T>> {
+  async function send<T extends z.ZodType>(
+    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+    path: string,
+    schema: T,
+    body?: unknown,
+  ): Promise<z.infer<T>> {
     const baseUrl = await getBaseUrl();
     let response: Response;
     try {
-      response = await fetchImpl(`${baseUrl}${path}`);
+      const url = `${baseUrl}${path}`;
+      response =
+        method === 'GET'
+          ? await fetchImpl(url)
+          : await fetchImpl(
+              url,
+              body === undefined
+                ? { method }
+                : {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body),
+                  },
+            );
     } catch (error) {
       throw new ApiError(0, 'network', `Сервер не отвечает: ${String(error)}`);
     }
-    const body: unknown = await response.json().catch(() => null);
+    const data: unknown = await response.json().catch(() => null);
     if (!response.ok) {
-      const parsed = apiErrorSchema.safeParse(body);
+      const parsed = apiErrorSchema.safeParse(data);
       throw parsed.success
         ? new ApiError(response.status, parsed.data.error.code, parsed.data.error.message)
         : new ApiError(response.status, 'internal', `Сервер ответил кодом ${response.status}`);
     }
-    return schema.parse(body);
+    return schema.parse(data);
   }
+
+  const get = <T extends z.ZodType>(path: string, schema: T) => send('GET', path, schema);
+  const characterPath = (id: string) => `/api/characters/${encodeURIComponent(id)}`;
 
   return {
     health: () => get('/api/health', healthResponseSchema),
@@ -125,5 +166,23 @@ export function createApiClient(
           : `/api/catalog/entity/${encodeURIComponent(id)}/revisions/${revision}`,
         entityResponseSchema,
       ),
+    characters: (params) =>
+      get(`/api/characters${toQueryString(params)}`, characterListResponseSchema),
+    character: (id) => get(characterPath(id), characterResponseSchema),
+    createCharacter: (build) => send('POST', '/api/characters', characterResponseSchema, { build }),
+    updateCharacter: (id, build) =>
+      send('PATCH', characterPath(id), characterResponseSchema, { build }),
+    deleteCharacter: async (id) => {
+      await send('DELETE', characterPath(id), characterDeleteResponseSchema);
+    },
+    previewCharacter: (id, build) =>
+      send(
+        'POST',
+        `${characterPath(id)}/preview`,
+        characterComputedSchema,
+        build === undefined ? undefined : { build },
+      ),
+    finalizeCharacter: (id) =>
+      send('POST', `${characterPath(id)}/finalize`, characterResponseSchema),
   };
 }

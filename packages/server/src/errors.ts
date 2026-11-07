@@ -6,6 +6,8 @@ const STATUS: Record<ApiErrorCode, number> = {
   bad_request: 400,
   not_found: 404,
   catalog_unavailable: 503,
+  conflict: 409,
+  user_db_unavailable: 503,
   internal: 500,
 };
 

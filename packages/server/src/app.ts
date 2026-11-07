@@ -1,8 +1,9 @@
-import type { CatalogConnection } from '@koster/db';
+import type { CatalogConnection, UserDbConnection } from '@koster/db';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { registerCors } from './cors';
 import { registerErrorHandling } from './errors';
 import { registerCatalogRoutes } from './routes/catalog';
+import { registerCharacterRoutes } from './routes/characters';
 import { registerHealthRoute } from './routes/health';
 
 export interface ServerOptions {
@@ -12,6 +13,11 @@ export interface ServerOptions {
   allowedOrigins: readonly string[];
   /** catalog.db только для чтения; `null` — каталога нет (бывает только в разработке). */
   catalog: CatalogConnection | null;
+  /** user.db (персонажи); `null` — не открыта (тесты каталога). */
+  userDb?: UserDbConnection | null;
+  /** Часы и ID — для тестов. */
+  now?: () => Date;
+  newId?: () => string;
 }
 
 /** Собирает сервер со всеми маршрутами, но не запускает его. */
@@ -26,6 +32,12 @@ export function createServer(options: ServerOptions): FastifyInstance {
     catalog: options.catalog,
   });
   registerCatalogRoutes(server, options.catalog);
+  registerCharacterRoutes(server, {
+    catalog: options.catalog,
+    userDb: options.userDb ?? null,
+    ...(options.now ? { now: options.now } : {}),
+    ...(options.newId ? { newId: options.newId } : {}),
+  });
 
   return server;
 }
