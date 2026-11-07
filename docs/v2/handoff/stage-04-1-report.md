@@ -239,3 +239,103 @@
 
 - Механика особенностей 1-го уровня (Р77) частично записана уже в части А (`seed-effects.ts`, предварительно) — без неё нельзя было посчитать контрольных персонажей (Защита без доспехов, боевой стиль, компетентность, книга волшебника, наследие тифлинга). Часть Б переносит и дописывает.
 - Число подготовленных заклинаний считает движок по общему правилу PHB, а не данные класса (в `class-rules/v1` такого поля нет).
+
+## Часть В — `user.db`, API персонажей, «Мои персонажи»
+
+Коммиты: `71e6467` (user.db), `ebd5282` (API), `e1014fb` (экран и запуск), `c4a6dc7` (e2e), `843310c` (package-lock), затем этот отчёт.
+
+### Готово, когда (часть В брифа)
+
+- [x] Черновик и готовый персонаж сохраняются и открываются; ссылка на несуществующую ревизию — ручной режим с предупреждением (тест API).
+- [x] Сервер считает лист тем же движком (`computeCharacter`); каждое число на экране раскрывается в разбор.
+- [x] Playwright на полном и тестовом каталоге: по 17 сценариев; новый — «черновик из API → Мои персонажи → лист с разбором».
+- [ ] `npm run check` зелёный — **не целиком**: мои файлы проходят lint, prettier, типы и тесты; красное — в незакоммиченной работе части Б (см. «Не сделано»).
+
+### Сделано
+
+| Где | Что |
+| --- | --- |
+| `packages/db/src/user/schema.ts` | таблица `characters`: `id` (UUID), `status` `draft`/`final` (CHECK), `build_version`, `build_json` (сборка `character-build/v1`), копии для списка (`name`, `level`, `race_id`, `subrace_id`, `class_id`, `background_id`), `catalog_version` при записи, `created_at`, `updated_at`, `finalized_at` |
+| `packages/db/drizzle/user/` | миграции Drizzle (`npm run db:generate:user -w @koster/db`, конфиг `drizzle.user.config.ts`) |
+| `packages/db/src/user/open.ts` | `openUserDb(file, { backupDir, migrationsFolder })`: считает непримененные миграции; если в базе уже есть таблицы — бэкап `VACUUM INTO data/backups/user-<время>-before-migration.db`, потом миграции. Режим WAL |
+| `packages/db/src/user/characters.ts` | запросы к строкам: страница списка (новые изменения первыми), чтение, запись, изменение, удаление |
+| `packages/server/src/characters/snapshot.ts` | снимок каталога для движка — **весь каталог** (~1,7 тыс. объектов) с текущими ревизиями; отображение строк — как в `scripts/export-rules-fixture.mjs`, плюс `spell.school` и `language.secret` для части Б; собирается один раз на соединение. `officialSourceIds` — книги с `edition = '5e_2014'` (Р84) |
+| `packages/server/src/characters/effects.ts` | `loadFeatureEffects` — единственное место, откуда сервер берёт механику сверх каталога. Часть Б уже перенесла механику в `rules.effects` объектов, движок читает её сам, поэтому здесь пусто |
+| `packages/server/src/characters/service.ts` | проверка сборки схемой движка и ссылок «ID + ревизия» по `content_revisions` (текущие и прежние ревизии), расчёт, ручной режим, сводка для списка, словарь названий `names` |
+| `packages/server/src/routes/characters.ts` | маршруты (ниже) |
+| `packages/server/src/cors.ts` | ответ на `OPTIONS` окну программы: POST с JSON, PATCH и DELETE идут из другого источника (`app://koster` → `http://127.0.0.1`) |
+| `packages/shared/src/api/characters.ts`, `client.ts` | контракт и методы клиента: `characters`, `character`, `createCharacter`, `updateCharacter`, `deleteCharacter`, `previewCharacter`, `finalizeCharacter` |
+| `packages/ui/src/screens/CharacterList.tsx`, `CharacterSheet.tsx`, `characters/*` | «Мои персонажи»: список (статус, раса, класс, предыстория, время изменения), удаление черновика с подтверждением, лист только для чтения; число — `<details>` с разбором (слагаемые и примечания `notes`) |
+| `apps/desktop` | user.db открывается при запуске (`data/user.db`, бэкапы — `data/backups/`); миграции входят в программу (`resources/migrations/user`, `extraResources`); `@koster/rules` — в бандле главного процесса |
+
+API (раздел 7):
+
+| Метод и путь | Что делает |
+| --- | --- |
+| `GET /api/characters?page=&pageSize=` | список без расчёта: `{ items: CharacterSummary[], total, page, pageSize }` |
+| `POST /api/characters` `{ build }` | новый черновик → 201 и полный ответ |
+| `GET /api/characters/:id` | `{ character: {…сводка, build, catalogVersion}, result: EngineResult, manualMode, missingRefs, names, catalogVersion }` |
+| `PATCH /api/characters/:id` `{ build }` | заменить сборку целиком; готовый — только без ошибок, иначе 409 |
+| `DELETE /api/characters/:id` | удалить черновик; готового — 409 |
+| `POST /api/characters/:id/preview` `{ build? }` | расчёт без записи: присланной сборки или сохранённой |
+| `POST /api/characters/:id/finalize` | при `canFinalize` → `final` и `finalizedAt`; иначе 409 и `details.issues` (ошибки) |
+
+### Решения части В (предварительно)
+
+- **Сборка и результат в контракте `@koster/shared` — `unknown`**: shared не может зависеть от `@koster/rules` (rules зависит от shared). Сервер проверяет сборку `characterBuildSchema` движка; интерфейс берёт типы листа из `@koster/rules` (`ui` теперь зависит от rules — конструктору это всё равно нужно).
+- **Запись**: ссылка сборки на ревизию, которой нет в каталоге, — 400 `bad_request` с `details.missingRefs`. **Открытие**: такая ссылка — ручной режим: `manualMode: true`, предупреждение `manual_mode`, лист по текущим ревизиям, `canFinalize = false`. Ревизия есть, но не текущая — только предупреждение движка `revision_mismatch`.
+- **Черновик сохраняется с любыми ошибками сборки** (нужны только схема `character-build/v1` и существующие ревизии); готовый — только без ошибок, при каждом `PATCH`.
+- **Удалять можно только черновик** (бриф, п. 13). Удаление готового — позже, с отдельным подтверждением.
+- **Новые коды ошибок API**: `conflict` (409 — действие невозможно в текущем состоянии) и `user_db_unavailable` (503 — сервер без user.db).
+- **Снимок — весь каталог в памяти**, а не выборка: движку нужны все варианты выборов (весь список класса для подготовленных у жреца и друида). Первый запрос к персонажам собирает снимок, дальше — из памяти.
+- **Ответ несёт `names`** — названия объектов из `sheet.references`: экран показывает источники владений и особенностей без запросов к каталогу.
+- **Бэкап** — только если в базе уже были таблицы; новую пустую базу не копируем.
+
+### Как проверено
+
+| Проверка | Команда или сценарий | Результат |
+| --- | --- | --- |
+| user.db | `packages/db/src/user/user.test.ts`: новая база, повторное открытие без миграций, бэкап `VACUUM INTO` перед новой миграцией (в бэкапе — данные до неё), CHECK статуса, список и запросы | прошло, 3 теста |
+| API | `packages/server/src/routes/characters.test.ts` на тестовом каталоге и временной user.db: снимок, создание, черновик с ошибками, 400 по схеме и по ревизии, список и страницы, открытие, 404, ручной режим, PATCH, 409 у готового, preview с телом и без, finalize, 409 с ошибками, удаление, без баз — 503, CORS | прошло, 19 тестов |
+| Подписи листа | `packages/ui/src/characters/sheet-format.test.ts` | прошло, 4 теста |
+| Пути | `apps/desktop/src/main/paths.test.ts`: миграции и user.db в программе и в разработке | прошло |
+| Playwright, полный каталог | сборка в `D:\programm\koster-release-c\win-unpacked` | прошло: 17 сценариев |
+| Playwright, тестовый каталог | копия программы с тестовым `catalog.db` (`win-unpacked-test`) | прошло: 17 сценариев |
+| Вёрстка листа | скриншот из собранной программы | числа, разбор КД и хитов, навыки, атаки, снаряжение, «механика без данных» видны |
+| Весь проект | `npm run check` по частям | мои файлы чистые; красное — только файлы части Б (ниже) |
+
+### Не сделано или не проверено
+
+- **`npm run check` не зелёный из-за работы части Б в той же папке** (на момент сдачи): lint — `packages/rules/src/feature-effects.test.ts`; prettier — 20 её файлов; типы — `ReferenceCard.tsx` (новый вид языка `secret`); тесты — `parse-reference.test.ts` и число языков в `catalog.test.ts` (тайные языки). После её коммита — повторить.
+- Программа для Playwright собрана из рабочей папки с незакоммиченными правками части Б; сценарий от них не зависит (хиты, КД, характеристики, спасбросок, разбор).
+- Полный `catalog.db` v18 ещё без `rules.effects` (каталог пересобирает часть Б): у следопыта на экране 5 пунктов «механика без данных» — до пересборки это ожидаемо.
+- `PUT /portrait`, `level-up` — этапы 4.4 и 4.2. Список без фильтров и сортировки (только «новые первыми»).
+- Ресурсы (`resources`) на листе подписаны кодом (`rages`): у 1-го уровня их почти нет; русские подписи — вместе с конструктором.
+
+### Предлагаемые решения для раздела 2
+
+- Таблица `characters` в user.db — как выше: сборка JSON + копии полей для списка; лист не хранится.
+- Ссылка на ревизию: при записи — 400; при открытии — ручной режим (`manualMode`, `manual_mode`, финализировать нельзя).
+- Коды ошибок API `conflict` (409) и `user_db_unavailable` (503) — в раздел 7; там же — `DELETE /api/characters/:id`.
+- Черновик удаляется без восстановления; готовый персонаж не удаляется до отдельного решения.
+
+### Что важно знать следующему этапу
+
+Части Г (конструктор):
+
+- Живой расчёт — `POST /api/characters/:id/preview` с `{ build }`; сохранить — `PATCH` (сборка целиком); сделать готовым — `finalize` (409 с `details.issues`, если есть ошибки). Шаги конструктора — по `result.sheet.choices`.
+- Разбор числа — `packages/ui/src/characters/BreakdownValue.tsx`; подписи — `sheet-format.ts`. Вид временный (Р14): после Д1 меняются только стили.
+
+Части Б и сборке каталога:
+
+- Сервер берёт механику из `rules.effects` объектов каталога через движок; `loadFeatureEffects` (`packages/server/src/characters/effects.ts`) — точка для дополнительного источника.
+- Новые поля `CatalogEntry` нужно добавлять и в `snapshot.ts` сервера (как `spell.school`, `language.secret`), и в `scripts/export-rules-fixture.mjs`.
+
+Общее:
+
+- В `data/` программы теперь есть `user.db` (и `-wal`/`-shm`, пока она открыта); сценарий «пишет только в data/» это учитывает.
+- Новая миграция user.db: изменить `packages/db/src/user/schema.ts` → `npm run db:generate:user -w @koster/db`; механизм бэкапа покрыт тестом.
+
+### Отклонения от брифа
+
+- Добавлен `DELETE /api/characters/:id` — он нужен экрану («удалить черновик», п. 13), в разделе 7 его не было.
