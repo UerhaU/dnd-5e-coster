@@ -377,5 +377,7 @@ test('справочник: рост заклинания числами в ка
 test('программа пишет только в data/ рядом с Koster.exe', async () => {
   const data = path.join(running.folder, 'data');
   expect(fs.existsSync(data)).toBe(true);
-  expect(fs.readdirSync(data).sort()).toEqual(['electron', 'logs']);
+  // user.db — с этапа 4.1; файлы журнала SQLite (-wal, -shm) живут, пока база открыта.
+  const files = fs.readdirSync(data).filter((name) => !/-(wal|shm)$/.test(name));
+  expect(files.sort()).toEqual(['electron', 'logs', 'user.db']);
 });
