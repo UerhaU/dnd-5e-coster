@@ -21,3 +21,21 @@ export { listRaces, raceFacets } from './catalog/race-queries.ts';
 export { listReference, referenceFacets } from './catalog/reference-queries.ts';
 export { searchCatalog } from './catalog/search-queries.ts';
 export { levelLabel, listSpells, spellFacets } from './catalog/spell-queries.ts';
+export * as userSchema from './user/schema.ts';
+export type { CharacterRow, NewCharacterRow } from './user/schema.ts';
+export {
+  openUserDb,
+  userMigrationsFolder,
+  type OpenUserDbOptions,
+  type OpenedUserDb,
+  type UserDb,
+  type UserDbConnection,
+} from './user/open.ts';
+export {
+  deleteCharacterRow,
+  insertCharacterRow,
+  listCharacterRows,
+  readCharacterRow,
+  updateCharacterRow,
+  type CharacterStatus,
+} from './user/characters.ts';
