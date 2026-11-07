@@ -215,6 +215,16 @@ export function isKnownEffect(target: string, operation: RuleOperation): boolean
   return findTarget(target)?.operations.includes(operation) ?? false;
 }
 
+/** Цель навыка по ID каталога: `skill:sleight-of-hand` → `skill.sleight_of_hand` (коды SKILLS). */
+export function skillTarget(skillId: string): string {
+  return `skill.${skillId.slice(skillId.indexOf(':') + 1).replace(/-/g, '_')}`;
+}
+
+/** ID навыка каталога по коду: `sleight_of_hand` → `skill:sleight-of-hand`. */
+export function skillIdOf(code: string): string {
+  return `skill:${code.replace(/_/g, '-')}`;
+}
+
 /** `item:thieves-tools` → `item-thieves-tools` для цели `tool.…`/`weapon.…`/`spell.…`. */
 export function idKey(entityId: string): string {
   return entityId.replace(':', '-');

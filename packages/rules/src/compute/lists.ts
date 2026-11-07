@@ -1,7 +1,7 @@
 import type { CatalogAccess } from '../collect/catalog-access.ts';
 import type { Collector, GrantSource } from '../collect/collector.ts';
 import type { CharacterSheet, Sourced } from '../model/sheet.ts';
-import { keyId } from '../model/targets.ts';
+import { keyId, skillIdOf } from '../model/targets.ts';
 import { aggregateNumber, sourcesOf, type ConditionState, type GrantIndex } from './aggregate.ts';
 import { bestMultiplier } from './proficiency.ts';
 
@@ -145,7 +145,7 @@ export function declareDuplicateReplacements(
           kind: isSkill ? 'skill' : 'tool',
           count: sources.length - 1,
           options: null,
-          except: proficient.map((t) => (isSkill ? `skill:${t.slice(6)}` : keyId(t.slice(5)))),
+          except: proficient.map((t) => (isSkill ? skillIdOf(t.slice(6)) : keyId(t.slice(5)))),
         },
         null,
       );

@@ -1,7 +1,7 @@
 import { raceRulesSchema, type RaceRules } from '@koster/shared';
 import type { CatalogEntry } from '../model/catalog.ts';
 import type { ChoiceDef } from '../model/choice.ts';
-import { idKey } from '../model/targets.ts';
+import { idKey, skillIdOf } from '../model/targets.ts';
 import type { CatalogAccess } from './catalog-access.ts';
 import type { Collector, GrantSource } from './collector.ts';
 import { applyFeature } from './features.ts';
@@ -203,7 +203,7 @@ function proficiencies(out: Collector, source: GrantSource, rules: RaceRules): v
         label: 'Навыки',
         kind: 'skill',
         count: choice.count,
-        options: choice.from ? choice.from.map((code) => `skill:${code}`) : null,
+        options: choice.from ? choice.from.map(skillIdOf) : null,
       },
       null,
     );

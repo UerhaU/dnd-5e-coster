@@ -113,10 +113,12 @@ export function planSpells(
     const buildLevel = buildLevelOf(casting.classId);
     const options = (levels: number[]) =>
       classListSpells(catalog, build, casting.classId, extra, levels);
+    const cantrips = countOf(index, `spells.cantrips.${key}`, state);
+    // Паладин и следопыт на 1-м уровне: ни заговоров, ни ячеек — источника магии ещё нет.
+    if (!cantrips && maxLevel === 0) continue;
     plans.push({ key, casting, source, buildLevel, maxLevel, options });
 
     const levels = Array.from({ length: maxLevel }, (_, i) => i + 1);
-    const cantrips = countOf(index, `spells.cantrips.${key}`, state);
     if (cantrips) {
       out.choose(
         source,

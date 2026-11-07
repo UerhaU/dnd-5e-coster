@@ -1,6 +1,6 @@
 import { backgroundRulesSchema, featRulesSchema, type BackgroundRules } from '@koster/shared';
 import type { CatalogEntry } from '../model/catalog.ts';
-import { idKey } from '../model/targets.ts';
+import { idKey, skillTarget } from '../model/targets.ts';
 import type { CatalogAccess } from './catalog-access.ts';
 import type { Collector, GrantSource } from './collector.ts';
 import { applyFeature } from './features.ts';
@@ -24,7 +24,7 @@ export function collectBackground(
   };
   const id = entry.id;
   for (const skill of rules.skills.fixed) {
-    out.grant(source, `skill.${skill.split(':')[1]}`, 'proficiency', 1);
+    out.grant(source, skillTarget(skill), 'proficiency', 1);
   }
   rules.skills.choices.forEach((choice, index) => {
     out.choose(
@@ -125,7 +125,7 @@ export function collectFeat(
     );
   });
   for (const skill of rules.skills.fixed) {
-    out.grant(source, `skill.${skill.split(':')[1]}`, 'proficiency', 1);
+    out.grant(source, skillTarget(skill), 'proficiency', 1);
   }
   rules.skills.choices.forEach((choice, index) => {
     out.choose(

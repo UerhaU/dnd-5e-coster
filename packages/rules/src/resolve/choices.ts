@@ -2,7 +2,7 @@ import type { CatalogAccess } from '../collect/catalog-access.ts';
 import type { Collector, DeclaredChoice, GrantSource } from '../collect/collector.ts';
 import { collectFeat } from '../collect/from-background.ts';
 import type { CharacterBuild } from '../model/build.ts';
-import { idKey } from '../model/targets.ts';
+import { idKey, skillTarget } from '../model/targets.ts';
 import { codeOf, isAllowed } from './options.ts';
 
 // Разрешение выборов: ответ игрока проверяется (число, допустимость, повторы) и
@@ -106,10 +106,10 @@ function expandChoice(
   for (const value of answer) {
     switch (choice.kind) {
       case 'skill':
-        out.grant(source, `skill.${codeOf(value)}`, 'proficiency', 1);
+        out.grant(source, skillTarget(value), 'proficiency', 1);
         break;
       case 'expertise':
-        if (value.startsWith('skill:')) out.grant(source, `skill.${codeOf(value)}`, 'expertise', 2);
+        if (value.startsWith('skill:')) out.grant(source, skillTarget(value), 'expertise', 2);
         else out.grant(source, `tool.${idKey(value)}`, 'expertise', 2);
         break;
       case 'tool':
@@ -122,8 +122,7 @@ function expandChoice(
         out.grant(source, `language.${codeOf(value)}`, 'grant', true);
         break;
       case 'proficiency':
-        if (value.startsWith('skill:'))
-          out.grant(source, `skill.${codeOf(value)}`, 'proficiency', 1);
+        if (value.startsWith('skill:')) out.grant(source, skillTarget(value), 'proficiency', 1);
         else out.grant(source, `tool.${idKey(value)}`, 'proficiency', 1);
         break;
       case 'ability':
