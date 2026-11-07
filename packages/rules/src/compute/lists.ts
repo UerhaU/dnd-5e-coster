@@ -1,7 +1,7 @@
 import type { CatalogAccess } from '../collect/catalog-access.ts';
 import type { Collector, GrantSource } from '../collect/collector.ts';
 import type { CharacterSheet, Sourced } from '../model/sheet.ts';
-import { keyId, skillIdOf } from '../model/targets.ts';
+import { idKey, keyId, skillIdOf, skillTarget } from '../model/targets.ts';
 import { aggregateNumber, sourcesOf, type ConditionState, type GrantIndex } from './aggregate.ts';
 import { bestMultiplier } from './proficiency.ts';
 
@@ -149,6 +149,33 @@ export function declareDuplicateReplacements(
         },
         null,
       );
+    }
+  }
+}
+
+/** Компетентность — только для того, чем уже есть владение (`proficient:*`). */
+export function checkExpertise(
+  out: Collector,
+  index: GrantIndex,
+  answers: Map<string, string[]>,
+): void {
+  for (const choice of out.choices) {
+    if (choice.kind !== 'expertise') continue;
+    for (const value of answers.get(choice.id) ?? []) {
+      const target = value.startsWith('skill:') ? skillTarget(value) : `tool.${idKey(value)}`;
+      const proficient = index
+        .of(target)
+        .some((grant) => grant.operation === 'proficiency' && Number(grant.value) >= 1);
+      if (!proficient) {
+        out.issue(
+          'expertise_without_proficiency',
+          'error',
+          `${choice.label}: нет владения «${value}»`,
+          {
+            path: `choices.${choice.id}`,
+          },
+        );
+      }
     }
   }
 }

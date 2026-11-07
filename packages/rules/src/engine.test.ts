@@ -99,6 +99,17 @@ describe('суммирование (раздел 19)', () => {
     expect(sheet.skills.stealth?.total.total).toBe(7); // Лов 3 + 2 × 2
     expect(sheet.skills.stealth?.multiplier).toBe(2);
   });
+  it('компетентность без владения — ошибка', () => {
+    const input = control('Плут (полуэльф, преступник)');
+    const wrong = run({
+      ...input,
+      classChoices: {
+        ...input.classChoices,
+        'class:rogue#expertise.skills': ['skill:arcana', 'item:thieves-tools'],
+      },
+    });
+    expect(errors(wrong).some((e) => e.startsWith('expertise_without_proficiency'))).toBe(true);
+  });
   it('скорость разновидности заменяет расовую, а не складывается', () => {
     const { sheet } = run(control('Друид (лесной эльф, отшельник)'));
     expect(sheet.speed.walk?.total).toBe(35);

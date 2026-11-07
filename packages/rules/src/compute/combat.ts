@@ -231,10 +231,17 @@ export function computeArmorClass(input: AcInput): CharacterSheet['armorClass'] 
   return { ...total, formula: best.id };
 }
 
+const SENSE_LABELS: Record<string, string> = {
+  'sense.darkvision': 'Тёмное зрение',
+  'sense.blindsight': 'Слепое зрение',
+  'sense.tremorsense': 'Чувство вибрации',
+  'sense.truesight': 'Истинное зрение',
+};
+
 export function computeSenses(index: GrantIndex, state: ConditionState): CharacterSheet['senses'] {
   const result: CharacterSheet['senses'] = {};
   for (const [target, grants] of index.withPrefix('sense.')) {
-    const value = aggregateNumber(grants, target, state);
+    const value = aggregateNumber(grants, SENSE_LABELS[target] ?? target, state);
     if (value) result[target.slice('sense.'.length)] = value;
   }
   return result;

@@ -37,6 +37,7 @@ import {
   preparedLimit,
 } from './compute/spells.ts';
 import {
+  checkExpertise,
   declareDuplicateReplacements,
   listFeatures,
   listProficiencies,
@@ -129,6 +130,7 @@ export function computeCharacter(build: CharacterBuild, snapshot: CatalogSnapsho
   declareDuplicateReplacements(out, index, first ? classSource(first.entry) : null);
   resolveChoices(out, catalog, build, state);
   index = new GrantIndex(out.grants, level);
+  checkExpertise(out, index, state.answers);
 
   // 5. Инвентарь и экипировка, затем все числа с учётом надетого.
   const abilities0 = computeAbilities(build, index, noArmor);
