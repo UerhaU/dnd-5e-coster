@@ -18,10 +18,38 @@
           "startLevel": 6,
           "step": 1
         }
+      },
+      {
+        "source": "slot",
+        "what": "damage",
+        "label": "Урон при успехе",
+        "damageType": "necrotic",
+        "base": {
+          "dice": "2d8"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 6,
+          "step": 1
+        }
+      },
+      {
+        "source": "slot",
+        "what": "damage",
+        "label": "Урон действием в следующие ходы",
+        "damageType": "necrotic",
+        "base": {
+          "dice": "4d8"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "1d8",
+          "startLevel": 6,
+          "step": 1
+        }
       }
     ]
   },
-  "provenance": [
-    "scaling: вручную, этап 3.5 — две базы (успех и провал); рост записан на урон при провале, см. вопрос в отчёте"
-  ]
+  "provenance": ["scaling: вручную, этап 3.5 — три значения урона растут на 1к8 (Р83)"]
 }

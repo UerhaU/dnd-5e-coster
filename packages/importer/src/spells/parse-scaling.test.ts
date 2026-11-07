@@ -39,6 +39,29 @@ describe('разбор роста: шаблоны', () => {
     expect(parsedEntries(203)[0]?.base.dice).toBe('3d6');
   });
 
+  it('«первичный урон»: подпись сохраняется', () => {
+    // Синтетическое заклинание: своя фраза по образцу сайта, без его текста (Р47).
+    const { data } = fixtureSpell(205).spell;
+    const spell = {
+      ...data,
+      level: 1,
+      damageTypes: ['lightning' as const],
+      description: [{ type: 'paragraph' as const, text: 'Цель получает 1к12 урона.' }],
+      higherLevels: [
+        {
+          type: 'paragraph' as const,
+          text: 'Если вы используете ячейку 2-го уровня или выше, первичный урон увеличивается на 1к12 за каждый уровень ячейки выше первого.',
+        },
+      ],
+    };
+    expect(parseSpellScaling(spell)).toMatchObject({
+      scaling: {
+        entries: [{ label: 'Первичный урон', base: { dice: '1d12' }, growth: { add: '1d12' } }],
+      },
+    });
+    expect(parsedEntries(205)[0]).not.toHaveProperty('label');
+  });
+
   it('урон за два уровня ячейки', () => {
     expect(parsedEntries(48)[0]).toMatchObject({
       base: { dice: '3d6' },

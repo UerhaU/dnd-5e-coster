@@ -163,11 +163,13 @@ function parseSlotSentence(data: SpellData, text: string): ScalingParseResult {
   });
 
   const damage =
-    /^(?:первичный |дополнительный |базовый )*урон(?: (огнём|холодом|кислотой|излучением))? увеличивается на (\d+к\d+)$/.exec(
+    /^(?:(первичный) |дополнительный |базовый )*урон(?: (огнём|холодом|кислотой|излучением))? увеличивается на (\d+к\d+)$/.exec(
       what,
-    ) ?? /^(дробящий) урон увеличивается на (\d+к\d+)$/.exec(what);
-  if (damage?.[2] !== undefined) {
-    const qualifier = damage[1];
+    ) ?? /^()(дробящий) урон увеличивается на (\d+к\d+)$/.exec(what);
+  if (damage?.[3] !== undefined) {
+    // «Первичный урон» растёт, а последующий нет («Ведьмин снаряд»): подпись не теряется.
+    const primary = damage[1] ? { label: 'Первичный урон' } : {};
+    const qualifier = damage[2];
     const found = singleBase(
       data.description,
       DAMAGE_CONTEXT,
@@ -176,12 +178,15 @@ function parseSlotSentence(data: SpellData, text: string): ScalingParseResult {
     if ('reason' in found) {
       return unresolved(found.reason);
     }
-    const add = toDice(damage[2]);
+    const add = toDice(damage[3]);
     if (addDice(found.base, add) === null) {
       return unresolved(`База ${found.base} и прибавка ${add} не складываются`);
     }
     return parsedEntry(
-      perStep({ what: 'damage', ...singleDamageType(data), base: { dice: found.base } }, add),
+      perStep(
+        { what: 'damage', ...primary, ...singleDamageType(data), base: { dice: found.base } },
+        add,
+      ),
     );
   }
 

@@ -121,6 +121,7 @@ const UNIT_NAMES: Record<string, string> = {
 
 const SPECIAL_NAMES: Record<string, string> = {
   until_dispelled: 'пока не рассеется',
+  until_ended: 'пока не окончено указанными заклинаниями',
   year_and_day: '1 год и 1 день',
   any_time: 'любое время',
 };

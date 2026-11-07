@@ -33,8 +33,23 @@
       {
         "source": "slot",
         "what": "creatures",
+        "variant": "Новые существа",
         "base": {
           "dice": "1"
+        },
+        "growth": {
+          "kind": "per_step",
+          "add": "2",
+          "startLevel": 4,
+          "step": 1
+        }
+      },
+      {
+        "source": "slot",
+        "what": "creatures",
+        "variant": "Продление контроля",
+        "base": {
+          "dice": "4"
         },
         "growth": {
           "kind": "per_step",
@@ -47,6 +62,6 @@
   },
   "provenance": [
     "materials: v0.1 scripts/spell-materials.mjs",
-    "scaling: вручную, этап 3.5 — число нежити"
+    "scaling: вручную, этап 3.5 — новые существа и продление контроля (ручная проверка)"
   ]
 }
