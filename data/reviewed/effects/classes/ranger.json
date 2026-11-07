@@ -1,0 +1,323 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:ranger": [
+      {
+        "feature": "favored-enemy",
+        "choices": [
+          {
+            "id": "language",
+            "label": "Язык избранного врага",
+            "kind": "language",
+            "count": 1,
+            "options": null
+          }
+        ],
+        "textReason": "Ситуативно: преимущество на выслеживание и знания об избранном враге"
+      },
+      {
+        "feature": "favored-foe",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "natural-explorer",
+        "textReason": "Ситуативно: избранная местность"
+      },
+      {
+        "feature": "deft-explorer",
+        "grants": [
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 5,
+            "unlockLevel": 6
+          },
+          {
+            "target": "speed.climb",
+            "operation": "setBase",
+            "value": "walk",
+            "unlockLevel": 6
+          },
+          {
+            "target": "speed.swim",
+            "operation": "setBase",
+            "value": "walk",
+            "unlockLevel": 6
+          }
+        ],
+        "choices": [
+          {
+            "id": "expertise",
+            "label": "Компетентность",
+            "kind": "expertise",
+            "count": 1,
+            "options": ["proficient:skill"]
+          },
+          {
+            "id": "languages",
+            "label": "Языки",
+            "kind": "language",
+            "count": 2,
+            "options": null
+          }
+        ],
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; неутомимость (10-й уровень) — действие"
+      },
+      {
+        "feature": "fighting-style",
+        "choices": [
+          {
+            "id": "style",
+            "label": "Боевой стиль",
+            "kind": "option",
+            "count": 1,
+            "options": [
+              "archery",
+              "defense",
+              "dueling",
+              "two_weapon",
+              "blind_fighting",
+              "druidic_warrior",
+              "thrown_weapon"
+            ],
+            "optionGrants": {
+              "archery": {
+                "label": "Стрельба",
+                "grants": [
+                  {
+                    "target": "attack.ranged_weapon",
+                    "operation": "add",
+                    "value": 2
+                  }
+                ],
+                "choices": []
+              },
+              "defense": {
+                "label": "Оборона",
+                "grants": [
+                  {
+                    "target": "ac.bonus",
+                    "operation": "add",
+                    "value": 1,
+                    "conditions": [
+                      {
+                        "kind": "armor",
+                        "state": "any"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "dueling": {
+                "label": "Дуэлянт",
+                "grants": [
+                  {
+                    "target": "damage.melee_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "оружие в одной руке, в другой нет оружия"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "two_weapon": {
+                "label": "Сражение двумя оружиями",
+                "grants": [],
+                "choices": []
+              },
+              "blind_fighting": {
+                "label": "Слепой бой",
+                "grants": [
+                  {
+                    "target": "sense.blindsight",
+                    "operation": "max",
+                    "value": 10
+                  }
+                ],
+                "choices": []
+              },
+              "druidic_warrior": {
+                "label": "Друидский воин",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры друида",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:class:druid:0"],
+                    "spell": {
+                      "sourceKey": "class:ranger",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "thrown_weapon": {
+                "label": "Бой метательным оружием",
+                "grants": [
+                  {
+                    "target": "damage.ranged_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "атака метательным оружием"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: «Сражение большим оружием», «Защита», «Сражение двумя оружиями», «Перехват», «Превосходящая техника», «Безоружный бой» — правила атаки и реакции"
+      },
+      {
+        "feature": "extra-spells",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; список — заклинания с optionalClasses"
+      },
+      {
+        "feature": "primeval-awareness",
+        "textReason": "Действие: чувство врагов за ячейку"
+      },
+      {
+        "feature": "primal-awareness",
+        "grants": [
+          {
+            "target": "spell.spell-speak-with-animals",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:ranger",
+              "mode": "alwaysPrepared"
+            }
+          },
+          {
+            "target": "spell.spell-beast-sense",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:ranger",
+              "mode": "alwaysPrepared"
+            },
+            "unlockLevel": 5
+          },
+          {
+            "target": "spell.spell-speak-with-plants",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:ranger",
+              "mode": "alwaysPrepared"
+            },
+            "unlockLevel": 9
+          },
+          {
+            "target": "spell.spell-locate-creature",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:ranger",
+              "mode": "alwaysPrepared"
+            },
+            "unlockLevel": 13
+          },
+          {
+            "target": "spell.spell-commune-with-nature",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:ranger",
+              "mode": "alwaysPrepared"
+            },
+            "unlockLevel": 17
+          }
+        ],
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; каждое — раз в длинный отдых без ячейки"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "martial-versatility",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "extra-attack",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "lands-stride",
+        "textReason": "Ситуативно: труднопроходимая местность и растения"
+      },
+      {
+        "feature": "hide-in-plain-sight",
+        "textReason": "Ситуативно: маскировка +10 к Скрытности"
+      },
+      {
+        "feature": "natures-veil",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "vanish",
+        "textReason": "Действие в бою: Засада бонусным действием, не выслеживают"
+      },
+      {
+        "feature": "feral-senses",
+        "textReason": "Ситуативно: атаки по невидимым без помехи"
+      },
+      {
+        "feature": "foe-slayer",
+        "textReason": "Действие в бою: модификатор Мудрости к атаке или урону раз в ход"
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computeCharacter } from './engine.ts';
 import { pointBuyCost } from './compute/abilities.ts';
-import { catalog, errors, makeBuild, run } from './fixtures/helpers.ts';
+import { catalog, effectsOf, errors, makeBuild, run } from './fixtures/helpers.ts';
 import { BARD, TIEFLING_WIZARD } from './fixtures/characters.ts';
 
 // Контрольные сценарии раздела 21 документа движка.
@@ -40,7 +40,7 @@ describe('21.1 Тифлинг', () => {
     expect(source?.saveDc?.total).toBe(13);
   });
   it('на 3-м уровне механика тифлинга даёт Адское возмездие (выдача по уровню)', () => {
-    const grant = catalog.effects.find((e) => e.entityId === 'race:tiefling');
+    const grant = effectsOf('race:tiefling').find((e) => e.feature === 'Дьявольское наследие');
     expect(grant?.grants.find((g) => g.target === 'spell.spell-hellish-rebuke')?.unlockLevel).toBe(
       3,
     );

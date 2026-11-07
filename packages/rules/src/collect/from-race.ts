@@ -17,24 +17,13 @@ function sourceOf(entry: CatalogEntry, type: 'race' | 'subrace'): GrantSource {
   return { entityId: entry.id, type, title: entry.nameRu, url: entry.url, level: 1 };
 }
 
-/** Сумма увеличений характеристик варианта: «+2 и +1» → 3. */
-function abilityTotal(rules: RaceRules): number {
-  const option = rules.abilityScores?.[0];
-  if (!option) return 0;
-  const fixed = option.fixed.reduce((sum, item) => sum + item.amount, 0);
-  const chosen = option.choices.reduce((sum, item) => sum + item.amount * item.count, 0);
-  return fixed + chosen;
-}
-
 /**
- * Разновидность заменяет увеличение характеристик расы или добавляет к нему?
- * Данных об этом в race-rules/v1 нет (вопрос части Б). Предварительно: раса с полным
- * увеличением (+3 и больше: человек, тифлинг, драконорождённый) — разновидность
- * заменяет (разновидность человека, тифлинги SCAG); раса с +2 (дварф, эльф,
- * полурослик, гном) — разновидность добавляет свои +1 и обязательна.
+ * Разновидность заменяет увеличение характеристик расы (`replace`) или добавляет к нему
+ * (`add`) — флаг `variantMode` у разновидности в данных (Р85), не угадывается по расе.
+ * Без флага — добавляет.
  */
-export function raceIsComplete(rules: RaceRules): boolean {
-  return abilityTotal(rules) >= 3;
+export function variantReplacesAbilities(rules: RaceRules | null): boolean {
+  return rules?.variantMode === 'replace';
 }
 
 export function collectRace(
@@ -50,8 +39,7 @@ export function collectRace(
   const subSource = subrace ? sourceOf(subrace, 'subrace') : null;
 
   // Увеличение характеристик.
-  const replaceAbilities =
-    subRules !== null && (subRules.abilityScores?.length ?? 0) > 0 && raceIsComplete(raceRules);
+  const replaceAbilities = variantReplacesAbilities(subRules);
   if (!replaceAbilities) abilityScores(out, raceSource, raceRules);
   if (subSource && subRules) abilityScores(out, subSource, subRules);
 

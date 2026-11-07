@@ -1,0 +1,279 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:monk": [
+      {
+        "feature": "unarmored-defense",
+        "grants": [
+          {
+            "target": "ac.formula",
+            "operation": "formula",
+            "value": {
+              "base": 10,
+              "abilities": ["dex", "wis"],
+              "shield": false
+            }
+          }
+        ]
+      },
+      {
+        "feature": "martial-arts",
+        "grants": [
+          {
+            "target": "weapon_ability",
+            "operation": "grant",
+            "value": {
+              "ability": "dex",
+              "when": {
+                "categories": ["simple"],
+                "ranges": ["melee"],
+                "itemIds": ["item:shortsword"],
+                "excludeProperties": ["two_handed", "heavy"]
+              }
+            }
+          },
+          {
+            "target": "weapon_damage_die",
+            "operation": "max",
+            "value": {
+              "dice": "resource:martial_arts",
+              "when": {
+                "categories": ["simple"],
+                "ranges": ["melee"],
+                "itemIds": ["item:shortsword"],
+                "excludeProperties": ["two_handed", "heavy"]
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: безоружный удар бонусным действием"
+      },
+      {
+        "feature": "ki",
+        "textReason": "Очки ци — столбец таблицы (resource.ki_points); Сл ци — 8 + бонус мастерства + Мудрость, действия в бою"
+      },
+      {
+        "feature": "unarmored-movement",
+        "grants": [
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 10,
+            "unlockLevel": 2,
+            "stackingGroup": "unarmored-movement",
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "none"
+              },
+              {
+                "kind": "shield",
+                "equipped": false
+              }
+            ]
+          },
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 15,
+            "unlockLevel": 6,
+            "stackingGroup": "unarmored-movement",
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "none"
+              },
+              {
+                "kind": "shield",
+                "equipped": false
+              }
+            ]
+          },
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 20,
+            "unlockLevel": 10,
+            "stackingGroup": "unarmored-movement",
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "none"
+              },
+              {
+                "kind": "shield",
+                "equipped": false
+              }
+            ]
+          },
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 25,
+            "unlockLevel": 14,
+            "stackingGroup": "unarmored-movement",
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "none"
+              },
+              {
+                "kind": "shield",
+                "equipped": false
+              }
+            ]
+          },
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 30,
+            "unlockLevel": 18,
+            "stackingGroup": "unarmored-movement",
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "none"
+              },
+              {
+                "kind": "shield",
+                "equipped": false
+              }
+            ]
+          }
+        ],
+        "textReason": "Ситуативно: бег по стенам и воде с 9-го уровня"
+      },
+      {
+        "feature": "dedicated-weapon",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; выбор оружия монаха"
+      },
+      {
+        "feature": "deflect-missiles",
+        "textReason": "Действие в бою: реакция — снижение урона"
+      },
+      {
+        "feature": "ki-fueled-attack",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "slow-fall",
+        "textReason": "Действие в бою: реакция — снижение урона от падения"
+      },
+      {
+        "feature": "quickened-healing",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "extra-attack",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "stunning-strike",
+        "textReason": "Действие в бою: оглушение за ци"
+      },
+      {
+        "feature": "focused-aim",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "ki-empowered-strikes",
+        "textReason": "Ситуативно: безоружные удары магические"
+      },
+      {
+        "feature": "evasion",
+        "textReason": "Действие в бою: спасбросок Ловкости — без урона или половина"
+      },
+      {
+        "feature": "stillness-of-mind",
+        "textReason": "Действие в бою: снять очарование или испуг"
+      },
+      {
+        "feature": "purity-of-body",
+        "grants": [
+          {
+            "target": "immunity.poison",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "condition_immunity.poisoned",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Иммунитет к болезням — повествовательное"
+      },
+      {
+        "feature": "tongue-of-sun-and-moon",
+        "textReason": "Повествовательное: понимание всех языков"
+      },
+      {
+        "feature": "diamond-soul",
+        "grants": [
+          {
+            "target": "save.all",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "textReason": "Действие в бою: переброс спасброска за ци"
+      },
+      {
+        "feature": "timeless-body",
+        "textReason": "Повествовательное: старение, без еды и воды"
+      },
+      {
+        "feature": "empty-body",
+        "textReason": "Действие в бою: невидимость и сопротивление за ци"
+      },
+      {
+        "feature": "perfect-self",
+        "textReason": "Действие в бою: 4 ци при броске инициативы"
+      }
+    ]
+  }
+}

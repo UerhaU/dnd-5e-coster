@@ -333,7 +333,10 @@ export const searchResultItemSchema = z.object({
     .nullable(),
   skill: z.object({ ability: z.enum(idsOf(ABILITIES)) }).nullable(),
   language: z
-    .object({ kind: z.enum(['standard', 'exotic']).nullable(), dialectOf: z.string().nullable() })
+    .object({
+      kind: z.enum(['standard', 'exotic', 'secret']).nullable(),
+      dialectOf: z.string().nullable(),
+    })
     .nullable(),
 });
 

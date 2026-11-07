@@ -35,20 +35,33 @@ export function matchesPattern(value: string, pattern: string, lookup: Lookup): 
     case 'any':
       if (arg === 'ability') return (ABILITY_CODES as readonly string[]).includes(value);
       if (arg === 'tool') return entry?.item?.kind === 'tool';
+      // Тайный язык (друидический, воровской жаргон) как обычный не выбирается (Р85).
+      if (arg === 'language') return entry?.category === 'language' && !entry.language?.secret;
       return entry?.category === arg;
     case 'group':
       return entry?.item?.category === arg;
     case 'category':
       return entry?.item?.kind === 'weapon' && (entry.item.category ?? '').startsWith(`${arg}_`);
     case 'spells': {
-      // `spells:class:wizard:0` — заклинание списка класса этого уровня.
-      const at = arg.lastIndexOf(':');
+      // `spells:class:wizard:0` — списка класса этого уровня; `spells:school:enchantment:1` —
+      // школы; `spells:ritual:class:wizard:1` — ритуал списка класса; `spells:any:1` — любое.
       const spell = entry?.spell;
       if (!spell) return false;
-      return (
-        spell.level === Number(arg.slice(at + 1)) &&
-        spell.classes.includes(arg.slice(0, at) as never)
-      );
+      const parts = arg.split(':');
+      if (spell.level !== Number(parts.pop())) return false;
+      const [selector, a1, a2] = parts;
+      switch (selector) {
+        case 'any':
+          return true;
+        case 'class':
+          return spell.classes.includes(`class:${a1}` as never);
+        case 'school':
+          return spell.school === a1;
+        case 'ritual':
+          return spell.ritual && (a1 !== 'class' || spell.classes.includes(`class:${a2}` as never));
+        default:
+          return false;
+      }
     }
     case 'proficient':
       return arg === 'skill' ? entry?.category === 'skill' : entry?.item?.kind === 'tool';

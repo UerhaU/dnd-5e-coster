@@ -34,7 +34,9 @@ export function languageSummary(language: NonNullable<SearchResultItem['language
     ? 'Обычный'
     : language.kind === 'exotic'
       ? 'Экзотический'
-      : null;
+      : language.kind === 'secret'
+        ? 'Тайный'
+        : null;
 }
 
 /** «Заклинание · 3 уровень, воплощение», «Разновидность расы · «Эльф»». */

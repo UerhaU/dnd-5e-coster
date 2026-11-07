@@ -1,0 +1,340 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:paladin": [
+      {
+        "feature": "divine-sense",
+        "textReason": "Действие в бою: 1 + модификатор Харизмы раз в длинный отдых"
+      },
+      {
+        "feature": "lay-on-hands",
+        "grants": [
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 5
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 10,
+            "unlockLevel": 2
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 15,
+            "unlockLevel": 3
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 20,
+            "unlockLevel": 4
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 25,
+            "unlockLevel": 5
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 30,
+            "unlockLevel": 6
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 35,
+            "unlockLevel": 7
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 40,
+            "unlockLevel": 8
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 45,
+            "unlockLevel": 9
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 50,
+            "unlockLevel": 10
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 55,
+            "unlockLevel": 11
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 60,
+            "unlockLevel": 12
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 65,
+            "unlockLevel": 13
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 70,
+            "unlockLevel": 14
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 75,
+            "unlockLevel": 15
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 80,
+            "unlockLevel": 16
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 85,
+            "unlockLevel": 17
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 90,
+            "unlockLevel": 18
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 95,
+            "unlockLevel": 19
+          },
+          {
+            "target": "resource.lay_on_hands",
+            "operation": "setBase",
+            "value": 100,
+            "unlockLevel": 20
+          }
+        ],
+        "textReason": "Действие в бою: лечение из запаса"
+      },
+      {
+        "feature": "fighting-style",
+        "choices": [
+          {
+            "id": "style",
+            "label": "Боевой стиль",
+            "kind": "option",
+            "count": 1,
+            "options": [
+              "defense",
+              "dueling",
+              "great_weapon",
+              "protection",
+              "blessed_warrior",
+              "blind_fighting",
+              "interception"
+            ],
+            "optionGrants": {
+              "defense": {
+                "label": "Оборона",
+                "grants": [
+                  {
+                    "target": "ac.bonus",
+                    "operation": "add",
+                    "value": 1,
+                    "conditions": [
+                      {
+                        "kind": "armor",
+                        "state": "any"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "dueling": {
+                "label": "Дуэлянт",
+                "grants": [
+                  {
+                    "target": "damage.melee_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "оружие в одной руке, в другой нет оружия"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "great_weapon": {
+                "label": "Сражение большим оружием",
+                "grants": [],
+                "choices": []
+              },
+              "protection": {
+                "label": "Защита",
+                "grants": [],
+                "choices": []
+              },
+              "blessed_warrior": {
+                "label": "Благословенный воин",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры жреца",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:class:cleric:0"],
+                    "spell": {
+                      "sourceKey": "class:paladin",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "blind_fighting": {
+                "label": "Слепой бой",
+                "grants": [
+                  {
+                    "target": "sense.blindsight",
+                    "operation": "max",
+                    "value": 10
+                  }
+                ],
+                "choices": []
+              },
+              "interception": {
+                "label": "Перехват",
+                "grants": [],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: «Сражение большим оружием», «Защита», «Сражение двумя оружиями», «Перехват», «Превосходящая техника», «Безоружный бой» — правила атаки и реакции"
+      },
+      {
+        "feature": "extra-spells",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; список — заклинания с optionalClasses"
+      },
+      {
+        "feature": "divine-smite",
+        "textReason": "Действие в бою: урон излучением за ячейку"
+      },
+      {
+        "feature": "divine-health",
+        "textReason": "Иммунитет к болезням — повествовательное"
+      },
+      {
+        "feature": "harness-divine-power",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; отдых"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "martial-versatility",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "extra-attack",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "aura-of-protection",
+        "grants": [
+          {
+            "target": "save.all",
+            "operation": "add",
+            "value": {
+              "ability": "cha",
+              "min": 1
+            }
+          }
+        ],
+        "textReason": "Ситуативно: союзники в 10 (с 18-го — 30) футах получают тот же бонус"
+      },
+      {
+        "feature": "aura-of-courage",
+        "grants": [
+          {
+            "target": "condition_immunity.frightened",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: союзники в 10 (с 18-го — 30) футах, пока вы в сознании"
+      },
+      {
+        "feature": "improved-divine-smite",
+        "textReason": "Действие в бою: +1к8 урона излучением при попадании оружием ближнего боя"
+      },
+      {
+        "feature": "cleansing-touch",
+        "textReason": "Действие в бою: окончание заклинания на существе"
+      }
+    ]
+  }
+}

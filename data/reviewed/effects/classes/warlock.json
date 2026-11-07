@@ -1,0 +1,158 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:warlock": [
+      {
+        "feature": "extra-spells",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; список — заклинания с optionalClasses"
+      },
+      {
+        "feature": "eldritch-invocations",
+        "textReason": "Воззвания — не объекты каталога, число — столбец таблицы; выбор — этап 4.2"
+      },
+      {
+        "feature": "pact-boon",
+        "choices": [
+          {
+            "id": "boon",
+            "label": "Предмет договора",
+            "kind": "option",
+            "count": 1,
+            "options": ["blade", "chain", "tome", "talisman"],
+            "optionGrants": {
+              "blade": {
+                "label": "Договор клинка",
+                "grants": [],
+                "choices": []
+              },
+              "chain": {
+                "label": "Договор цепи",
+                "grants": [
+                  {
+                    "target": "spell.spell-find-familiar",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:warlock",
+                      "mode": "granted",
+                      "ability": "cha"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "tome": {
+                "label": "Договор гримуара",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры Книги теней",
+                    "kind": "spell",
+                    "count": 3,
+                    "options": ["spells:any:0"],
+                    "spell": {
+                      "sourceKey": "class:warlock",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "talisman": {
+                "label": "Договор талисмана",
+                "grants": [],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Договор клинка и талисмана — действия в бою; фамильяр — действие"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "eldritch-versatility",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "mystic-arcanum",
+        "choices": [
+          {
+            "id": "arcanum6",
+            "label": "Таинственный арканум 6-го уровня",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:warlock:6"],
+            "spell": {
+              "sourceKey": "class:warlock",
+              "mode": "oncePerRest",
+              "levels": [6],
+              "classLists": []
+            }
+          }
+        ],
+        "textReason": "Арканумы 7–9-го уровней (13, 15, 17-й уровни) — выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "eldritch-master",
+        "textReason": "Отдых: восстановление ячеек договора"
+      }
+    ],
+    "subclass:warlock-fiend": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "РАСШИРЕННЫЙ СПИСОК ЗАКЛИНАНИЙ",
+        "textReason": "Список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "dark-ones-blessing",
+        "match": "БЛАГОСЛОВЕНИЕ ТЕМНЕЙШЕГО",
+        "textReason": "Действие в бою: временные хиты при убийстве"
+      }
+    ]
+  }
+}

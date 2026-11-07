@@ -28,6 +28,8 @@ export const DEFAULT_PATHS = {
   /** Тестовые страницы этапа 3 в git: урезаны до нужного тестам (Р47). */
   characterFixtures: path.join(REPO_ROOT, 'data', 'fixtures', 'dndsu', 'character'),
   reviewedCharacter: path.join(REPO_ROOT, 'data', 'reviewed', 'character'),
+  /** Механика черт и особенностей данными (`feature-effects/v1`, Р77, Р85). */
+  reviewedEffects: path.join(REPO_ROOT, 'data', 'reviewed', 'effects'),
   /** Журнал ревизий без текстов (Р51): в git, пишется сборкой полного каталога. */
   catalogLedger: path.join(REPO_ROOT, 'data', 'catalog-ledger'),
   /** Каталог, который попадает в собранную программу (resources/). */

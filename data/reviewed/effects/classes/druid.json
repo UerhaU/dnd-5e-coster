@@ -1,0 +1,89 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:druid": [
+      {
+        "feature": "druidic",
+        "grants": [
+          {
+            "target": "language.druidic",
+            "operation": "grant",
+            "value": true
+          }
+        ]
+      },
+      {
+        "feature": "extra-spells",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; список — заклинания с optionalClasses"
+      },
+      {
+        "feature": "wild-shape",
+        "textReason": "Действие: облик зверя; ограничения облика — столбец таблицы"
+      },
+      {
+        "feature": "wild-companion",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; действие"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "cantrip-versatility",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "timeless-body",
+        "textReason": "Повествовательное: старение"
+      },
+      {
+        "feature": "beast-spells",
+        "textReason": "Ситуативно: заклинания в облике зверя"
+      },
+      {
+        "feature": "archdruid",
+        "textReason": "Действие в бою: неограниченный дикий облик"
+      }
+    ]
+  }
+}

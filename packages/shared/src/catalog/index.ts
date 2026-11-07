@@ -4,6 +4,7 @@ export * from './class.ts';
 export * from './codes.ts';
 export * from './entity.ts';
 export * from './feat.ts';
+export * from './feature-effects-ref.ts';
 export * from './item.ts';
 export * from './item-codes.ts';
 export * from './item-rules.ts';

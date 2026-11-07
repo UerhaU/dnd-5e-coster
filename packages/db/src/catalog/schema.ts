@@ -231,7 +231,7 @@ export const languageIndex = sqliteTable(
       .primaryKey()
       .references(() => contentEntities.id),
     /** `standard` или `exotic`; `null` — книга вид не указывает. */
-    kind: text('kind', { enum: ['standard', 'exotic'] }),
+    kind: text('kind', { enum: ['standard', 'exotic', 'secret'] }),
     /** Язык, диалектом которого является этот. */
     dialectOf: text('dialect_of').references(() => contentEntities.id),
   },

@@ -30,9 +30,11 @@ export const languageDataSchema = z.strictObject({
   schemaVersion: z.literal(LANGUAGE_SCHEMA_VERSION),
   /**
    * Таблица PHB «Обычные языки» / «Экзотические языки» (и экзотические MTF);
-   * таблицы других книг вид не указывают — `null`.
+   * таблицы других книг вид не указывают — `null`. `secret` — тайный язык класса
+   * (друидический, воровской жаргон; Р85): его даёт особенность, как обычный язык
+   * он не выбирается.
    */
-  kind: z.enum(['standard', 'exotic']).nullable(),
+  kind: z.enum(['standard', 'exotic', 'secret']).nullable(),
   /** «Огры, великаны»; `null` — «—». */
   typicalSpeakers: z.string().min(1).nullable(),
   /** Письменность по книгам: первая — та, что в книге объекта. */

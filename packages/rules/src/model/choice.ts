@@ -67,7 +67,7 @@ const spellChoiceSchema = z.strictObject({
   /** Ключ источника магии: `class:wizard`, `race:high-elf`. */
   sourceKey: z.string().min(1),
   /** Как заклинание попадает в список (документ движка, 15.3). */
-  mode: z.enum(['choiceKnown', 'spellbook', 'prepared', 'atWill']),
+  mode: z.enum(['choiceKnown', 'spellbook', 'prepared', 'atWill', 'oncePerRest', 'granted']),
   /** Уровни заклинаний: `[0]` — заговоры, `[1]` — 1-го уровня. */
   levels: z.array(z.number().int().min(0).max(9)).min(1),
   /** Списки классов, из которых можно выбрать; пусто — любые (`options` решают). */

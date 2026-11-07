@@ -1,4 +1,5 @@
 import type { CatalogEntry, CatalogSnapshot } from '../model/catalog.ts';
+import type { FeatureEffects } from '../model/choice.ts';
 import {
   CHARACTER_BUILD_SCHEMA_VERSION,
   characterBuildSchema,
@@ -7,7 +8,6 @@ import {
 } from '../model/build.ts';
 import type { EngineResult } from '../model/sheet.ts';
 import { computeCharacter } from '../engine.ts';
-import { SEED_EFFECTS } from '../seed-effects.ts';
 import sample from './catalog-sample.json' with { type: 'json' };
 
 // Помощники тестов: образец каталога (scripts/export-rules-fixture.mjs, каталог v18)
@@ -17,7 +17,28 @@ const entries = new Map<string, CatalogEntry>(
   (sample.entries as unknown as CatalogEntry[]).map((entry) => [entry.id, entry]),
 );
 
-export const catalog: CatalogSnapshot = { entries, effects: SEED_EFFECTS };
+export const catalog: CatalogSnapshot = { entries, effects: [] };
+
+/** Механика особенностей объекта из образца каталога (`rules.effects`). */
+export function effectsOf(entityId: string): FeatureEffects[] {
+  const entry = entries.get(entityId);
+  // У заклинаний `rules.effects` — свои эффекты (spell-rules/v1), не механика особенностей.
+  if (!entry || entry.category === 'spell' || entry.category === 'item') return [];
+  return (entry.rules as { effects?: FeatureEffects[] } | null)?.effects ?? [];
+}
+
+/** Снимок, где у объектов нет записанной механики (`rules.effects` убраны). */
+export function withoutEffects(ids: readonly string[]): CatalogSnapshot {
+  const copy = new Map(entries);
+  for (const id of ids) {
+    const entry = copy.get(id);
+    if (!entry) continue;
+    const rules = { ...(entry.rules as Record<string, unknown>) };
+    delete rules['effects'];
+    copy.set(id, { ...entry, rules });
+  }
+  return { entries: copy, effects: [] };
+}
 
 export function ref(id: string): { id: string; revision: number } {
   const entry = entries.get(id);

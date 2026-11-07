@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { featureEffectsField } from './feature-effects-ref.ts';
 import { ABILITIES, DAMAGE_TYPES, idsOf } from './codes.ts';
 import { proficiencyChoiceSchema, TOOL_GROUPS } from './choices.ts';
 import { entityIdSchema } from './entity.ts';
@@ -133,6 +134,15 @@ export const raceRulesSchema = z.strictObject({
   body: raceBodySchema,
   /** Особенности, механика которых не записана данными — только текст (`display_only`). */
   textOnly: z.array(z.string().min(1)),
+  /**
+   * Только у разновидности (Р85): `replace` — её увеличение характеристик заменяет
+   * расовое (разновидность человека, тифлинги SCAG), `add` — добавляется к нему
+   * (холмовой дварф). Раса с хотя бы одной разновидностью `add` требует выбора
+   * разновидности. Ставится вручную (data/reviewed/races/rules.json), не угадывается.
+   */
+  variantMode: z.enum(['add', 'replace']).optional(),
+  /** Механика особенностей `textOnly` данными (`feature-effects/v1`; Р77). */
+  effects: featureEffectsField,
 });
 
 export type RaceRules = z.infer<typeof raceRulesSchema>;

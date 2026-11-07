@@ -43,6 +43,11 @@ export const reviewedRaceFillSchema = z.strictObject({
 const rulesFileSchema = z.strictObject({
   $comment: z.string().optional(),
   fills: z.array(reviewedRaceFillSchema),
+  /**
+   * Р85: у каждой разновидности — заменяет её увеличение характеристик расовое
+   * (`replace`) или добавляется к нему (`add`). Ставится вручную, не угадывается.
+   */
+  variantModes: z.record(z.string().regex(/^race:[a-z0-9-]+$/), z.enum(['add', 'replace'])),
 });
 
 const namesFileSchema = z.strictObject({
@@ -58,6 +63,8 @@ export interface ReviewedRaces {
   blocks: Map<string, ReviewedRaceBlock>;
   /** Ключ — ID расы: data/reviewed/races/rules.json. */
   fills: Map<string, ReviewedRaceFill>;
+  /** ID разновидности → `add` / `replace` (Р85). */
+  variantModes: Map<string, 'add' | 'replace'>;
   invalid: { file: string; message: string }[];
 }
 
@@ -69,6 +76,7 @@ export function loadReviewedRaces(folder: string): ReviewedRaces {
   const invalid: ReviewedRaces['invalid'] = [];
   const blocks = new Map<string, ReviewedRaceBlock>();
   const fills = new Map<string, ReviewedRaceFill>();
+  const variantModes = new Map<string, 'add' | 'replace'>();
   const rulesFile = path.join(folder, 'rules.json');
   if (fs.existsSync(rulesFile)) {
     const rules = rulesFileSchema.safeParse(JSON.parse(fs.readFileSync(rulesFile, 'utf8')));
@@ -77,21 +85,24 @@ export function loadReviewedRaces(folder: string): ReviewedRaces {
       if (fills.has(entry.id)) invalid.push({ file: 'rules.json', message: `повтор ${entry.id}` });
       fills.set(entry.id, entry);
     }
+    for (const [id, mode] of Object.entries(rules.data?.variantModes ?? {})) {
+      variantModes.set(id, mode);
+    }
   }
   const file = path.join(folder, 'names.json');
   if (!fs.existsSync(file)) {
     invalid.push({ file: 'names.json', message: 'файла нет' });
-    return { blocks, fills, invalid };
+    return { blocks, fills, variantModes, invalid };
   }
   const parsed = namesFileSchema.safeParse(JSON.parse(fs.readFileSync(file, 'utf8')));
   if (!parsed.success) {
     invalid.push({ file: 'names.json', message: z.prettifyError(parsed.error) });
-    return { blocks, fills, invalid };
+    return { blocks, fills, variantModes, invalid };
   }
   for (const entry of parsed.data.blocks) {
     const key = raceBlockKey(entry.page, entry.match, entry.book);
     if (blocks.has(key)) invalid.push({ file: 'names.json', message: `повтор «${entry.match}»` });
     blocks.set(key, entry);
   }
-  return { blocks, fills, invalid };
+  return { blocks, fills, variantModes, invalid };
 }

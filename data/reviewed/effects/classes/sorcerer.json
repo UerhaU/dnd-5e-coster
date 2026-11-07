@@ -1,0 +1,180 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:sorcerer": [
+      {
+        "feature": "extra-spells",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; список — заклинания с optionalClasses"
+      },
+      {
+        "feature": "font-of-magic",
+        "textReason": "Очки чародейства — столбец таблицы; гибкое заклинательство — действие"
+      },
+      {
+        "feature": "metamagic",
+        "textReason": "Действие в бою: варианты метамагии — не объекты каталога (этап 4.2)"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "sorcerous-versatility",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "magical-guidance",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "sorcerous-restoration",
+        "textReason": "Отдых: 4 очка чародейства на коротком отдыхе"
+      }
+    ],
+    "subclass:sorcerer-draconic": [
+      {
+        "feature": "dragon-ancestor",
+        "match": "ДРАКОНИЙ ПРЕДОК",
+        "grants": [
+          {
+            "target": "language.draconic",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "choices": [
+          {
+            "id": "ancestry",
+            "label": "Драконий предок",
+            "kind": "option",
+            "count": 1,
+            "options": [
+              "black",
+              "blue",
+              "brass",
+              "bronze",
+              "copper",
+              "gold",
+              "green",
+              "red",
+              "silver",
+              "white"
+            ],
+            "optionGrants": {
+              "black": {
+                "label": "Чёрный",
+                "grants": [],
+                "choices": []
+              },
+              "blue": {
+                "label": "Синий",
+                "grants": [],
+                "choices": []
+              },
+              "brass": {
+                "label": "Латунный",
+                "grants": [],
+                "choices": []
+              },
+              "bronze": {
+                "label": "Бронзовый",
+                "grants": [],
+                "choices": []
+              },
+              "copper": {
+                "label": "Медный",
+                "grants": [],
+                "choices": []
+              },
+              "gold": {
+                "label": "Золотой",
+                "grants": [],
+                "choices": []
+              },
+              "green": {
+                "label": "Зелёный",
+                "grants": [],
+                "choices": []
+              },
+              "red": {
+                "label": "Красный",
+                "grants": [],
+                "choices": []
+              },
+              "silver": {
+                "label": "Серебряный",
+                "grants": [],
+                "choices": []
+              },
+              "white": {
+                "label": "Белый",
+                "grants": [],
+                "choices": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "feature": "draconic-resilience",
+        "match": "ДРАКОНЬЯ УСТОЙЧИВОСТЬ",
+        "grants": [
+          {
+            "target": "hp.per_level",
+            "operation": "add",
+            "value": 1
+          },
+          {
+            "target": "ac.formula",
+            "operation": "formula",
+            "value": {
+              "base": 13,
+              "abilities": ["dex"],
+              "shield": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

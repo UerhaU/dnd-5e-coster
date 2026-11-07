@@ -115,7 +115,7 @@ export function LanguageCardBody({ card }: { card: LanguageEntityResponse }) {
   const { data } = card;
   const base = linksOf(card, 'dialect_of', 'to');
   const dialects = linksOf(card, 'dialect_of', 'from');
-  const kind = { standard: 'Обычный язык', exotic: 'Экзотический язык' };
+  const kind = { standard: 'Обычный язык', exotic: 'Экзотический язык', secret: 'Тайный язык' };
   return (
     <article aria-labelledby="entity-name">
       <Header card={card} kind={data.kind ? kind[data.kind] : 'Язык'} />

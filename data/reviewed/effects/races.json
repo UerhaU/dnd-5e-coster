@@ -1,0 +1,328 @@
+{
+  "entities": {
+    "race:tiefling": [
+      {
+        "feature": "Дьявольское наследие",
+        "grants": [
+          {
+            "target": "spell.spell-thaumaturgy",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "race:tiefling",
+              "mode": "atWill",
+              "ability": "cha"
+            }
+          },
+          {
+            "target": "spell.spell-hellish-rebuke",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "race:tiefling",
+              "mode": "oncePerRest",
+              "ability": "cha"
+            },
+            "unlockLevel": 3
+          },
+          {
+            "target": "spell.spell-darkness",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "race:tiefling",
+              "mode": "oncePerRest",
+              "ability": "cha"
+            },
+            "unlockLevel": 5
+          }
+        ]
+      }
+    ],
+    "race:hill-dwarf": [
+      {
+        "feature": "Дварфийская выдержка",
+        "grants": [
+          {
+            "target": "hp.per_level",
+            "operation": "add",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "race:dwarf": [
+      {
+        "feature": "Знание камня",
+        "textReason": "Ситуативно: удвоенный бонус мастерства к Истории о каменной кладке"
+      }
+    ],
+    "race:variant-human": [
+      {
+        "feature": "Черта",
+        "choices": [
+          {
+            "id": "feat",
+            "label": "Черта",
+            "kind": "feat",
+            "count": 1,
+            "options": null
+          }
+        ]
+      }
+    ],
+    "race:custom-lineage": [
+      {
+        "feature": "Черта",
+        "choices": [
+          {
+            "id": "feat",
+            "label": "Черта",
+            "kind": "feat",
+            "count": 1,
+            "options": null
+          }
+        ]
+      }
+    ],
+    "race:high-elf": [
+      {
+        "feature": "Заговор",
+        "choices": [
+          {
+            "id": "cantrip",
+            "label": "Заговор волшебника",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:wizard:0"],
+            "spell": {
+              "sourceKey": "race:high-elf",
+              "mode": "atWill",
+              "levels": [0],
+              "classLists": ["class:wizard"],
+              "ability": "int"
+            }
+          }
+        ]
+      }
+    ],
+    "race:elf": [
+      {
+        "feature": "Наследие фей",
+        "textReason": "Ситуативно: преимущество против очарования, магия не усыпляет"
+      },
+      {
+        "feature": "Транс",
+        "textReason": "Повествовательное: отдых 4 часа"
+      }
+    ],
+    "race:half-elf": [
+      {
+        "feature": "Наследие фей",
+        "textReason": "Ситуативно: преимущество против очарования, магия не усыпляет"
+      }
+    ],
+    "race:half-orc": [
+      {
+        "feature": "Непоколебимая стойкость",
+        "textReason": "Действие в бою: раз в длинный отдых остаться с 1 хитом"
+      },
+      {
+        "feature": "Свирепые атаки",
+        "textReason": "Действие в бою: лишняя кость урона при критическом попадании"
+      }
+    ],
+    "race:halfling": [
+      {
+        "feature": "Везучий",
+        "textReason": "Действие в бою: переброс 1 на к20"
+      },
+      {
+        "feature": "Храбрый",
+        "textReason": "Ситуативно: преимущество против испуга"
+      },
+      {
+        "feature": "Проворство полуросликов",
+        "textReason": "Действие в бою: перемещение сквозь крупных существ"
+      }
+    ],
+    "race:lightfoot-halfling": [
+      {
+        "feature": "Естественная скрытность",
+        "textReason": "Ситуативно: прятаться за существом крупнее"
+      }
+    ],
+    "race:wood-elf": [
+      {
+        "feature": "Маскировка в дикой местности",
+        "textReason": "Ситуативно: прятаться в природной среде"
+      }
+    ],
+    "race:gnome": [
+      {
+        "feature": "Гномья хитрость",
+        "textReason": "Ситуативно: преимущество на спасброски Инт, Мдр, Хар против магии"
+      }
+    ],
+    "race:rock-gnome": [
+      {
+        "feature": "Ремесленные знания",
+        "textReason": "Ситуативно: удвоенный бонус мастерства к Истории о магических предметах"
+      },
+      {
+        "feature": "Заводная игрушка",
+        "textReason": "Повествовательное"
+      },
+      {
+        "feature": "Зажигалка",
+        "textReason": "Повествовательное"
+      },
+      {
+        "feature": "Музыкальная шкатулка",
+        "textReason": "Повествовательное"
+      }
+    ],
+    "race:dragonborn": [
+      {
+        "feature": "Наследие драконов",
+        "choices": [
+          {
+            "id": "ancestry",
+            "label": "Драконий предок",
+            "kind": "option",
+            "count": 1,
+            "options": [
+              "black",
+              "blue",
+              "brass",
+              "bronze",
+              "copper",
+              "gold",
+              "green",
+              "red",
+              "silver",
+              "white"
+            ],
+            "optionGrants": {
+              "black": {
+                "label": "Чёрный",
+                "grants": [
+                  {
+                    "target": "resistance.acid",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "blue": {
+                "label": "Синий",
+                "grants": [
+                  {
+                    "target": "resistance.lightning",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "brass": {
+                "label": "Латунный",
+                "grants": [
+                  {
+                    "target": "resistance.fire",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "bronze": {
+                "label": "Бронзовый",
+                "grants": [
+                  {
+                    "target": "resistance.lightning",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "copper": {
+                "label": "Медный",
+                "grants": [
+                  {
+                    "target": "resistance.acid",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "gold": {
+                "label": "Золотой",
+                "grants": [
+                  {
+                    "target": "resistance.fire",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "green": {
+                "label": "Зелёный",
+                "grants": [
+                  {
+                    "target": "resistance.poison",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "red": {
+                "label": "Красный",
+                "grants": [
+                  {
+                    "target": "resistance.fire",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "silver": {
+                "label": "Серебряный",
+                "grants": [
+                  {
+                    "target": "resistance.cold",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              },
+              "white": {
+                "label": "Белый",
+                "grants": [
+                  {
+                    "target": "resistance.cold",
+                    "operation": "grant",
+                    "value": true
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "feature": "Оружие дыхания",
+        "textReason": "Действие в бою: урон по области, тип — от предка"
+      },
+      {
+        "feature": "Сопротивление урону",
+        "textReason": "Записано в «Наследии драконов»: тип от предка"
+      }
+    ]
+  }
+}

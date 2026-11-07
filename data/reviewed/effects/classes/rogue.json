@@ -1,0 +1,120 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:rogue": [
+      {
+        "feature": "expertise",
+        "choices": [
+          {
+            "id": "skills",
+            "label": "Компетентность",
+            "kind": "expertise",
+            "count": 2,
+            "options": ["proficient:skill", "item:thieves-tools"]
+          }
+        ],
+        "textReason": "Второй выбор компетентности на 6-м уровне — выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "sneak-attack",
+        "textReason": "Действие в бою; кость — столбец таблицы (resource.sneak_attack)"
+      },
+      {
+        "feature": "thieves-cant",
+        "grants": [
+          {
+            "target": "language.thieves-cant",
+            "operation": "grant",
+            "value": true
+          }
+        ]
+      },
+      {
+        "feature": "cunning-action",
+        "textReason": "Действие в бою: Рывок, Отход, Засада бонусным действием"
+      },
+      {
+        "feature": "steady-aim",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "uncanny-dodge",
+        "textReason": "Действие в бою: реакция — половина урона"
+      },
+      {
+        "feature": "evasion",
+        "textReason": "Действие в бою: спасбросок Ловкости — без урона или половина"
+      },
+      {
+        "feature": "reliable-talent",
+        "textReason": "Ситуативно: в проверках навыков с владением 9 и меньше на к20 считается 10"
+      },
+      {
+        "feature": "blindsense",
+        "textReason": "Ситуативно: знаете о скрытых существах в 10 футах, если слышите"
+      },
+      {
+        "feature": "slippery-mind",
+        "grants": [
+          {
+            "target": "save.wis",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "elusive",
+        "textReason": "Действие в бою: атаки по вам без преимущества"
+      },
+      {
+        "feature": "stroke-of-luck",
+        "textReason": "Действие в бою: промах — попадание, провал проверки — 20"
+      }
+    ]
+  }
+}

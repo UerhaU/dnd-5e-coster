@@ -163,7 +163,7 @@ function collectSubclass(out: Collector, catalog: CatalogAccess, ctx: ClassConte
       out,
       catalog,
       { ...source, title: `${subclass.nameRu}: ${feature.nameRu}` },
-      feature.key ?? feature.nameRu,
+      key,
       level,
       ctx.buildLevel,
       true,

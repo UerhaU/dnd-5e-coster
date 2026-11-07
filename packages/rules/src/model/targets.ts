@@ -40,8 +40,8 @@ export const TARGETS: readonly TargetDef[] = [
   t(
     `save\\.(${ABILITY.slice(1, -1)}|all)`,
     ['proficiency', 'add'],
-    'proficiency: множитель (1); add: число',
-    'Спасбросок',
+    'proficiency: множитель (1); add: число или { ability, min? }',
+    'Спасбросок; `{ ability: "cha", min: 1 }` — модификатор характеристики, не меньше min («Аура защиты»)',
   ),
   t(
     `skill\\.(${CODE}|all)`,
@@ -86,6 +86,12 @@ export const TARGETS: readonly TargetDef[] = [
     'число',
     'Прибавка к КД (с условиями: боевой стиль «Оборона» — в доспехе)',
   ),
+  t(
+    'ac\\.armor_dex_max',
+    ['max'],
+    'число',
+    'Предел Ловкости в доспехе не меньше N: «Мастер средних доспехов» — +3 (условие: средний доспех)',
+  ),
   t('hp\\.max', ['add'], 'число', 'Постоянная прибавка к максимуму хитов'),
   t(
     'hp\\.per_level',
@@ -126,10 +132,10 @@ export const TARGETS: readonly TargetDef[] = [
     'Владение оружием: категория, группа или вид (`weapon.item-longsword`)',
   ),
   t(
-    `tool\\.${ID.replace('[a-z]+:', 'item-')}`,
+    `tool\\.(all|${ID.replace('[a-z]+:', 'item-')})`,
     ['proficiency', 'expertise'],
     'множитель',
-    'Владение инструментом (`tool.item-thieves-tools`)',
+    'Владение инструментом (`tool.item-thieves-tools`); `tool.all` + expertise — компетентность во всех инструментах, которыми есть владение',
   ),
   t('vehicle\\.(land|water)', ['proficiency'], '1', 'Владение транспортом'),
   t(

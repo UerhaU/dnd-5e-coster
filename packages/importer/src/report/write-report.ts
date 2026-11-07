@@ -19,6 +19,7 @@ export function summaryLines(result: BuildResult): string[] {
     backgrounds,
     feats,
     classes,
+    effects,
     materials,
     spellClasses,
     write,
@@ -70,6 +71,11 @@ export function summaryLines(result: BuildResult): string[] {
     ...(classes
       ? [
           `Классы: страниц ${classes.pages} (нет в кэше ${classes.missingPages}, не разобрано ${classes.failedPages}); классов ${classes.classes}, особенностей ${classes.features} (опциональных TCE ${classes.optionalFeatures}); подклассов ${classes.subclasses} (не собрано ${classes.failedSubclasses}), особенностей ${classes.subclassFeatures}, списков заклинаний ${classes.spellLists}; снаряжение: частей ${classes.equipmentParts}, с предметом или группой ${classes.equipmentLinked}`,
+        ]
+      : []),
+    ...(effects
+      ? [
+          `Механика данными (Р77): записей с данными ${effects.data}, только текстом ${effects.text}; ключей особенностей подклассов ${effects.subclassKeys}`,
         ]
       : []),
     ...(spellClasses

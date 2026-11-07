@@ -40,9 +40,28 @@ const namesFileSchema = z.strictObject({
    */
   backgrounds: z.record(z.string().regex(/^\d+$/), z.string().min(1)),
   feats: z.record(z.string().regex(/^\d+$/), z.string().min(1)),
+  /**
+   * Тайные языки классов (Р85): в таблицах языков DnD.su их нет, их даёт особенность
+   * («Друидический», «Воровской жаргон»). Описание — своими словами, не текст сайта (Р47).
+   */
+  secretLanguages: z
+    .array(
+      z.strictObject({
+        id: z.string().regex(/^language:[a-z0-9-]+$/),
+        nameRu: z.string().min(1),
+        nameEn: z.string().min(1),
+        typicalSpeakers: z.string().min(1),
+        script: z.string().min(1).nullable(),
+        description: z.string().min(1),
+      }),
+    )
+    .default([]),
 });
 
+export type SecretLanguage = z.infer<typeof namesFileSchema>['secretLanguages'][number];
+
 export interface ReferenceNames {
+  secretLanguages: SecretLanguage[];
   languages: Map<string, string>;
   conditions: Map<string, string>;
   backgrounds: Map<number, string>;
@@ -58,6 +77,7 @@ export function loadReferenceNames(folder: string): ReferenceNames {
   const toMap = (record: Record<string, string>) =>
     new Map(Object.entries(record).map(([ru, en]) => [nameKey(ru), en]));
   return {
+    secretLanguages: parsed.secretLanguages,
     languages: toMap(parsed.languages),
     conditions: toMap(parsed.conditions),
     backgrounds: byPage(parsed.backgrounds),
@@ -235,6 +255,29 @@ export function collectReference(
       },
     });
   }
+  if (parsed) {
+    for (const secret of names.secretLanguages) {
+      languages.set(secret.id, {
+        raw: {
+          nameRu: secret.nameRu,
+          table: '',
+          typicalSpeakers: secret.typicalSpeakers,
+          script: secret.script,
+          description: [],
+        },
+        nameEn: secret.nameEn,
+        sources: [phb],
+        data: {
+          schemaVersion: 'language/v1',
+          kind: 'secret',
+          typicalSpeakers: secret.typicalSpeakers,
+          scripts: [{ script: secret.script, source: phb.code }],
+          dialectOf: null,
+          description: [{ type: 'paragraph', text: secret.description }],
+        },
+      });
+    }
+  }
   for (const [id, language] of languages) {
     const data = languageDataSchema.safeParse(language.data);
     if (!data.success) {
@@ -257,7 +300,12 @@ export function collectReference(
       schemaVersion: data.data.schemaVersion,
       data: data.data,
       rules: null,
-      sources: language.sources.map((source) => sourceRow(ARTICLES.languages, source)),
+      // Тайный язык — ручной объект: страницы на сайте нет.
+      sources: language.sources.map((source) =>
+        data.data.kind === 'secret'
+          ? { source, dndsuId: null, url: null }
+          : sourceRow(ARTICLES.languages, source),
+      ),
       links: data.data.dialectOf ? [{ toId: data.data.dialectOf, kind: 'dialect_of' }] : [],
       searchBody: [
         data.data.typicalSpeakers,

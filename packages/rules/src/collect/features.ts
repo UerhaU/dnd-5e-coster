@@ -1,4 +1,4 @@
-import type { ChoiceDef } from '../model/choice.ts';
+import type { ChoiceDef, FeatureEffects } from '../model/choice.ts';
 import type { CatalogAccess } from './catalog-access.ts';
 import type { Collector, GrantSource } from './collector.ts';
 
@@ -57,4 +57,19 @@ export function applyFeature(
     out.choose(featureSource, prefixChoice(choice, `${source.entityId}#${feature}.`), buildLevel);
   }
   return true;
+}
+
+/** Все цели записи, включая варианты выбора (`optionGrants`). */
+export function effectTargets(effects: FeatureEffects): Set<string> {
+  const targets = new Set(effects.grants.map((spec) => spec.target));
+  const walk = (choices: readonly ChoiceDef[]): void => {
+    for (const choice of choices) {
+      for (const option of Object.values(choice.optionGrants ?? {})) {
+        for (const spec of option.grants) targets.add(spec.target);
+        walk(option.choices);
+      }
+    }
+  };
+  walk(effects.choices);
+  return targets;
 }

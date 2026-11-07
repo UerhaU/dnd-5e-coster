@@ -162,5 +162,23 @@
     "228": "Righteous Heritor",
     "233": "Scion of the Outer Planes",
     "234": "Strike of the Giants"
-  }
+  },
+  "secretLanguages": [
+    {
+      "id": "language:druidic",
+      "nameRu": "Друидический",
+      "nameEn": "Druidic",
+      "typicalSpeakers": "Друиды",
+      "script": "Друидическая",
+      "description": "Тайный язык друидов. Его знают только друиды, учить ему других запрещено. Даёт особенность друида 1-го уровня; как обычный язык не выбирается."
+    },
+    {
+      "id": "language:thieves-cant",
+      "nameRu": "Воровской жаргон",
+      "nameEn": "Thieves' Cant",
+      "typicalSpeakers": "Плуты",
+      "script": null,
+      "description": "Тайная смесь жаргона, условных слов и знаков, понятная только посвящённым. Даёт особенность плута 1-го уровня; как обычный язык не выбирается."
+    }
+  ]
 }

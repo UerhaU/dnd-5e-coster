@@ -3,7 +3,7 @@ import { CatalogAccess } from './collect/catalog-access.ts';
 import { Collector, type DeclaredChoice, type GrantSource } from './collect/collector.ts';
 import { collectBackground } from './collect/from-background.ts';
 import { collectClass, loadClass, type ClassContext } from './collect/from-class.ts';
-import { collectRace, raceIsComplete } from './collect/from-race.ts';
+import { collectRace } from './collect/from-race.ts';
 import { computeAbilities, computePointBuy } from './compute/abilities.ts';
 import { GrantIndex, type ConditionState } from './compute/aggregate.ts';
 import { computeAttacks } from './compute/attacks.ts';
@@ -308,7 +308,10 @@ function hitPointLevels(build: CharacterBuild, classes: CollectedClass[]): Class
   });
 }
 
-/** Обязательна ли разновидность (вопрос части Б: в данных флага нет; `raceIsComplete`). */
+/**
+ * Обязательна ли разновидность: у расы есть включённая разновидность, которая добавляет
+ * увеличение характеристик к расовому (`variantMode: add`, Р85).
+ */
 function checkSubraceRequired(
   out: Collector,
   catalog: CatalogAccess,
@@ -316,12 +319,13 @@ function checkSubraceRequired(
   subrace: CatalogEntry | null,
 ): void {
   if (subrace) return;
-  const hasVariants = [...catalog.snapshot.entries.values()].some(
-    (entry) => entry.race?.variantOf === race.id && catalog.sourceEnabled(entry),
+  const required = [...catalog.snapshot.entries.values()].some(
+    (entry) =>
+      entry.race?.variantOf === race.id &&
+      catalog.sourceEnabled(entry) &&
+      (entry.rules as { variantMode?: string } | null)?.variantMode !== 'replace',
   );
-  if (!hasVariants) return;
-  const rules = race.rules as Parameters<typeof raceIsComplete>[0] | null;
-  if (rules && !raceIsComplete(rules)) {
+  if (required) {
     out.issue('subrace_required', 'error', `${race.nameRu}: нужно выбрать разновидность`, {
       path: 'subrace',
     });

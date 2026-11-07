@@ -64,7 +64,7 @@ describe('навыки, языки, состояния (статьи-справ�
       { knownSources: [] },
     );
     expect(issues.filter((issue) => issue.severity === 'error')).toEqual([]);
-    expect(stats).toEqual({ skills: 18, languages: 65, conditions: 15 });
+    expect(stats).toEqual({ skills: 18, languages: 67, conditions: 15 });
     const get = (id: string) => entities.find((entity) => entity.id === id);
     expect(get('skill:animal-handling')?.nameEn).toBe('Animal Handling');
     const giant = get('language:giant');

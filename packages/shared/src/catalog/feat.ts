@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { featureEffectsField } from './feature-effects-ref.ts';
 import { ABILITIES, CLASS_IDS, idsOf } from './codes.ts';
 import { proficiencyChoiceSchema, TOOL_GROUPS } from './choices.ts';
 import { entityIdSchema } from './entity.ts';
@@ -114,6 +115,8 @@ export const featRulesSchema = z.strictObject({
   spells: z.array(entityIdSchema),
   /** Что не записано данными — только текстом (`display_only`): строка сайта. */
   textOnly: z.array(z.string().min(1)),
+  /** Механика сверх схемы данными (`feature-effects/v1`, `feature: '*'`; Р77). */
+  effects: featureEffectsField,
 });
 
 export type FeatData = z.infer<typeof featDataSchema>;

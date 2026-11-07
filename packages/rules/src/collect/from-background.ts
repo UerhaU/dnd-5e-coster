@@ -3,7 +3,7 @@ import type { CatalogEntry } from '../model/catalog.ts';
 import { idKey, skillTarget } from '../model/targets.ts';
 import type { CatalogAccess } from './catalog-access.ts';
 import type { Collector, GrantSource } from './collector.ts';
-import { applyFeature } from './features.ts';
+import { applyFeature, effectTargets } from './features.ts';
 import { applyAbilityOption, mixedChoice, toolChoice } from './from-race.ts';
 
 // background-rules/v1 и feat-rules/v1 → выдачи.
@@ -163,8 +163,14 @@ export function collectFeat(
       buildLevel,
     );
   }
+  // Заклинание из схемы, которое запись черты выдаёт сама (с частотой и характеристикой,
+  // в том числе внутри вариантов выбора), второй раз не выдаётся.
+  const own = catalog.effects(entry.id, '*');
+  const ownTargets = own ? effectTargets(own) : new Set<string>();
   for (const spellId of rules.spells) {
-    out.grant(source, `spell.${idKey(spellId)}`, 'grant', { sourceKey: entry.id, mode: 'granted' });
+    const target = `spell.${idKey(spellId)}`;
+    if (ownTargets.has(target)) continue;
+    out.grant(source, target, 'grant', { sourceKey: entry.id, mode: 'granted' });
   }
   // Остальная механика черты — данными части Б (`feature: '*'`).
   const applied = applyFeature(out, catalog, source, '*', level, buildLevel, false);

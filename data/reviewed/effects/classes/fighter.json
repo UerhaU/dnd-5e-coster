@@ -1,0 +1,201 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:fighter": [
+      {
+        "feature": "fighting-style",
+        "choices": [
+          {
+            "id": "style",
+            "label": "Боевой стиль",
+            "kind": "option",
+            "count": 1,
+            "options": [
+              "archery",
+              "defense",
+              "dueling",
+              "great_weapon",
+              "protection",
+              "two_weapon",
+              "blind_fighting",
+              "interception",
+              "superior_technique",
+              "thrown_weapon",
+              "unarmed_fighting"
+            ],
+            "optionGrants": {
+              "archery": {
+                "label": "Стрельба",
+                "grants": [
+                  {
+                    "target": "attack.ranged_weapon",
+                    "operation": "add",
+                    "value": 2
+                  }
+                ],
+                "choices": []
+              },
+              "defense": {
+                "label": "Оборона",
+                "grants": [
+                  {
+                    "target": "ac.bonus",
+                    "operation": "add",
+                    "value": 1,
+                    "conditions": [
+                      {
+                        "kind": "armor",
+                        "state": "any"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "dueling": {
+                "label": "Дуэлянт",
+                "grants": [
+                  {
+                    "target": "damage.melee_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "оружие в одной руке, в другой нет оружия"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "great_weapon": {
+                "label": "Сражение большим оружием",
+                "grants": [],
+                "choices": []
+              },
+              "protection": {
+                "label": "Защита",
+                "grants": [],
+                "choices": []
+              },
+              "two_weapon": {
+                "label": "Сражение двумя оружиями",
+                "grants": [],
+                "choices": []
+              },
+              "blind_fighting": {
+                "label": "Слепой бой",
+                "grants": [
+                  {
+                    "target": "sense.blindsight",
+                    "operation": "max",
+                    "value": 10
+                  }
+                ],
+                "choices": []
+              },
+              "interception": {
+                "label": "Перехват",
+                "grants": [],
+                "choices": []
+              },
+              "superior_technique": {
+                "label": "Превосходящая техника",
+                "grants": [],
+                "choices": []
+              },
+              "thrown_weapon": {
+                "label": "Бой метательным оружием",
+                "grants": [
+                  {
+                    "target": "damage.ranged_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "атака метательным оружием"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "unarmed_fighting": {
+                "label": "Безоружный бой",
+                "grants": [],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: «Сражение большим оружием», «Защита», «Сражение двумя оружиями», «Перехват», «Превосходящая техника», «Безоружный бой» — правила атаки и реакции"
+      },
+      {
+        "feature": "second-wind",
+        "textReason": "Действие в бою: 1к10 + уровень хитов раз в отдых"
+      },
+      {
+        "feature": "action-surge",
+        "textReason": "Действие в бою: дополнительное действие"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "martial-versatility",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "extra-attack",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "indomitable",
+        "textReason": "Действие в бою: переброс спасброска"
+      }
+    ]
+  }
+}

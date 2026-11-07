@@ -1,0 +1,97 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:artificer": [
+      {
+        "feature": "magical-tinkering",
+        "textReason": "Повествовательное"
+      },
+      {
+        "feature": "infuse-item",
+        "textReason": "Инфузии — не объекты каталога; число инфузий — столбец таблицы (этап 4.2)"
+      },
+      {
+        "feature": "right-tool-for-the-job",
+        "textReason": "Действие: создание инструментов ремесленника"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "tool-expertise",
+        "grants": [
+          {
+            "target": "tool.all",
+            "operation": "expertise",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "feature": "flash-of-genius",
+        "textReason": "Действие в бою: реакция — модификатор Интеллекта к проверке или спасброску"
+      },
+      {
+        "feature": "magic-item-adept",
+        "textReason": "Настройка на магические предметы и их создание — этап 6"
+      },
+      {
+        "feature": "spell-storing-item",
+        "textReason": "Действие: предмет с заклинанием"
+      },
+      {
+        "feature": "magic-item-savant",
+        "textReason": "Настройка на магические предметы — этап 6"
+      },
+      {
+        "feature": "magic-item-master",
+        "textReason": "Настройка на магические предметы — этап 6"
+      },
+      {
+        "feature": "soul-of-artifice",
+        "textReason": "Ситуативно: +1 к спасброскам за каждый настроенный предмет (этап 6); реакция при 0 хитов"
+      }
+    ]
+  }
+}

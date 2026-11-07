@@ -84,7 +84,14 @@ export function computeSavingThrows(
     const parts: BreakdownPart[] = [modifierPart(key, abilities)];
     const prof = proficiencyPart(multiplier, grant, pb);
     if (prof) parts.push(prof);
-    const adds = grants.filter((g) => g.operation === 'add');
+    // `{ ability, min }` — модификатор характеристики, не меньше `min`: «Аура защиты».
+    const adds = grants
+      .filter((g) => g.operation === 'add')
+      .map((g) => {
+        const value = g.value as { ability?: AbilityKey; min?: number } | number;
+        if (typeof value !== 'object' || !value.ability) return g;
+        return { ...g, value: Math.max(abilities[value.ability].modifier, value.min ?? -99) };
+      });
     const total = aggregateNumber(adds, `Спасбросок: ${ABILITY_NAMES[key]}`, state, parts);
     result[key] = { proficient: multiplier >= 1, total: total ?? { label: '', total: 0, parts } };
   }

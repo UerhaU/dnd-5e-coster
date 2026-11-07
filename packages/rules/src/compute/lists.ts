@@ -43,13 +43,19 @@ export function listProficiencies(
   return {
     armor: sourced(index, 'armor.', (key) => ARMOR_NAMES[key] ?? key),
     weapons: sourced(index, 'weapon.', (key) => WEAPON_GROUPS[key] ?? entryName(keyId(key))),
+    // `tool.all` — компетентность во всех инструментах, которыми есть владение.
     tools: index
       .withPrefix('tool.')
-      .map(([target, grants]) => ({
-        value: entryName(keyId(target.slice('tool.'.length))),
-        sources: sourcesOf(grants),
-        multiplier: bestMultiplier(grants).multiplier,
-      }))
+      .filter(([target]) => target !== 'tool.all')
+      .map(([target, grants]) => {
+        const own = bestMultiplier(grants).multiplier;
+        const all = own >= 1 ? index.of('tool.all') : [];
+        return {
+          value: entryName(keyId(target.slice('tool.'.length))),
+          sources: sourcesOf([...grants, ...all]),
+          multiplier: bestMultiplier([...grants, ...all]).multiplier,
+        };
+      })
       .sort((a, b) => a.value.localeCompare(b.value, 'ru')),
     vehicles: sourced(index, 'vehicle.', (key) => VEHICLES[key] ?? key),
     languages: sourced(index, 'language.', (key) => entryName(`language:${key}`)),

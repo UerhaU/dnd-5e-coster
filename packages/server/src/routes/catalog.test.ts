@@ -59,7 +59,7 @@ describe('GET /api/catalog/categories', () => {
       { id: 'item', nameRu: 'Снаряжение', count: 68 },
       { id: 'race', nameRu: 'Расы', count: 19 },
       { id: 'skill', nameRu: 'Навыки', count: 18 },
-      { id: 'language', nameRu: 'Языки', count: 65 },
+      { id: 'language', nameRu: 'Языки', count: 67 },
       { id: 'condition', nameRu: 'Состояния', count: 15 },
       { id: 'background', nameRu: 'Предыстории', count: 10 },
       { id: 'feat', nameRu: 'Черты', count: 8 },

@@ -4,6 +4,9 @@ import type { ImportIssue } from '../report/issues.ts';
 import { loadReviewedItems } from '../reviewed/reviewed-items.ts';
 import { loadReviewedRaces } from '../reviewed/reviewed-races.ts';
 import { loadReviewedSpells } from '../reviewed/reviewed-spells.ts';
+import { loadReviewedEffects } from '../reviewed/reviewed-effects.ts';
+import { DEFAULT_PATHS } from '../paths.ts';
+import { attachEffects, type EffectsStats } from './attach-effects.ts';
 import {
   collectReference,
   loadReferenceNames,
@@ -54,6 +57,8 @@ export interface BuildOptions {
   /** Кэш страниц этапа 3 (reference/, backgrounds/, feats/); `null` — без них. */
   characterCacheDir: string | null;
   reviewedCharacterDir: string;
+  /** Механика данными (Р77); по умолчанию — data/reviewed/effects. */
+  reviewedEffectsDir?: string;
   outFile: string;
   /** Прошлая сборка; `null` — с нуля, без переноса ревизий. */
   previousFile: string | null;
@@ -75,6 +80,8 @@ export interface BuildResult {
   backgrounds: BackgroundCollectStats | null;
   feats: FeatCollectStats | null;
   classes: ClassCollectStats | null;
+  /** Механика черт и особенностей данными (без классов и черт в сборке — `null`). */
+  effects: EffectsStats | null;
   /** Связи материальных компонентов (без снаряжения в сборке — `null`). */
   materials: MaterialLinkStats | null;
   /** Связи заклинаний с классами и подклассами (без классов в сборке — `null`). */
@@ -204,6 +211,15 @@ export function buildCatalog(options: BuildOptions): BuildResult {
     ...(feats?.entities ?? []),
     ...(classes?.entities ?? []),
   ];
+  const effects =
+    feats || classes
+      ? attachEffects(
+          entities,
+          loadReviewedEffects(options.reviewedEffectsDir ?? DEFAULT_PATHS.reviewedEffects),
+          issues,
+          { full: options.sourceKind === 'full' },
+        )
+      : null;
   const ledger = options.ledgerDir ? readLedger(options.ledgerDir) : null;
 
   const written = writeCatalog(
@@ -234,6 +250,7 @@ export function buildCatalog(options: BuildOptions): BuildResult {
     backgrounds: backgrounds?.stats ?? null,
     feats: feats?.stats ?? null,
     classes: classes?.stats ?? null,
+    effects,
     materials: materials?.stats ?? null,
     spellClasses,
     write: written.stats,

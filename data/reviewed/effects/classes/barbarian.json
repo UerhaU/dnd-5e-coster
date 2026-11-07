@@ -1,0 +1,191 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:barbarian": [
+      {
+        "feature": "unarmored-defense",
+        "grants": [
+          {
+            "target": "ac.formula",
+            "operation": "formula",
+            "value": {
+              "base": 10,
+              "abilities": ["dex", "con"],
+              "shield": true
+            }
+          }
+        ]
+      },
+      {
+        "feature": "rage",
+        "textReason": "Действие в бою; число и урон ярости — столбцы таблицы (resource.rages, resource.rage_damage)"
+      },
+      {
+        "feature": "reckless-attack",
+        "textReason": "Действие в бою: преимущество на атаки и по вам"
+      },
+      {
+        "feature": "danger-sense",
+        "textReason": "Ситуативно: преимущество на спасброски Ловкости от видимых эффектов"
+      },
+      {
+        "feature": "primal-knowledge",
+        "choices": [
+          {
+            "id": "skill",
+            "label": "Навык варвара",
+            "kind": "skill",
+            "count": 1,
+            "options": [
+              "skill:animal-handling",
+              "skill:athletics",
+              "skill:intimidation",
+              "skill:nature",
+              "skill:perception",
+              "skill:survival"
+            ]
+          }
+        ],
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "fast-movement",
+        "grants": [
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 10,
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "none"
+              }
+            ],
+            "stackingGroup": "not-heavy"
+          },
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 10,
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "light"
+              }
+            ],
+            "stackingGroup": "not-heavy"
+          },
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 10,
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "medium"
+              }
+            ],
+            "stackingGroup": "not-heavy"
+          }
+        ]
+      },
+      {
+        "feature": "extra-attack",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "feral-instinct",
+        "textReason": "Ситуативно: преимущество на инициативу, действие в первом раунде во время ярости"
+      },
+      {
+        "feature": "instinctive-pounce",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "brutal-critical",
+        "textReason": "Действие в бою: лишние кости урона при критическом попадании"
+      },
+      {
+        "feature": "relentless-rage",
+        "textReason": "Действие в бою: спасбросок Телосложения, чтобы остаться с 1 хитом"
+      },
+      {
+        "feature": "persistent-rage",
+        "textReason": "Действие в бою: ярость не кончается раньше времени"
+      },
+      {
+        "feature": "indomitable-might",
+        "textReason": "Ситуативно: проверка Силы не ниже значения Силы"
+      },
+      {
+        "feature": "primal-champion",
+        "grants": [
+          {
+            "target": "ability.str",
+            "operation": "add",
+            "value": 4
+          },
+          {
+            "target": "ability.con",
+            "operation": "add",
+            "value": 4
+          },
+          {
+            "target": "ability_cap.str",
+            "operation": "setBase",
+            "value": 24
+          },
+          {
+            "target": "ability_cap.con",
+            "operation": "setBase",
+            "value": 24
+          }
+        ]
+      }
+    ]
+  }
+}

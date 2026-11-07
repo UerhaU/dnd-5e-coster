@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { computeCharacter } from './engine.ts';
 import { featureEffectsSchema } from './model/choice.ts';
 import { isKnownEffect, TARGETS } from './model/targets.ts';
-import { SEED_EFFECTS } from './seed-effects.ts';
-import { catalog, errors, makeBuild, run } from './fixtures/helpers.ts';
+import { catalog, effectsOf, errors, makeBuild, run, withoutEffects } from './fixtures/helpers.ts';
 import { CONTROL, TIEFLING_WIZARD } from './fixtures/characters.ts';
 import type { CatalogSnapshot } from './model/catalog.ts';
 
@@ -16,8 +15,10 @@ const control = (name: string) => {
 };
 
 describe('словарь эффектов', () => {
-  it('механика особенностей (образец) проходит схему и словарь', () => {
-    for (const effects of SEED_EFFECTS) {
+  it('механика особенностей из каталога (`rules.effects`) проходит схему и словарь', () => {
+    const all = [...catalog.entries.values()].flatMap((entry) => effectsOf(entry.id));
+    expect(all.length).toBeGreaterThan(40);
+    for (const effects of all) {
       expect(featureEffectsSchema.safeParse(effects).success, effects.feature).toBe(true);
       for (const grant of effects.grants) {
         expect(isKnownEffect(grant.target, grant.operation), grant.target).toBe(true);
@@ -34,7 +35,6 @@ describe('словарь эффектов', () => {
     const snapshot: CatalogSnapshot = {
       ...catalog,
       effects: [
-        ...catalog.effects.filter((e) => e.entityId !== 'race:tiefling'),
         {
           schemaVersion: 'feature-effects/v1',
           entityId: 'race:tiefling',
@@ -50,7 +50,7 @@ describe('словарь эффектов', () => {
     );
   });
   it('механика без данных — needs_rule_review, а не пропуск', () => {
-    const snapshot: CatalogSnapshot = { ...catalog, effects: [] };
+    const snapshot = withoutEffects(['race:tiefling']);
     const result = computeCharacter(makeBuild(TIEFLING_WIZARD), snapshot);
     expect(result.sheet.review).toContainEqual({
       sourceId: 'race:tiefling',

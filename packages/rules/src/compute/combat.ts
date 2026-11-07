@@ -182,12 +182,25 @@ export function computeArmorClass(input: AcInput): CharacterSheet['armorClass'] 
   }[] = [];
   if (armor) {
     const ac = armor.rules.armorClass;
-    const dexPart = ac.addDex ? (ac.dexMax !== null ? Math.min(dex, ac.dexMax) : dex) : 0;
+    // Предел Ловкости выше доспешного: «Мастер средних доспехов» — +3 (`ac.armor_dex_max`).
+    const raised = index
+      .of('ac.armor_dex_max')
+      .filter((grant) => checkConditions(grant.conditions, state) === 'yes')
+      .reduce<RuleGrant | null>(
+        (best, grant) => (best && Number(best.value) >= Number(grant.value) ? best : grant),
+        null,
+      );
+    const dexMax =
+      ac.dexMax !== null && raised && Number(raised.value) > ac.dexMax
+        ? Number(raised.value)
+        : ac.dexMax;
+    const dexPart = ac.addDex ? (dexMax !== null ? Math.min(dex, dexMax) : dex) : 0;
     const parts: BreakdownPart[] = [{ label: armor.name, value: ac.base, sourceId: armor.itemId }];
     if (ac.addDex)
       parts.push({
-        label: `Ловкость${ac.dexMax !== null ? ` (не больше +${ac.dexMax})` : ''}`,
+        label: `Ловкость${dexMax !== null ? ` (не больше +${dexMax})` : ''}`,
         value: dexPart,
+        ...(dexMax !== ac.dexMax && raised ? { sourceId: raised.sourceEntityId } : {}),
       });
     candidates.push({ id: armor.itemId, total: ac.base + dexPart, parts, shieldAllowed: true });
   } else {

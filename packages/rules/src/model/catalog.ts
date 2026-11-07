@@ -46,7 +46,11 @@ export interface CatalogEntry {
     subclassIds: string[];
     ritual: boolean;
     concentration: boolean;
+    /** Школа магии (`enchantment`): выбор «заклинание школы» у черт. */
+    school?: string;
   };
+  /** Язык: `secret` — тайный язык класса, как обычный не выбирается (Р85). */
+  language?: { secret: boolean };
   skill?: { ability: string };
 }
 

@@ -1,0 +1,3802 @@
+{
+  "$comment": "Механика черт сверх feat-rules/v1 (Р77): feature \"*\" — черта целиком.",
+  "entities": {
+    "feat:aberrant-dragonmark": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "cantrip",
+            "label": "Заговор чародея",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:sorcerer:0"],
+            "spell": {
+              "sourceKey": "feat:aberrant-dragonmark",
+              "mode": "atWill",
+              "levels": [0],
+              "classLists": [],
+              "ability": "con"
+            }
+          },
+          {
+            "id": "spell",
+            "label": "Заклинание чародея 1-го уровня",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:sorcerer:1"],
+            "spell": {
+              "sourceKey": "feat:aberrant-dragonmark",
+              "mode": "oncePerRest",
+              "levels": [1],
+              "classLists": [],
+              "ability": "con"
+            }
+          }
+        ],
+        "textReason": "Действие в бою: кость хитов при накладывании — временные хиты или урон"
+      }
+    ],
+    "feat:actor": [
+      {
+        "feature": "*",
+        "textReason": "Ситуативно: преимущество на Обман и Выступление в чужом облике; подражание голосам"
+      }
+    ],
+    "feat:adept-of-the-black-robes": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:enchantment:2", "spells:school:necromancy:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-black-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:enchantment:2", "spells:school:necromancy:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-black-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:enchantment:2", "spells:school:necromancy:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-black-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: эффект при накладывании заклинания ячейкой; характеристика — та же, что у «Посвящённого Высшего волшебства»"
+      }
+    ],
+    "feat:adept-of-the-red-robes": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:illusion:2", "spells:school:transmutation:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-red-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:illusion:2", "spells:school:transmutation:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-red-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:illusion:2", "spells:school:transmutation:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-red-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: эффект при накладывании заклинания ячейкой; характеристика — та же, что у «Посвящённого Высшего волшебства»"
+      }
+    ],
+    "feat:adept-of-the-white-robes": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:abjuration:2", "spells:school:divination:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-white-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:abjuration:2", "spells:school:divination:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-white-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 2-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:abjuration:2", "spells:school:divination:2"],
+                    "spell": {
+                      "sourceKey": "feat:adept-of-the-white-robes",
+                      "mode": "oncePerRest",
+                      "levels": [2],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: эффект при накладывании заклинания ячейкой; характеристика — та же, что у «Посвящённого Высшего волшебства»"
+      }
+    ],
+    "feat:agent-of-order": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: удар стазиса"
+      }
+    ],
+    "feat:alert": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "initiative",
+            "operation": "add",
+            "value": 5
+          }
+        ],
+        "textReason": "Ситуативно: вас не застать врасплох; скрытые существа не получают преимущества"
+      }
+    ],
+    "feat:artificer-initiate": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "cantrip",
+            "label": "Заговор изобретателя",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:artificer:0"],
+            "spell": {
+              "sourceKey": "feat:artificer-initiate",
+              "mode": "atWill",
+              "levels": [0],
+              "classLists": [],
+              "ability": "int"
+            }
+          },
+          {
+            "id": "spell",
+            "label": "Заклинание изобретателя 1-го уровня",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:artificer:1"],
+            "spell": {
+              "sourceKey": "feat:artificer-initiate",
+              "mode": "oncePerRest",
+              "levels": [1],
+              "classLists": [],
+              "ability": "int"
+            }
+          }
+        ],
+        "textReason": "Фокусировка инструментами — повествовательное"
+      }
+    ],
+    "feat:athlete": [
+      {
+        "feature": "*",
+        "textReason": "Ситуативно: вставание, лазание, прыжки с разбега"
+      }
+    ],
+    "feat:baleful-scion": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: некротический урон и лечение, число раз — бонус мастерства"
+      }
+    ],
+    "feat:bountiful-luck": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: реакция — переброс союзнику"
+      }
+    ],
+    "feat:cartomancer": [
+      {
+        "feature": "*",
+        "textReason": "Действие: карта с заклинанием, ловкость рук; фокусы выдаются схемой"
+      }
+    ],
+    "feat:charger": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: атака или толчок после рывка"
+      }
+    ],
+    "feat:chef": [
+      {
+        "feature": "*",
+        "textReason": "Отдых: лишние хиты на коротком отдыхе и угощения — временные хиты"
+      }
+    ],
+    "feat:cohort-of-chaos": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: хаотичное вмешательство"
+      }
+    ],
+    "feat:crossbow-expert": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: перезарядка, стрельба вплотную, атака бонусным действием"
+      }
+    ],
+    "feat:crusher": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: перемещение цели и преимущество после критического удара"
+      }
+    ],
+    "feat:defensive-duelist": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: реакция — бонус мастерства к КД против одной атаки"
+      }
+    ],
+    "feat:divinely-favored": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [
+                  {
+                    "target": "spell.spell-augury",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:divinely-favored",
+                      "mode": "oncePerRest",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор жреца",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:cleric:0"],
+                    "spell": {
+                      "sourceKey": "feat:divinely-favored",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  },
+                  {
+                    "id": "alignment",
+                    "label": "Мировоззрение",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["evil", "good", "neutral"],
+                    "optionGrants": {
+                      "evil": {
+                        "label": "Злое",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание колдуна 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:warlock:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      },
+                      "good": {
+                        "label": "Доброе",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание жреца 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:cleric:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      },
+                      "neutral": {
+                        "label": "Нейтральное",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание друида 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [
+                  {
+                    "target": "spell.spell-augury",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:divinely-favored",
+                      "mode": "oncePerRest",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор жреца",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:cleric:0"],
+                    "spell": {
+                      "sourceKey": "feat:divinely-favored",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  },
+                  {
+                    "id": "alignment",
+                    "label": "Мировоззрение",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["evil", "good", "neutral"],
+                    "optionGrants": {
+                      "evil": {
+                        "label": "Злое",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание колдуна 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:warlock:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      },
+                      "good": {
+                        "label": "Доброе",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание жреца 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:cleric:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      },
+                      "neutral": {
+                        "label": "Нейтральное",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание друида 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [
+                  {
+                    "target": "spell.spell-augury",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:divinely-favored",
+                      "mode": "oncePerRest",
+                      "ability": "cha"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор жреца",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:cleric:0"],
+                    "spell": {
+                      "sourceKey": "feat:divinely-favored",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  },
+                  {
+                    "id": "alignment",
+                    "label": "Мировоззрение",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["evil", "good", "neutral"],
+                    "optionGrants": {
+                      "evil": {
+                        "label": "Злое",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание колдуна 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:warlock:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      },
+                      "good": {
+                        "label": "Доброе",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание жреца 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:cleric:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      },
+                      "neutral": {
+                        "label": "Нейтральное",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spell",
+                            "label": "Заклинание друида 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1"],
+                            "spell": {
+                              "sourceKey": "feat:divinely-favored",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Священный символ как фокусировка — повествовательное"
+      }
+    ],
+    "feat:dragon-fear": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: устрашающий рёв вместо оружия дыхания"
+      }
+    ],
+    "feat:dragon-hide": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "ac.formula",
+            "operation": "formula",
+            "value": {
+              "base": 13,
+              "abilities": ["dex"],
+              "shield": true
+            }
+          }
+        ],
+        "textReason": "Действие в бою: когти — безоружный удар 1к4 рубящего урона"
+      }
+    ],
+    "feat:drow-high-magic": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "spell.spell-detect-magic",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:drow-high-magic",
+              "mode": "atWill",
+              "ability": "cha"
+            }
+          },
+          {
+            "target": "spell.spell-levitate",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:drow-high-magic",
+              "mode": "oncePerRest",
+              "ability": "cha"
+            }
+          },
+          {
+            "target": "spell.spell-dispel-magic",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:drow-high-magic",
+              "mode": "oncePerRest",
+              "ability": "cha"
+            }
+          }
+        ]
+      }
+    ],
+    "feat:dual-wielder": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "ac.bonus",
+            "operation": "add",
+            "value": 1,
+            "conditions": [
+              {
+                "kind": "text",
+                "text": "по оружию ближнего боя в каждой руке"
+              }
+            ]
+          }
+        ],
+        "textReason": "Действие в бою: бой двумя нелёгкими оружиями, доставание двух оружий"
+      }
+    ],
+    "feat:dungeon-delver": [
+      {
+        "feature": "*",
+        "textReason": "Ситуативно: преимущество против ловушек, сопротивление урону ловушек, поиск на обычной скорости"
+      }
+    ],
+    "feat:durable": [
+      {
+        "feature": "*",
+        "textReason": "Отдых: кость хитов восстанавливает не меньше удвоенного модификатора Телосложения"
+      }
+    ],
+    "feat:dwarven-fortitude": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: Уклонение — трата кости хитов на лечение"
+      }
+    ],
+    "feat:eldritch-adept": [
+      {
+        "feature": "*",
+        "textReason": "Таинственное воззвание колдуна: воззвания не объекты каталога, выбор — этап 4.2"
+      }
+    ],
+    "feat:elemental-adept": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: заклинания игнорируют сопротивление выбранному урону, единицы — как двойки"
+      }
+    ],
+    "feat:elven-accuracy": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: переброс одной кости при преимуществе"
+      }
+    ],
+    "feat:ember-of-the-fire-giant": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "resistance.fire",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Действие в бою: огненная вспышка вместо атаки"
+      }
+    ],
+    "feat:fade-away": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: реакция — невидимость после урона"
+      }
+    ],
+    "feat:fey-teleportation": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "language.sylvan",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "spell.spell-misty-step",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:fey-teleportation",
+              "mode": "oncePerRest",
+              "ability": "int"
+            }
+          }
+        ],
+        "textReason": "Туманный шаг восстанавливается и на коротком отдыхе"
+      }
+    ],
+    "feat:fey-touched": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [
+                  {
+                    "target": "spell.spell-misty-step",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:fey-touched",
+                      "mode": "oncePerRest",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня (прорицание или очарование)",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:divination:1", "spells:school:enchantment:1"],
+                    "spell": {
+                      "sourceKey": "feat:fey-touched",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [
+                  {
+                    "target": "spell.spell-misty-step",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:fey-touched",
+                      "mode": "oncePerRest",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня (прорицание или очарование)",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:divination:1", "spells:school:enchantment:1"],
+                    "spell": {
+                      "sourceKey": "feat:fey-touched",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [
+                  {
+                    "target": "spell.spell-misty-step",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:fey-touched",
+                      "mode": "oncePerRest",
+                      "ability": "cha"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня (прорицание или очарование)",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:divination:1", "spells:school:enchantment:1"],
+                    "spell": {
+                      "sourceKey": "feat:fey-touched",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Характеристика заклинаний — та же, что выбрана в увеличении"
+      }
+    ],
+    "feat:fighting-initiate": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "style",
+            "label": "Боевой стиль",
+            "kind": "option",
+            "count": 1,
+            "options": [
+              "archery",
+              "defense",
+              "dueling",
+              "great_weapon",
+              "protection",
+              "two_weapon",
+              "blind_fighting",
+              "interception",
+              "superior_technique",
+              "thrown_weapon",
+              "unarmed_fighting"
+            ],
+            "optionGrants": {
+              "archery": {
+                "label": "Стрельба",
+                "grants": [
+                  {
+                    "target": "attack.ranged_weapon",
+                    "operation": "add",
+                    "value": 2
+                  }
+                ],
+                "choices": []
+              },
+              "defense": {
+                "label": "Оборона",
+                "grants": [
+                  {
+                    "target": "ac.bonus",
+                    "operation": "add",
+                    "value": 1,
+                    "conditions": [
+                      {
+                        "kind": "armor",
+                        "state": "any"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "dueling": {
+                "label": "Дуэлянт",
+                "grants": [
+                  {
+                    "target": "damage.melee_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "оружие в одной руке, в другой нет оружия"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "great_weapon": {
+                "label": "Сражение большим оружием",
+                "grants": [],
+                "choices": []
+              },
+              "protection": {
+                "label": "Защита",
+                "grants": [],
+                "choices": []
+              },
+              "two_weapon": {
+                "label": "Сражение двумя оружиями",
+                "grants": [],
+                "choices": []
+              },
+              "blind_fighting": {
+                "label": "Слепой бой",
+                "grants": [
+                  {
+                    "target": "sense.blindsight",
+                    "operation": "max",
+                    "value": 10
+                  }
+                ],
+                "choices": []
+              },
+              "interception": {
+                "label": "Перехват",
+                "grants": [],
+                "choices": []
+              },
+              "superior_technique": {
+                "label": "Превосходящая техника",
+                "grants": [],
+                "choices": []
+              },
+              "thrown_weapon": {
+                "label": "Бой метательным оружием",
+                "grants": [
+                  {
+                    "target": "damage.ranged_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "атака метательным оружием"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "unarmed_fighting": {
+                "label": "Безоружный бой",
+                "grants": [],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: «Сражение большим оружием», «Защита», «Сражение двумя оружиями», «Перехват», «Превосходящая техника», «Безоружный бой» — правила атаки и реакции"
+      }
+    ],
+    "feat:flames-of-phlegethos": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: переброс единиц огненного урона, огненный покров"
+      }
+    ],
+    "feat:fury-of-the-frost-giant": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "resistance.cold",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Действие в бою: реакция — холодный ответ"
+      }
+    ],
+    "feat:gift-of-the-chromatic-dragon": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: стихийное оружие бонусным действием; реакция — сопротивление урону"
+      }
+    ],
+    "feat:gift-of-the-gem-dragon": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: реакция — телекинетический ответ"
+      }
+    ],
+    "feat:gift-of-the-metallic-dragon": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [
+                  {
+                    "target": "spell.spell-cure-wounds",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:gift-of-the-metallic-dragon",
+                      "mode": "oncePerRest",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [
+                  {
+                    "target": "spell.spell-cure-wounds",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:gift-of-the-metallic-dragon",
+                      "mode": "oncePerRest",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [
+                  {
+                    "target": "spell.spell-cure-wounds",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:gift-of-the-metallic-dragon",
+                      "mode": "oncePerRest",
+                      "ability": "cha"
+                    }
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: реакция — защитные крылья"
+      }
+    ],
+    "feat:grappler": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: преимущество против схваченного, обездвиживание"
+      }
+    ],
+    "feat:great-weapon-master": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: −5 к атаке / +10 к урону, атака бонусным действием"
+      }
+    ],
+    "feat:guile-of-the-cloud-giant": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: реакция — облачный шаг"
+      }
+    ],
+    "feat:gunner": [
+      {
+        "feature": "*",
+        "textReason": "Ситуативно: перезарядка без штрафа, стрельба вплотную"
+      }
+    ],
+    "feat:healer": [
+      {
+        "feature": "*",
+        "textReason": "Действие: набор целителя лечит и стабилизирует"
+      }
+    ],
+    "feat:heavily-armored": [
+      {
+        "feature": "*",
+        "textReason": "Вся механика — в схеме feat-rules/v1"
+      }
+    ],
+    "feat:heavy-armor-master": [
+      {
+        "feature": "*",
+        "textReason": "Ситуативно: в тяжёлом доспехе урон от немагического оружия меньше на 3"
+      }
+    ],
+    "feat:infernal-constitution": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "resistance.cold",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "resistance.poison",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: преимущество на спасброски против отравления"
+      }
+    ],
+    "feat:initiate-of-high-sorcery": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор волшебника",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:wizard:0"],
+                    "spell": {
+                      "sourceKey": "feat:initiate-of-high-sorcery",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  },
+                  {
+                    "id": "moon",
+                    "label": "Луна",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["nuitari", "lunitari", "solinari"],
+                    "optionGrants": {
+                      "nuitari": {
+                        "label": "Нуитари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:dissonant-whispers",
+                              "spell:false-life",
+                              "spell:hex",
+                              "spell:ray-of-sickness"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      },
+                      "lunitari": {
+                        "label": "Лунитари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:color-spray",
+                              "spell:disguise-self",
+                              "spell:feather-fall",
+                              "spell:longstrider"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      },
+                      "solinari": {
+                        "label": "Солинари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:comprehend-languages",
+                              "spell:detect-evil-and-good",
+                              "spell:protection-from-evil-and-good",
+                              "spell:shield"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор волшебника",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:wizard:0"],
+                    "spell": {
+                      "sourceKey": "feat:initiate-of-high-sorcery",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  },
+                  {
+                    "id": "moon",
+                    "label": "Луна",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["nuitari", "lunitari", "solinari"],
+                    "optionGrants": {
+                      "nuitari": {
+                        "label": "Нуитари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:dissonant-whispers",
+                              "spell:false-life",
+                              "spell:hex",
+                              "spell:ray-of-sickness"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      },
+                      "lunitari": {
+                        "label": "Лунитари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:color-spray",
+                              "spell:disguise-self",
+                              "spell:feather-fall",
+                              "spell:longstrider"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      },
+                      "solinari": {
+                        "label": "Солинари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:comprehend-languages",
+                              "spell:detect-evil-and-good",
+                              "spell:protection-from-evil-and-good",
+                              "spell:shield"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор волшебника",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:wizard:0"],
+                    "spell": {
+                      "sourceKey": "feat:initiate-of-high-sorcery",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  },
+                  {
+                    "id": "moon",
+                    "label": "Луна",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["nuitari", "lunitari", "solinari"],
+                    "optionGrants": {
+                      "nuitari": {
+                        "label": "Нуитари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:dissonant-whispers",
+                              "spell:false-life",
+                              "spell:hex",
+                              "spell:ray-of-sickness"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      },
+                      "lunitari": {
+                        "label": "Лунитари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:color-spray",
+                              "spell:disguise-self",
+                              "spell:feather-fall",
+                              "spell:longstrider"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      },
+                      "solinari": {
+                        "label": "Солинари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "spells",
+                            "label": "Лунные заклинания",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:comprehend-languages",
+                              "spell:detect-evil-and-good",
+                              "spell:protection-from-evil-and-good",
+                              "spell:shield"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:initiate-of-high-sorcery",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "feat:inspiring-leader": [
+      {
+        "feature": "*",
+        "textReason": "Действие: речь даёт союзникам временные хиты"
+      }
+    ],
+    "feat:keen-mind": [
+      {
+        "feature": "*",
+        "textReason": "Ситуативно: стороны света, время до рассвета, память на месяц"
+      }
+    ],
+    "feat:keenness-of-the-stone-giant": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "sense.darkvision",
+            "operation": "max",
+            "value": 60
+          }
+        ],
+        "textReason": "Действие в бою: брошенный камень"
+      }
+    ],
+    "feat:knight-of-the-crown": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: командующий удар"
+      }
+    ],
+    "feat:knight-of-the-rose": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: воодушевляющее присутствие"
+      }
+    ],
+    "feat:knight-of-the-sword": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: удар по боевому духу"
+      }
+    ],
+    "feat:lightly-armored": [
+      {
+        "feature": "*",
+        "textReason": "Вся механика — в схеме feat-rules/v1"
+      }
+    ],
+    "feat:linguist": [
+      {
+        "feature": "*",
+        "textReason": "Шифры — повествовательное"
+      }
+    ],
+    "feat:lucky": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: очки удачи — переброс к20"
+      }
+    ],
+    "feat:mage-slayer": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: реакция против заклинателя, помеха концентрации, преимущество на спасброски"
+      }
+    ],
+    "feat:magic-initiate": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "class",
+            "label": "Класс",
+            "kind": "option",
+            "count": 1,
+            "options": ["bard", "cleric", "druid", "sorcerer", "warlock", "wizard"],
+            "optionGrants": {
+              "bard": {
+                "label": "Бард",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:class:bard:0"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  },
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:bard:1"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "cleric": {
+                "label": "Жрец",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:class:cleric:0"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  },
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:cleric:1"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "druid": {
+                "label": "Друид",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:class:druid:0"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  },
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:druid:1"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "sorcerer": {
+                "label": "Чародей",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:class:sorcerer:0"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  },
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:sorcerer:1"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "warlock": {
+                "label": "Колдун",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:class:warlock:0"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  },
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:warlock:1"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "wizard": {
+                "label": "Волшебник",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrips",
+                    "label": "Заговоры",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:class:wizard:0"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  },
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:wizard:1"],
+                    "spell": {
+                      "sourceKey": "feat:magic-initiate",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "feat:martial-adept": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: приёмы и кость превосходства — приёмы не объекты каталога (этап 4.2)"
+      }
+    ],
+    "feat:medium-armor-master": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "ac.armor_dex_max",
+            "operation": "max",
+            "value": 3,
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "medium"
+              }
+            ]
+          }
+        ],
+        "textReason": "Ситуативно: средний доспех не мешает Скрытности"
+      }
+    ],
+    "feat:metamagic-adept": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: метамагия и очки чародейства — варианты не объекты каталога"
+      }
+    ],
+    "feat:mobile": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 10
+          }
+        ],
+        "textReason": "Действие в бою: рывок по труднопроходимой местности, без провоцированных атак"
+      }
+    ],
+    "feat:moderately-armored": [
+      {
+        "feature": "*",
+        "textReason": "Вся механика — в схеме feat-rules/v1"
+      }
+    ],
+    "feat:mounted-combatant": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: преимущество верхом, защита скакуна"
+      }
+    ],
+    "feat:observant": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "passive.perception",
+            "operation": "add",
+            "value": 5
+          },
+          {
+            "target": "passive.investigation",
+            "operation": "add",
+            "value": 5
+          }
+        ],
+        "textReason": "Чтение по губам — повествовательное"
+      }
+    ],
+    "feat:orcish-fury": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: лишняя кость урона, атака реакцией"
+      }
+    ],
+    "feat:outlands-envoy": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [
+                  {
+                    "target": "spell.spell-misty-step",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:outlands-envoy",
+                      "mode": "oncePerRest",
+                      "ability": "int"
+                    }
+                  },
+                  {
+                    "target": "spell.spell-tongues",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:outlands-envoy",
+                      "mode": "oncePerRest",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [
+                  {
+                    "target": "spell.spell-misty-step",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:outlands-envoy",
+                      "mode": "oncePerRest",
+                      "ability": "wis"
+                    }
+                  },
+                  {
+                    "target": "spell.spell-tongues",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:outlands-envoy",
+                      "mode": "oncePerRest",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [
+                  {
+                    "target": "spell.spell-misty-step",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:outlands-envoy",
+                      "mode": "oncePerRest",
+                      "ability": "cha"
+                    }
+                  },
+                  {
+                    "target": "spell.spell-tongues",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:outlands-envoy",
+                      "mode": "oncePerRest",
+                      "ability": "cha"
+                    }
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "feat:piercer": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: переброс кости колющего урона, лишняя кость при критическом"
+      }
+    ],
+    "feat:planar-wanderer": [
+      {
+        "feature": "*",
+        "textReason": "Ситуативно: сопротивление кислоте, холоду или огню выбирается после каждого длинного отдыха; порталы"
+      }
+    ],
+    "feat:poisoner": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: яд игнорирует сопротивление, нанесение яда бонусным действием"
+      }
+    ],
+    "feat:polearm-master": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: атака древком бонусным действием, атака реакцией при приближении"
+      }
+    ],
+    "feat:prodigy": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "expertise",
+            "label": "Компетентность",
+            "kind": "expertise",
+            "count": 1,
+            "options": ["proficient:skill"]
+          }
+        ]
+      }
+    ],
+    "feat:resilient": [
+      {
+        "feature": "*",
+        "textReason": "Вся механика — в схеме feat-rules/v1"
+      }
+    ],
+    "feat:revenant-blade": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "ac.bonus",
+            "operation": "add",
+            "value": 1,
+            "conditions": [
+              {
+                "kind": "text",
+                "text": "двойной скимитар в двух руках"
+              }
+            ]
+          }
+        ],
+        "textReason": "Двойной скимитар получает свойство «фехтовальное»"
+      }
+    ],
+    "feat:righteous-heritor": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: реакция — снижение урона союзнику"
+      }
+    ],
+    "feat:ritual-caster": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "class",
+            "label": "Класс",
+            "kind": "option",
+            "count": 1,
+            "options": ["bard", "cleric", "druid", "sorcerer", "warlock", "wizard"],
+            "optionGrants": {
+              "bard": {
+                "label": "Бард",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "rituals",
+                    "label": "Ритуалы 1-го уровня",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:ritual:class:bard:1"],
+                    "spell": {
+                      "sourceKey": "feat:ritual-caster",
+                      "mode": "granted",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "cleric": {
+                "label": "Жрец",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "rituals",
+                    "label": "Ритуалы 1-го уровня",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:ritual:class:cleric:1"],
+                    "spell": {
+                      "sourceKey": "feat:ritual-caster",
+                      "mode": "granted",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "druid": {
+                "label": "Друид",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "rituals",
+                    "label": "Ритуалы 1-го уровня",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:ritual:class:druid:1"],
+                    "spell": {
+                      "sourceKey": "feat:ritual-caster",
+                      "mode": "granted",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "sorcerer": {
+                "label": "Чародей",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "rituals",
+                    "label": "Ритуалы 1-го уровня",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:ritual:class:sorcerer:1"],
+                    "spell": {
+                      "sourceKey": "feat:ritual-caster",
+                      "mode": "granted",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "warlock": {
+                "label": "Колдун",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "rituals",
+                    "label": "Ритуалы 1-го уровня",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:ritual:class:warlock:1"],
+                    "spell": {
+                      "sourceKey": "feat:ritual-caster",
+                      "mode": "granted",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "wizard": {
+                "label": "Волшебник",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "rituals",
+                    "label": "Ритуалы 1-го уровня",
+                    "kind": "spell",
+                    "count": 2,
+                    "options": ["spells:ritual:class:wizard:1"],
+                    "spell": {
+                      "sourceKey": "feat:ritual-caster",
+                      "mode": "granted",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Заклинания книги ритуалов — только как ритуалы; новые ритуалы переписываются"
+      }
+    ],
+    "feat:rune-shaper": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: руны — число рун от бонуса мастерства, заклинания рун"
+      }
+    ],
+    "feat:savage-attacker": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: переброс урона оружием раз в ход"
+      }
+    ],
+    "feat:scion-of-the-outer-planes": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "plane",
+                    "label": "Внешний план",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["chaotic", "evil", "good", "lawful", "outlands"],
+                    "optionGrants": {
+                      "chaotic": {
+                        "label": "Хаотичный Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.poison",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-minor-illusion",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "int"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "evil": {
+                        "label": "Злой Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.necrotic",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-chill-touch",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "int"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "good": {
+                        "label": "Добрый Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.radiant",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-sacred-flame",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "int"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "lawful": {
+                        "label": "Законный Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.force",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-guidance",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "int"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "outlands": {
+                        "label": "Внешние земли",
+                        "grants": [
+                          {
+                            "target": "resistance.psychic",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-mage-hand",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "int"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      }
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "plane",
+                    "label": "Внешний план",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["chaotic", "evil", "good", "lawful", "outlands"],
+                    "optionGrants": {
+                      "chaotic": {
+                        "label": "Хаотичный Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.poison",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-minor-illusion",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "wis"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "evil": {
+                        "label": "Злой Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.necrotic",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-chill-touch",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "wis"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "good": {
+                        "label": "Добрый Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.radiant",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-sacred-flame",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "wis"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "lawful": {
+                        "label": "Законный Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.force",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-guidance",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "wis"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "outlands": {
+                        "label": "Внешние земли",
+                        "grants": [
+                          {
+                            "target": "resistance.psychic",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-mage-hand",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "wis"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      }
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "plane",
+                    "label": "Внешний план",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["chaotic", "evil", "good", "lawful", "outlands"],
+                    "optionGrants": {
+                      "chaotic": {
+                        "label": "Хаотичный Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.poison",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-minor-illusion",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "cha"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "evil": {
+                        "label": "Злой Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.necrotic",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-chill-touch",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "cha"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "good": {
+                        "label": "Добрый Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.radiant",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-sacred-flame",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "cha"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "lawful": {
+                        "label": "Законный Внешний план",
+                        "grants": [
+                          {
+                            "target": "resistance.force",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-guidance",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "cha"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      },
+                      "outlands": {
+                        "label": "Внешние земли",
+                        "grants": [
+                          {
+                            "target": "resistance.psychic",
+                            "operation": "grant",
+                            "value": true
+                          },
+                          {
+                            "target": "spell.spell-mage-hand",
+                            "operation": "grant",
+                            "value": {
+                              "sourceKey": "feat:scion-of-the-outer-planes",
+                              "mode": "atWill",
+                              "ability": "cha"
+                            }
+                          }
+                        ],
+                        "choices": []
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "feat:second-chance": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: реакция — переброс попадания по вам"
+      }
+    ],
+    "feat:sentinel": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: провоцированные атаки останавливают цель"
+      }
+    ],
+    "feat:shadow-touched": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [
+                  {
+                    "target": "spell.spell-invisibility",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:shadow-touched",
+                      "mode": "oncePerRest",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня (иллюзия или некромантия)",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:illusion:1", "spells:school:necromancy:1"],
+                    "spell": {
+                      "sourceKey": "feat:shadow-touched",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [
+                  {
+                    "target": "spell.spell-invisibility",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:shadow-touched",
+                      "mode": "oncePerRest",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня (иллюзия или некромантия)",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:illusion:1", "spells:school:necromancy:1"],
+                    "spell": {
+                      "sourceKey": "feat:shadow-touched",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [
+                  {
+                    "target": "spell.spell-invisibility",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:shadow-touched",
+                      "mode": "oncePerRest",
+                      "ability": "cha"
+                    }
+                  }
+                ],
+                "choices": [
+                  {
+                    "id": "spell",
+                    "label": "Заклинание 1-го уровня (иллюзия или некромантия)",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:school:illusion:1", "spells:school:necromancy:1"],
+                    "spell": {
+                      "sourceKey": "feat:shadow-touched",
+                      "mode": "oncePerRest",
+                      "levels": [1],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Характеристика заклинаний — та же, что выбрана в увеличении"
+      }
+    ],
+    "feat:sharpshooter": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: −5 к атаке / +10 к урону, без помехи на дальней дистанции, игнор укрытия"
+      }
+    ],
+    "feat:shield-master": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: толчок щитом, щит к спасброскам Ловкости, Уклонение"
+      }
+    ],
+    "feat:skill-expert": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "expertise",
+            "label": "Компетентность",
+            "kind": "expertise",
+            "count": 1,
+            "options": ["proficient:skill"]
+          }
+        ]
+      }
+    ],
+    "feat:skilled": [
+      {
+        "feature": "*",
+        "textReason": "Вся механика — в схеме feat-rules/v1"
+      }
+    ],
+    "feat:skulker": [
+      {
+        "feature": "*",
+        "textReason": "Ситуативно: прятаться в слабом укрытии, промах не выдаёт, тусклый свет не мешает Восприятию"
+      }
+    ],
+    "feat:slasher": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: замедление цели, помеха после критического"
+      }
+    ],
+    "feat:soul-of-the-storm-giant": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: буревая аура, реакция"
+      }
+    ],
+    "feat:spell-sniper": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "class",
+            "label": "Класс",
+            "kind": "option",
+            "count": 1,
+            "options": ["bard", "cleric", "druid", "sorcerer", "warlock", "wizard"],
+            "optionGrants": {
+              "bard": {
+                "label": "Бард",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор с броском атаки",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:bard:0"],
+                    "spell": {
+                      "sourceKey": "feat:spell-sniper",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "cleric": {
+                "label": "Жрец",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор с броском атаки",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:cleric:0"],
+                    "spell": {
+                      "sourceKey": "feat:spell-sniper",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "druid": {
+                "label": "Друид",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор с броском атаки",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:druid:0"],
+                    "spell": {
+                      "sourceKey": "feat:spell-sniper",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "wis"
+                    }
+                  }
+                ]
+              },
+              "sorcerer": {
+                "label": "Чародей",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор с броском атаки",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:sorcerer:0"],
+                    "spell": {
+                      "sourceKey": "feat:spell-sniper",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "warlock": {
+                "label": "Колдун",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор с броском атаки",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:warlock:0"],
+                    "spell": {
+                      "sourceKey": "feat:spell-sniper",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "cha"
+                    }
+                  }
+                ]
+              },
+              "wizard": {
+                "label": "Волшебник",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "cantrip",
+                    "label": "Заговор с броском атаки",
+                    "kind": "spell",
+                    "count": 1,
+                    "options": ["spells:class:wizard:0"],
+                    "spell": {
+                      "sourceKey": "feat:spell-sniper",
+                      "mode": "atWill",
+                      "levels": [0],
+                      "classLists": [],
+                      "ability": "int"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Ситуативно: удвоенная дистанция заклинаний с броском атаки, игнор укрытия"
+      }
+    ],
+    "feat:squat-nimbleness": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 5
+          }
+        ],
+        "textReason": "Ситуативно: преимущество при высвобождении из захвата"
+      }
+    ],
+    "feat:squire-of-solamnia": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: точный удар, помощь верхом"
+      }
+    ],
+    "feat:strike-of-the-giants": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: удар великана — эффект по выбранному великану"
+      }
+    ],
+    "feat:strixhaven-initiate": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "college",
+                    "label": "Факультет",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["lorehold", "prismari", "quandrix", "silverquill", "witherbloom"],
+                    "optionGrants": {
+                      "lorehold": {
+                        "label": "Лорхолд",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": ["spell:light", "spell:sacred-flame", "spell:thaumaturgy"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:cleric:1", "spells:class:wizard:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      },
+                      "prismari": {
+                        "label": "Призмари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:fire-bolt",
+                              "spell:prestidigitation",
+                              "spell:ray-of-frost"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:bard:1", "spells:class:sorcerer:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      },
+                      "quandrix": {
+                        "label": "Квандрикс",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": ["spell:druidcraft", "spell:guidance", "spell:mage-hand"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1", "spells:class:wizard:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      },
+                      "silverquill": {
+                        "label": "Сильверквилл",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:sacred-flame",
+                              "spell:thaumaturgy",
+                              "spell:vicious-mockery"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:bard:1", "spells:class:cleric:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      },
+                      "witherbloom": {
+                        "label": "Визерблум",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:chill-touch",
+                              "spell:druidcraft",
+                              "spell:spare-the-dying"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1", "spells:class:warlock:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "int"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "college",
+                    "label": "Факультет",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["lorehold", "prismari", "quandrix", "silverquill", "witherbloom"],
+                    "optionGrants": {
+                      "lorehold": {
+                        "label": "Лорхолд",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": ["spell:light", "spell:sacred-flame", "spell:thaumaturgy"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:cleric:1", "spells:class:wizard:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      },
+                      "prismari": {
+                        "label": "Призмари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:fire-bolt",
+                              "spell:prestidigitation",
+                              "spell:ray-of-frost"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:bard:1", "spells:class:sorcerer:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      },
+                      "quandrix": {
+                        "label": "Квандрикс",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": ["spell:druidcraft", "spell:guidance", "spell:mage-hand"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1", "spells:class:wizard:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      },
+                      "silverquill": {
+                        "label": "Сильверквилл",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:sacred-flame",
+                              "spell:thaumaturgy",
+                              "spell:vicious-mockery"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:bard:1", "spells:class:cleric:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      },
+                      "witherbloom": {
+                        "label": "Визерблум",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:chill-touch",
+                              "spell:druidcraft",
+                              "spell:spare-the-dying"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1", "spells:class:warlock:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "wis"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "college",
+                    "label": "Факультет",
+                    "kind": "option",
+                    "count": 1,
+                    "options": ["lorehold", "prismari", "quandrix", "silverquill", "witherbloom"],
+                    "optionGrants": {
+                      "lorehold": {
+                        "label": "Лорхолд",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": ["spell:light", "spell:sacred-flame", "spell:thaumaturgy"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:cleric:1", "spells:class:wizard:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      },
+                      "prismari": {
+                        "label": "Призмари",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:fire-bolt",
+                              "spell:prestidigitation",
+                              "spell:ray-of-frost"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:bard:1", "spells:class:sorcerer:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      },
+                      "quandrix": {
+                        "label": "Квандрикс",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": ["spell:druidcraft", "spell:guidance", "spell:mage-hand"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1", "spells:class:wizard:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      },
+                      "silverquill": {
+                        "label": "Сильверквилл",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:sacred-flame",
+                              "spell:thaumaturgy",
+                              "spell:vicious-mockery"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:bard:1", "spells:class:cleric:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      },
+                      "witherbloom": {
+                        "label": "Визерблум",
+                        "grants": [],
+                        "choices": [
+                          {
+                            "id": "cantrips",
+                            "label": "Заговоры",
+                            "kind": "spell",
+                            "count": 2,
+                            "options": [
+                              "spell:chill-touch",
+                              "spell:druidcraft",
+                              "spell:spare-the-dying"
+                            ],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "atWill",
+                              "levels": [0],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          },
+                          {
+                            "id": "spell",
+                            "label": "Заклинание 1-го уровня",
+                            "kind": "spell",
+                            "count": 1,
+                            "options": ["spells:class:druid:1", "spells:class:warlock:1"],
+                            "spell": {
+                              "sourceKey": "feat:strixhaven-initiate",
+                              "mode": "oncePerRest",
+                              "levels": [1],
+                              "classLists": [],
+                              "ability": "cha"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "feat:strixhaven-mascot": [
+      {
+        "feature": "*",
+        "textReason": "Фамильяр-талисман: обмен местами, действия фамильяра"
+      }
+    ],
+    "feat:svirfneblin-magic": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "spell.spell-nondetection",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:svirfneblin-magic",
+              "mode": "atWill",
+              "ability": "int"
+            }
+          },
+          {
+            "target": "spell.spell-blindness-deafness",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:svirfneblin-magic",
+              "mode": "oncePerRest",
+              "ability": "int"
+            }
+          },
+          {
+            "target": "spell.spell-blur",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:svirfneblin-magic",
+              "mode": "oncePerRest",
+              "ability": "int"
+            }
+          },
+          {
+            "target": "spell.spell-disguise-self",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:svirfneblin-magic",
+              "mode": "oncePerRest",
+              "ability": "int"
+            }
+          }
+        ]
+      }
+    ],
+    "feat:tavern-brawler": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: безоружный удар 1к4, захват бонусным действием"
+      }
+    ],
+    "feat:telekinetic": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [
+                  {
+                    "target": "spell.spell-mage-hand",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:telekinetic",
+                      "mode": "atWill",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [
+                  {
+                    "target": "spell.spell-mage-hand",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:telekinetic",
+                      "mode": "atWill",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [
+                  {
+                    "target": "spell.spell-mage-hand",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:telekinetic",
+                      "mode": "atWill",
+                      "ability": "cha"
+                    }
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: телекинетический толчок бонусным действием; невидимая рука"
+      }
+    ],
+    "feat:telepathic": [
+      {
+        "feature": "*",
+        "choices": [
+          {
+            "id": "casting",
+            "label": "Заклинательная характеристика",
+            "kind": "option",
+            "count": 1,
+            "options": ["int", "wis", "cha"],
+            "optionGrants": {
+              "int": {
+                "label": "Интеллект",
+                "grants": [
+                  {
+                    "target": "spell.spell-detect-thoughts",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:telepathic",
+                      "mode": "oncePerRest",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "wis": {
+                "label": "Мудрость",
+                "grants": [
+                  {
+                    "target": "spell.spell-detect-thoughts",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:telepathic",
+                      "mode": "oncePerRest",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "cha": {
+                "label": "Харизма",
+                "grants": [
+                  {
+                    "target": "spell.spell-detect-thoughts",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "feat:telepathic",
+                      "mode": "oncePerRest",
+                      "ability": "cha"
+                    }
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Телепатическая речь — повествовательное"
+      }
+    ],
+    "feat:tough": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "hp.per_level",
+            "operation": "add",
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "feat:vigor-of-the-hill-giant": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: лечение при Уклонении, сопротивление сбиванию"
+      }
+    ],
+    "feat:war-caster": [
+      {
+        "feature": "*",
+        "textReason": "Действие в бою: преимущество на концентрацию, заклинание вместо провоцированной атаки"
+      }
+    ],
+    "feat:weapon-master": [
+      {
+        "feature": "*",
+        "textReason": "Вся механика — в схеме feat-rules/v1"
+      }
+    ],
+    "feat:wood-elf-magic": [
+      {
+        "feature": "*",
+        "grants": [
+          {
+            "target": "spell.spell-longstrider",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:wood-elf-magic",
+              "mode": "oncePerRest",
+              "ability": "wis"
+            }
+          },
+          {
+            "target": "spell.spell-pass-without-trace",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "feat:wood-elf-magic",
+              "mode": "oncePerRest",
+              "ability": "wis"
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "cantrip",
+            "label": "Заговор друида",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:druid:0"],
+            "spell": {
+              "sourceKey": "feat:wood-elf-magic",
+              "mode": "atWill",
+              "levels": [0],
+              "classLists": [],
+              "ability": "wis"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

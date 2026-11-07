@@ -72,6 +72,7 @@ export function collectRaces(
   const entities = new Map<string, CatalogEntity>();
   const usedKeys = new Set<string>();
   const usedFills = new Set<string>();
+  const usedModes = new Set<string>();
 
   for (const invalid of reviewed.invalid) {
     issues.push({
@@ -180,6 +181,21 @@ export function collectRaces(
           race.rules.speed.walk = fill.walkFt;
         }
       }
+      if (race.data.kind === 'variant') {
+        const mode = reviewed.variantModes.get(race.id);
+        usedModes.add(race.id);
+        if (mode) race.rules.variantMode = mode;
+        else if (options.reportUnusedReviewed) {
+          issues.push({
+            severity: 'error',
+            entityId: race.id,
+            dndsuId: page.id,
+            field: 'reviewed',
+            message:
+              'data/reviewed/races/rules.json: у разновидности нет variantMode (add / replace, Р85)',
+          });
+        }
+      }
       const data = raceDataSchema.safeParse(race.data);
       if (!data.success) {
         fail(`данные не прошли схему race/v1: ${z.prettifyError(data.error)}`);
@@ -229,6 +245,16 @@ export function collectRaces(
         dndsuId: null,
         field: 'reviewed',
         message: `data/reviewed/races/rules.json: расы ${id} нет в каталоге`,
+      });
+    }
+    for (const id of reviewed.variantModes.keys()) {
+      if (usedModes.has(id)) continue;
+      issues.push({
+        severity: 'warning',
+        entityId: id,
+        dndsuId: null,
+        field: 'reviewed',
+        message: `data/reviewed/races/rules.json: variantMode у ${id} — нет такой разновидности`,
       });
     }
     for (const entry of reviewed.blocks.values()) {

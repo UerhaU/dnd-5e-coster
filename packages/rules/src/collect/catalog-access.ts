@@ -1,7 +1,7 @@
 import type { z } from 'zod';
 import type { CatalogRef } from '../model/build.ts';
 import type { CatalogEntry, CatalogSnapshot } from '../model/catalog.ts';
-import type { FeatureEffects } from '../model/choice.ts';
+import { featureEffectsSchema, type FeatureEffects } from '../model/choice.ts';
 import type { Collector } from './collector.ts';
 
 // Доступ к каталогу внутри одного расчёта: поиск объекта, проверка ревизии, редакции
@@ -10,6 +10,8 @@ import type { Collector } from './collector.ts';
 
 export class CatalogAccess {
   private readonly effectsByKey = new Map<string, FeatureEffects>();
+  /** Объекты, чьи `rules.effects` уже разобраны. */
+  private readonly effectsLoaded = new Set<string>();
   readonly snapshot: CatalogSnapshot;
   private readonly out: Collector;
   /** Включённые книги; `null` — все. */
@@ -95,7 +97,36 @@ export class CatalogAccess {
     return parsed.data;
   }
 
+  /**
+   * Механика особенности данными: `rules.effects` объекта каталога (часть Б, Р85) или
+   * `snapshot.effects` (тесты, ручные дополнения; они важнее записи каталога).
+   */
   effects(entityId: string, feature: string): FeatureEffects | undefined {
+    this.loadEffects(entityId);
     return this.effectsByKey.get(`${entityId}|${feature}`);
+  }
+
+  private loadEffects(entityId: string): void {
+    if (this.effectsLoaded.has(entityId)) return;
+    this.effectsLoaded.add(entityId);
+    const entry = this.get(entityId);
+    const list = (entry?.rules as { effects?: unknown } | null | undefined)?.effects;
+    if (!entry || list === undefined) return;
+    const parsed = featureEffectsSchema.array().safeParse(list);
+    if (!parsed.success) {
+      this.out.issue(
+        'bad_rules',
+        'error',
+        `${entry.nameRu}: механика особенностей не прошла схему`,
+        {
+          sourceId: entry.id,
+        },
+      );
+      return;
+    }
+    for (const effects of parsed.data) {
+      const key = `${entityId}|${effects.feature}`;
+      if (!this.effectsByKey.has(key)) this.effectsByKey.set(key, effects);
+    }
   }
 }

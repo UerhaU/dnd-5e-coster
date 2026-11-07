@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { featureEffectsField } from './feature-effects-ref.ts';
 import { ABILITIES, CLASS_IDS, idsOf } from './codes.ts';
 import { entityIdSchema } from './entity.ts';
 import { proficiencyChoiceSchema, TOOL_GROUPS } from './choices.ts';
@@ -207,6 +208,8 @@ export const classRulesSchema = z.strictObject({
     proficiencies: classProficienciesSchema,
   }),
   textOnly: z.array(text),
+  /** Механика особенностей класса данными (`feature-effects/v1`, ключ — `key`; Р77). */
+  effects: featureEffectsField,
 });
 
 export const subclassDataSchema = z.strictObject({
@@ -234,6 +237,8 @@ export const subclassRulesSchema = z.strictObject({
   spellcasting: spellcastingSchema.nullable(),
   spellTable: z.array(spellTableRowSchema).nullable(),
   textOnly: z.array(text),
+  /** Механика особенностей подкласса данными (`feature-effects/v1`, ключ — `key`; Р77). */
+  effects: featureEffectsField,
 });
 
 export type ClassData = z.infer<typeof classDataSchema>;

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { featureEffectsField } from './feature-effects-ref.ts';
 import { entityIdSchema } from './entity.ts';
 import { proficiencyChoiceSchema, TOOL_GROUPS } from './choices.ts';
 import { textBlockSchema } from './text-blocks.ts';
@@ -97,6 +98,8 @@ export const backgroundRulesSchema = z.strictObject({
   }),
   /** Что не записано данными — только текстом (`display_only`): строка и причина. */
   textOnly: z.array(z.string().min(1)),
+  /** Механика строк `textOnly` данными (`feature-effects/v1`; Р77). */
+  effects: featureEffectsField,
 });
 
 export type BackgroundData = z.infer<typeof backgroundDataSchema>;

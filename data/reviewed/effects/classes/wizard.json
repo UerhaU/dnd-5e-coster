@@ -1,0 +1,125 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:wizard": [
+      {
+        "feature": "spellcasting",
+        "grants": [
+          {
+            "target": "spells.spellbook.class:wizard",
+            "operation": "setBase",
+            "value": 6
+          }
+        ],
+        "textReason": "+2 заклинания в книгу за уровень — выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "extra-spells",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; список — заклинания с optionalClasses"
+      },
+      {
+        "feature": "arcane-recovery",
+        "textReason": "Действие на отдыхе: восстановление ячеек"
+      },
+      {
+        "feature": "cantrip-formulas",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "spell-mastery",
+        "choices": [
+          {
+            "id": "first",
+            "label": "Мастерство: 1-й уровень",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:wizard:1"],
+            "spell": {
+              "sourceKey": "class:wizard",
+              "mode": "atWill",
+              "levels": [1],
+              "classLists": []
+            }
+          },
+          {
+            "id": "second",
+            "label": "Мастерство: 2-й уровень",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:wizard:2"],
+            "spell": {
+              "sourceKey": "class:wizard",
+              "mode": "atWill",
+              "levels": [2],
+              "classLists": []
+            }
+          }
+        ],
+        "textReason": "Заклинания — из книги волшебника; смена — действие на отдыхе"
+      },
+      {
+        "feature": "signature-spells",
+        "choices": [
+          {
+            "id": "spells",
+            "label": "Фирменные заклинания 3-го уровня",
+            "kind": "spell",
+            "count": 2,
+            "options": ["spells:class:wizard:3"],
+            "spell": {
+              "sourceKey": "class:wizard",
+              "mode": "oncePerRest",
+              "levels": [3],
+              "classLists": []
+            }
+          }
+        ],
+        "textReason": "Всегда подготовлены; каждое раз в короткий отдых без ячейки"
+      }
+    ]
+  }
+}

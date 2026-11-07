@@ -1,0 +1,97 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:cleric": [
+      {
+        "feature": "extra-spells",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; список — заклинания с optionalClasses"
+      },
+      {
+        "feature": "channel-divinity",
+        "textReason": "Действие в бою: число использований — столбец таблицы"
+      },
+      {
+        "feature": "harness-divine-power",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; отдых"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "cantrip-versatility",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "destroy-undead",
+        "textReason": "Действие в бою: уничтожение нежити"
+      },
+      {
+        "feature": "blessed-strikes",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою: +1к8 урона раз в ход"
+      },
+      {
+        "feature": "divine-intervention",
+        "textReason": "Действие: просьба о помощи божества"
+      }
+    ],
+    "subclass:cleric-life": [
+      {
+        "feature": "bonus-proficiency",
+        "match": "БОНУСНОЕ ВЛАДЕНИЕ",
+        "grants": [
+          {
+            "target": "armor.heavy",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "disciple-of-life",
+        "match": "ПОБОРНИК ЖИЗНИ",
+        "textReason": "Ситуативно: +2 + уровень заклинания к лечению"
+      }
+    ]
+  }
+}

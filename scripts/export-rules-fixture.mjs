@@ -61,6 +61,17 @@ const add = (sql, ...args) => {
 add("select id from content_entities where category in ('class','skill','language','item')");
 add('select entity_id as id from spell_index where level <= 1');
 add("select to_id as id from content_links where kind = 'feat_spell'");
+// Все черты (тесты механики данными, часть Б) и заклинания, которые выдаёт их механика.
+add("select id from content_entities where category = 'feat'");
+for (const row of db
+  .prepare(
+    `select r.rules_json from content_entities e join content_revisions r on r.id = e.current_revision_id
+      where e.category in ('feat','class','race','subclass') and r.rules_json like '%"effects"%'`,
+  )
+  .all()) {
+  for (const match of row.rules_json.matchAll(/"spell\.spell-([a-z0-9-]+)"/g))
+    ids.add(`spell:${match[1]}`);
+}
 
 const entityRow = db.prepare(
   `select e.id, e.category, e.name_ru, e.edition, e.automation, e.withdrawn,
@@ -136,7 +147,11 @@ function toEntry(id) {
         subclassIds: linksTo.all(id, 'subclass_spell').map((l) => l.from_id),
         ritual: data.ritual,
         concentration: data.concentration,
+        school: data.school,
       };
+      break;
+    case 'language':
+      entry.language = { secret: data.kind === 'secret' };
       break;
     case 'skill':
       entry.skill = { ability: skillIndex.get(id).ability_id };

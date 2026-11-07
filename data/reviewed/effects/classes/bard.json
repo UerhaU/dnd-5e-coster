@@ -1,0 +1,132 @@
+{
+  "$comment": "Механика особенностей класса и его подклассов (Р77). feature — key особенности; у подкласса match — название на сайте, feature становится её ключом (Р85).",
+  "entities": {
+    "class:bard": [
+      {
+        "feature": "extra-spells",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; список — заклинания с optionalClasses"
+      },
+      {
+        "feature": "bardic-inspiration",
+        "textReason": "Действие в бою: кость вдохновения — столбец таблицы, число — модификатор Харизмы"
+      },
+      {
+        "feature": "jack-of-all-trades",
+        "grants": [
+          {
+            "target": "check.all",
+            "operation": "proficiency",
+            "value": 0.5
+          }
+        ]
+      },
+      {
+        "feature": "song-of-rest",
+        "textReason": "Отдых: лишние хиты на коротком отдыхе"
+      },
+      {
+        "feature": "magical-inspiration",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2; Действие в бою"
+      },
+      {
+        "feature": "expertise",
+        "choices": [
+          {
+            "id": "skills",
+            "label": "Компетентность",
+            "kind": "expertise",
+            "count": 2,
+            "options": ["proficient:skill"]
+          }
+        ],
+        "textReason": "Второй выбор компетентности на 10-м уровне — выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "asi",
+        "choices": [
+          {
+            "id": "choice",
+            "label": "Увеличение характеристик или черта",
+            "kind": "option",
+            "count": 1,
+            "options": ["asi", "feat"],
+            "optionGrants": {
+              "asi": {
+                "label": "Увеличение характеристик",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "abilities",
+                    "label": "+2 к одной или +1 к двум",
+                    "kind": "ability",
+                    "count": 2,
+                    "options": null,
+                    "amount": 1,
+                    "max": 20,
+                    "allowRepeat": true
+                  }
+                ]
+              },
+              "feat": {
+                "label": "Черта",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "feat",
+                    "label": "Черта",
+                    "kind": "feat",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "textReason": "Особенность повторяется на нескольких уровнях: каждое повторение — отдельный выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "bardic-versatility",
+        "textReason": "Опциональная особенность TCE (Р74): включается выбором, этап 4.2"
+      },
+      {
+        "feature": "font-of-inspiration",
+        "textReason": "Отдых: вдохновение восстанавливается на коротком отдыхе"
+      },
+      {
+        "feature": "countercharm",
+        "textReason": "Действие в бою: исполнение против испуга и очарования"
+      },
+      {
+        "feature": "magical-secrets",
+        "choices": [
+          {
+            "id": "spells",
+            "label": "Тайны магии",
+            "kind": "spell",
+            "count": 2,
+            "options": [
+              "spells:any:0",
+              "spells:any:1",
+              "spells:any:2",
+              "spells:any:3",
+              "spells:any:4",
+              "spells:any:5"
+            ],
+            "spell": {
+              "sourceKey": "class:bard",
+              "mode": "choiceKnown",
+              "levels": [0, 1, 2, 3, 4, 5],
+              "classLists": []
+            }
+          }
+        ],
+        "textReason": "Повторы на 14-м и 18-м уровнях и рост уровня заклинаний — выбор уровня (этап 4.2)"
+      },
+      {
+        "feature": "superior-inspiration",
+        "textReason": "Действие в бою: вдохновение при броске инициативы"
+      }
+    ]
+  }
+}

@@ -357,7 +357,7 @@ export const CONTROL: Record<string, [BuildInput, Expected]> = {
       choices: { 'background:sage#languages.0': ['language:elvish', 'language:dwarvish'] },
       classChoices: {
         'class:sorcerer#skills.0': ['skill:deception', 'skill:persuasion'],
-        'subclass:sorcerer-draconic#ДРАКОНИЙ ПРЕДОК.ancestry': ['red'],
+        'subclass:sorcerer-draconic#dragon-ancestor.ancestry': ['red'],
         'class:sorcerer#equipment.0': ['0'],
         'class:sorcerer#equipment.1': ['0'],
         'class:sorcerer#equipment.2': ['1'],
