@@ -1,12 +1,27 @@
+import type { CharacterStatus } from '@koster/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useApi } from '../api/api-context';
 import { STATUS_TEXT, summaryLine, updatedText } from '../characters/sheet-format';
+import { Button } from '../components/Button';
+import { EmptyState, Skeleton } from '../components/Feedback';
+import { SearchField } from '../components/Fields';
+import { Icon } from '../components/Icon';
+import { ConfirmDialog } from '../components/Overlays';
 import { QueryError } from '../components/QueryError';
+import { Screen, Toolbar } from '../components/Screen';
 
-// «Мои персонажи» (этап 4.1, временная тема Р14): список, открыть лист, удалить черновик.
-// Конструктора пока нет (часть Г, после Д1): черновики создаются через API.
+// «Мои персонажи» (этап 4.1, макет design/d1/03-characters.html): список, открыть лист,
+// удалить черновик. Конструктор — часть Г2: пока черновики создаются через API.
+
+type Filter = 'all' | CharacterStatus;
+
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'all', label: 'Все персонажи' },
+  { id: 'final', label: 'Готовые' },
+  { id: 'draft', label: 'Черновики' },
+];
 
 export function CharacterList() {
   const api = useApi();
@@ -16,7 +31,9 @@ export function CharacterList() {
     queryFn: () => api.characters({ pageSize: 100 }),
     staleTime: 0,
   });
-  const [confirming, setConfirming] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Filter>('all');
+  const [query, setQuery] = useState('');
+  const [confirming, setConfirming] = useState<{ id: string; name: string } | null>(null);
   const remove = useMutation({
     mutationFn: (id: string) => api.deleteCharacter(id),
     onSuccess: async () => {
@@ -25,68 +42,146 @@ export function CharacterList() {
     },
   });
 
-  return (
-    <main className="page">
-      <Link className="back-link" to="/">
-        ← Главное меню
-      </Link>
-      <h1>Мои персонажи</h1>
-      <p className="muted">
-        Лист только для просмотра: конструктор появится позже. Нажмите на число, чтобы увидеть, из
-        чего оно сложилось.
-      </p>
+  const needle = query.trim().toLocaleLowerCase('ru');
+  const items = (list.data?.items ?? []).filter(
+    (character) =>
+      (filter === 'all' || character.status === filter) &&
+      (needle === '' ||
+        `${character.name} ${summaryLine(character)}`.toLocaleLowerCase('ru').includes(needle)),
+  );
 
-      {list.isError && <QueryError error={list.error} />}
-      {remove.isError && <QueryError error={remove.error} />}
-      {list.data && list.data.items.length === 0 && (
-        <p data-testid="characters-empty">Персонажей пока нет.</p>
-      )}
-      {list.data && list.data.items.length > 0 && (
-        <ul className="result-list" aria-label="Персонажи">
-          {list.data.items.map((character) => (
-            <li key={character.id} className="character-row">
-              <Link className="result" to={`/characters/${encodeURIComponent(character.id)}`}>
-                <span>
-                  <span className="result__name">{character.name || 'Без имени'}</span>{' '}
-                  <span className={`badge${character.status === 'final' ? ' badge--ok' : ''}`}>
-                    {STATUS_TEXT[character.status]}
-                  </span>
-                  <br />
-                  <span className="result__meta">{summaryLine(character)}</span>
-                  <br />
-                  <span className="muted">Изменён {updatedText(character.updatedAt)}</span>
-                </span>
-              </Link>
-              {character.status === 'draft' &&
-                (confirming === character.id ? (
-                  <span className="character-row__actions">
-                    <button
-                      type="button"
-                      className="button--danger"
-                      disabled={remove.isPending}
-                      onClick={() => remove.mutate(character.id)}
-                    >
-                      Да, удалить
-                    </button>
-                    <button type="button" onClick={() => setConfirming(null)}>
-                      Отмена
-                    </button>
-                  </span>
-                ) : (
-                  <span className="character-row__actions">
-                    <button
-                      type="button"
-                      aria-label={`Удалить черновик ${character.name || 'без имени'}`}
-                      onClick={() => setConfirming(character.id)}
-                    >
-                      Удалить
-                    </button>
-                  </span>
-                ))}
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+  return (
+    <Screen
+      className="characters-screen"
+      toolbar={
+        <Toolbar
+          back={{ to: '/', label: 'Главное меню' }}
+          path={['Личная библиотека', 'Мои персонажи']}
+          actions={
+            <Button variant="primary" disabledReason="Конструктор появится в части Г2">
+              + Создать персонажа
+            </Button>
+          }
+        />
+      }
+    >
+      <div className="characters-layout">
+        <aside className="library-sidebar">
+          <span className="eyebrow">Библиотека</span>
+          <h1>Мои персонажи</h1>
+          <SearchField
+            label="Поиск персонажей"
+            placeholder="Имя, раса, класс…"
+            value={query}
+            onChange={setQuery}
+          />
+          <nav className="library-sidebar__filters" aria-label="Фильтр персонажей">
+            {FILTERS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="library-sidebar__filter"
+                aria-pressed={filter === item.id}
+                onClick={() => setFilter(item.id)}
+              >
+                <span>{item.label}</span>
+                {item.id === 'all' && list.data && (
+                  <span className="numeric">{list.data.total}</span>
+                )}
+              </button>
+            ))}
+          </nav>
+          <p className="library-sidebar__note muted">
+            Персонаж в библиотеке и его версии в кампаниях хранятся отдельно.
+          </p>
+        </aside>
+
+        <main className="character-list">
+          <span className="eyebrow">Личная библиотека</span>
+          <div className="page-heading">
+            <h2>Ваши персонажи</h2>
+            <span className="muted">
+              Лист только для просмотра. Нажмите на число, чтобы увидеть, из чего оно сложилось.
+            </span>
+          </div>
+
+          {list.isError && <QueryError error={list.error} />}
+          {remove.isError && <QueryError error={remove.error} />}
+          {list.isPending && <Skeleton lines={4} label="Загрузка персонажей" />}
+          {list.data && list.data.items.length === 0 && (
+            <EmptyState icon="person" title="Персонажей пока нет" testId="characters-empty">
+              Конструктор появится в следующей части этапа; пока лист можно открыть у черновика,
+              созданного через API.
+            </EmptyState>
+          )}
+          {list.data && list.data.items.length > 0 && items.length === 0 && (
+            <EmptyState icon="search" title="Никого не нашлось">
+              Измените поиск или фильтр.
+            </EmptyState>
+          )}
+          {items.length > 0 && (
+            <>
+              <div className="character-columns" aria-hidden="true">
+                <span>Персонаж</span>
+                <span>Состояние</span>
+                <span>Действия</span>
+              </div>
+              <ul className="character-records" aria-label="Персонажи">
+                {items.map((character) => {
+                  const name = character.name || 'Без имени';
+                  return (
+                    <li key={character.id} className="character-record">
+                      <Link
+                        className="character-record__link"
+                        to={`/characters/${encodeURIComponent(character.id)}`}
+                      >
+                        <span className="portrait-placeholder" aria-hidden="true">
+                          <Icon name="person" size="large" />
+                        </span>
+                        <span className="character-record__main">
+                          <span className="character-record__name">{name}</span>
+                          <span className="muted">{summaryLine(character)}</span>
+                          <span className="character-record__updated muted">
+                            Изменён {updatedText(character.updatedAt)}
+                          </span>
+                        </span>
+                        <span className={`character-status character-status--${character.status}`}>
+                          {STATUS_TEXT[character.status]}
+                        </span>
+                      </Link>
+                      <span className="character-record__actions">
+                        {character.status === 'draft' && (
+                          <Button
+                            variant="danger"
+                            aria-label={`Удалить черновик ${character.name || 'без имени'}`}
+                            onClick={() => setConfirming({ id: character.id, name })}
+                          >
+                            Удалить
+                          </Button>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+          <p className="import-note muted">
+            Перенос персонажа на другой компьютер через файл появится позже.
+          </p>
+        </main>
+      </div>
+
+      <ConfirmDialog
+        title="Удалить черновик?"
+        open={confirming !== null}
+        confirmLabel="Да, удалить"
+        pending={remove.isPending}
+        onConfirm={() => confirming && remove.mutate(confirming.id)}
+        onCancel={() => setConfirming(null)}
+      >
+        <p>Черновик «{confirming?.name}» будет удалён из личной библиотеки. Это нельзя отменить.</p>
+      </ConfirmDialog>
+    </Screen>
   );
 }

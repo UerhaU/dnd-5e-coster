@@ -1,41 +1,117 @@
 /*
- * Дизайн-токены временной нейтральной тёмной темы (Р14, Р28).
- * Настоящий стиль появится на этапе Д1: менять нужно только этот файл.
- * В остальном CSS цвета, отступы и шрифты берутся только отсюда.
+ * Дизайн-токены стиля «Гравюра» (Р86, Р87). Источник — design/d1/tokens.css;
+ * шрифты заменены на Alegreya / Alegreya Sans по Р87.
+ * В остальном CSS цвета, размеры, шрифты и длительности берутся только отсюда.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --color-bg: #16171a;
-  --color-surface: #1f2125;
-  --color-surface-raised: #282b30;
-  --color-border: #3a3e45;
-  --color-text: #e6e6e6;
-  --color-text-muted: #a3a8b0;
-  --color-accent: #d9a35b;
-  --color-accent-text: #16171a;
-  --color-focus: #f0c27a;
-  --color-danger: #e57373;
-  --color-success: #81c784;
-  --color-disabled: #6b7078;
+  /* Цвет */
+  --color-background: #cbb98f;
+  --color-paper: #e9dbb9;
+  --color-paper-raised: #f0e3c3;
+  --color-paper-inset: #dacea8;
+  --color-ink: #263751;
+  --color-ink-secondary: #4f544e;
+  --color-ultramarine: #2f4d81;
+  --color-cinnabar: #8c3528;
+  --color-cinnabar-hover: #732a21;
+  --color-cinnabar-soft: #8c352819;
+  --color-olive: #565c32;
+  --color-success: #365942;
+  --color-error: #96362c;
+  --color-warning: #6d4f1c;
+  --color-disabled: #555246;
+  --color-border: #a18c64;
+  --color-border-strong: #726344;
+  --color-focus: #2f4d81;
+  --color-on-accent: #fff1cc;
+  --color-scrim: #1c253ac0;
+  --color-portrait-border: #263751;
+  --color-portrait-border-alt: #8c3528;
 
-  --font-family: 'Segoe UI', system-ui, sans-serif;
-  --font-size-s: 13px;
-  --font-size-m: 15px;
-  --font-size-l: 18px;
-  --font-size-xl: 24px;
-  --font-size-xxl: 32px;
-  --line-height: 1.5;
+  /* Типографика */
+  --font-heading: 'Alegreya', Georgia, serif;
+  --font-body: 'Alegreya Sans', Arial, sans-serif;
+  --font-numbers: 'Alegreya', Georgia, serif;
+  --font-heading-weight: 700;
+  --font-body-weight: 400;
+  --font-number-weight: 700;
+  --font-size-micro: 11px;
+  --font-size-caption: 12px;
+  --font-size-body: 14px;
+  --font-size-body-large: 16px;
+  --font-size-h3: 20px;
+  --font-size-h2: 26px;
+  --font-size-h1: 34px;
+  --font-size-display: 88px;
+  --line-height-compact: 1.25;
+  --line-height-body: 1.6;
+  --line-height-reading: 1.75;
+  --letter-spacing-eyebrow: 1.1px;
 
+  /* Ритм */
+  --space-0: 0px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
 
-  --radius-s: 4px;
-  --radius-m: 8px;
+  /* Сетка и размеры */
+  --layout-gutter: 20px;
+  --layout-outer-margin: 20px;
+  --layout-toolbar: 44px;
+  --layout-footer: 48px;
+  --layout-sidebar-width: 225px;
+  --layout-reference-nav-width: 158px;
+  --layout-sheet-column: 285px;
+  --layout-control-height: 30px;
+  --layout-compact-row-height: 34px;
+  --layout-inventory-cell: 64px;
+  --layout-reading-width: 860px;
+  --icon-size: 22px;
+  --icon-size-small: 16px;
+  --icon-size-large: 40px;
 
-  --content-width: 960px;
+  /* Геометрия: квадратная (Р86) */
+  --radius-panel: 0px;
+  --radius-control: 0px;
+  --border-hairline: 1px solid var(--color-border);
+  --border-strong: 1px solid var(--color-border-strong);
+  --border-frame: 3px double var(--color-border);
+  --border-focus-width: 3px;
+  --shadow-inset: inset 0 0 0 1px #ffffff30;
+  --shadow-control: inset 0 0 0 1px #00000033;
+  --shadow-raised: 1px 2px 0 #72634440;
+  --shadow-pressed: inset 1px 2px 0 #26375150;
+  --shadow-popover: 0 8px 24px #26375140;
+  --shadow-modal: 0 16px 60px #19243b66;
+
+  /* Фактура бумаги */
+  --texture-grain: url('./images/grain.svg');
+
+  /* Портрет (Р38) */
+  --portrait-canvas: 128px;
+  --portrait-border: 5px;
+  --portrait-art: 118px;
+
+  /* Движение */
+  --motion-hover: 100ms;
+  --motion-press: 70ms;
+  --motion-tooltip: 120ms;
+  --motion-modal: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-hover: 0ms;
+    --motion-press: 0ms;
+    --motion-tooltip: 0ms;
+    --motion-modal: 0ms;
+  }
 }

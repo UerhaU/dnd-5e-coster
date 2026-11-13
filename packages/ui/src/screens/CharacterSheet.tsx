@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { useApi } from '../api/api-context';
 import {
   AbilitiesSection,
@@ -13,9 +13,13 @@ import {
   SpellsSection,
 } from '../characters/SheetSections';
 import { engineResult, sortedIssues, STATUS_TEXT, summaryLine } from '../characters/sheet-format';
+import { Badge, Skeleton } from '../components/Feedback';
+import { Icon } from '../components/Icon';
 import { QueryError } from '../components/QueryError';
+import { Screen, Toolbar } from '../components/Screen';
 
 // Лист персонажа только для чтения (этап 4.1): проверка данных глазами до конструктора.
+// Раскладка — по макету 05-character-sheet.html без куклы и инвентаря (это этап 4.3, Р87).
 // Числа считает сервер тем же движком правил; каждое число раскрывается в разбор.
 
 export function CharacterSheet() {
@@ -27,87 +31,106 @@ export function CharacterSheet() {
     staleTime: 0,
   });
 
+  const toolbar = (title?: string) => (
+    <Toolbar
+      back={{ to: '/characters', label: 'Мои персонажи' }}
+      path={title ? ['Лист персонажа', title] : ['Лист персонажа']}
+    />
+  );
+
   if (query.isError) {
     return (
-      <main className="page">
-        <Link className="back-link" to="/characters">
-          ← Мои персонажи
-        </Link>
-        <QueryError error={query.error} />
-      </main>
+      <Screen toolbar={toolbar()}>
+        <main className="page">
+          <QueryError error={query.error} />
+        </main>
+      </Screen>
     );
   }
   if (!query.data) {
     return (
-      <main className="page">
-        <p className="muted">Загрузка…</p>
-      </main>
+      <Screen toolbar={toolbar()}>
+        <main className="page">
+          <Skeleton lines={6} label="Загрузка листа" />
+        </main>
+      </Screen>
     );
   }
 
   const { character, names, manualMode } = query.data;
   const { sheet, issues, canFinalize } = engineResult(query.data);
   const errors = issues.filter((i) => i.severity === 'error').length;
+  const name = character.name || 'Без имени';
 
   return (
-    <main className="page sheet">
-      <Link className="back-link" to="/characters">
-        ← Мои персонажи
-      </Link>
-      <header className="card-header">
-        <div>
-          <h1>{character.name || 'Без имени'}</h1>
-          <p className="muted" data-testid="sheet-summary">
-            {summaryLine(character)}
-            {sheet.alignment && `; ${sheet.alignment}`}
-            {sheet.playerName && `; игрок: ${sheet.playerName}`}
-          </p>
-        </div>
-        <span
-          className={`badge${character.status === 'final' ? ' badge--ok' : ''}`}
-          data-testid="sheet-status"
-        >
-          {STATUS_TEXT[character.status]}
-        </span>
-      </header>
-
-      {manualMode && (
-        <p className="error" role="alert" data-testid="manual-mode">
-          Ручной режим: в каталоге нет ревизий, на которые ссылается персонаж. Числа посчитаны по
-          текущим ревизиям — проверьте их.
-        </p>
-      )}
-
-      <section className="sheet-section" aria-label="Проверка сборки">
-        <h2>Проверка сборки</h2>
-        <p data-testid="sheet-validity">
-          {canFinalize
-            ? 'Ошибок нет: персонажа можно сделать готовым.'
-            : `Ошибок: ${errors}. Персонаж остаётся черновиком.`}
-        </p>
-        {issues.length > 0 && (
-          <ul className="plain-list" data-testid="issues">
-            {sortedIssues(issues).map((issue, index) => (
-              <li
-                key={`${issue.code}-${issue.path ?? ''}-${index}`}
-                className={issue.severity === 'error' ? 'error' : 'muted'}
+    <Screen className="sheet-screen" toolbar={toolbar(name)}>
+      <div className="sheet-layout">
+        <aside className="sheet-aside" aria-label="Характеристики и навыки">
+          <header className="sheet-identity">
+            <span className="portrait-placeholder" aria-hidden="true">
+              <Icon name="person" size="large" />
+            </span>
+            <div>
+              <h1>{name}</h1>
+              <p className="muted" data-testid="sheet-summary">
+                {summaryLine(character)}
+                {sheet.alignment && `; ${sheet.alignment}`}
+                {sheet.playerName && `; игрок: ${sheet.playerName}`}
+              </p>
+              <Badge
+                tone={character.status === 'final' ? 'success' : 'warning'}
+                testId="sheet-status"
               >
-                {issue.severity === 'error' ? 'Ошибка' : 'Предупреждение'}: {issue.message}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                {STATUS_TEXT[character.status]}
+              </Badge>
+            </div>
+          </header>
+          <AbilitiesSection sheet={sheet} />
+          <SavesAndSkillsSection sheet={sheet} />
+        </aside>
 
-      <AbilitiesSection sheet={sheet} />
-      <CombatSection sheet={sheet} />
-      <SavesAndSkillsSection sheet={sheet} />
-      <AttacksSection sheet={sheet} />
-      <SpellsSection sheet={sheet} />
-      <ProficienciesSection sheet={sheet} names={names} />
-      <FeaturesSection sheet={sheet} names={names} />
-      <EquipmentSection sheet={sheet} />
-      <ReviewSection sheet={sheet} names={names} />
-    </main>
+        <main className="sheet-main">
+          {manualMode && (
+            <p className="error-block" role="alert" data-testid="manual-mode">
+              Ручной режим: в каталоге нет ревизий, на которые ссылается персонаж. Числа посчитаны
+              по текущим ревизиям — проверьте их.
+            </p>
+          )}
+
+          <section
+            className={canFinalize ? 'sheet-check' : 'sheet-check sheet-check--errors'}
+            aria-label="Проверка сборки"
+          >
+            <h2>Проверка сборки</h2>
+            <p data-testid="sheet-validity">
+              {canFinalize
+                ? 'Ошибок нет: персонажа можно сделать готовым.'
+                : `Ошибок: ${errors}. Персонаж остаётся черновиком.`}
+            </p>
+            {issues.length > 0 && (
+              <ul className="issue-list" data-testid="issues">
+                {sortedIssues(issues).map((issue, index) => (
+                  <li
+                    key={`${issue.code}-${issue.path ?? ''}-${index}`}
+                    className={issue.severity === 'error' ? 'issue issue--error' : 'issue'}
+                  >
+                    <b>{issue.severity === 'error' ? 'Ошибка' : 'Предупреждение'}:</b>{' '}
+                    {issue.message}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <CombatSection sheet={sheet} />
+          <AttacksSection sheet={sheet} />
+          <SpellsSection sheet={sheet} />
+          <ProficienciesSection sheet={sheet} names={names} />
+          <FeaturesSection sheet={sheet} names={names} />
+          <EquipmentSection sheet={sheet} />
+          <ReviewSection sheet={sheet} names={names} />
+        </main>
+      </div>
+    </Screen>
   );
 }

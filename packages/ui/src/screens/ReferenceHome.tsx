@@ -4,12 +4,13 @@ import { useApi } from '../api/api-context';
 import { searchParamsFromSearch, withFilter } from '../catalog/list-params';
 import { categoryCountText, searchResultSummary } from '../catalog/search-format';
 import { CategoryIcon } from '../components/CategoryIcon';
-import { Pager, SearchInput } from '../components/ListControls';
+import { EmptyState } from '../components/Feedback';
+import { Pager } from '../components/ListControls';
 import { QueryError } from '../components/QueryError';
 
 /**
- * Справочник: одна строка поиска по всему каталогу (Р54) и категории — заклинания,
- * снаряжение и расы. Пока запрос пуст, показываются категории.
+ * Справочник: результаты поиска по всему каталогу (Р54). Строка поиска и категории —
+ * в раскладке справочника (ReferenceLayout); пока запрос пуст, здесь подсказка.
  */
 export function ReferenceHome() {
   const api = useApi();
@@ -17,7 +18,6 @@ export function ReferenceHome() {
   const params = searchParamsFromSearch(search);
   const query = params.q ?? '';
 
-  const categories = useQuery({ queryKey: ['categories'], queryFn: () => api.categories() });
   const results = useQuery({
     queryKey: ['search', params],
     queryFn: () => api.search(params),
@@ -25,38 +25,18 @@ export function ReferenceHome() {
     placeholderData: keepPreviousData,
   });
 
-  const change = (key: 'q' | 'page', value: string) =>
-    setSearch(withFilter(search, key, value), { replace: key !== 'page' });
+  const change = (key: 'page', value: string) =>
+    setSearch(withFilter(search, key, value), { replace: false });
 
   return (
     <main className="page">
-      <Link className="back-link" to="/">
-        ← Главное меню
-      </Link>
       <h1>Справочник</h1>
 
-      <SearchInput
-        label="Поиск по всему справочнику"
-        placeholder="Поиск везде: «меч», «щит», «эльф», «fireball»"
-        value={search.get('q') ?? ''}
-        onChange={(value) => change('q', value)}
-      />
-
       {query === '' ? (
-        <>
-          {categories.isError && <QueryError error={categories.error} />}
-          <ul className="result-list">
-            {categories.data?.categories.map((category) => (
-              <li key={category.id}>
-                <Link className="result" to={`/reference/${category.id}`}>
-                  <CategoryIcon category={category.id} />
-                  <span className="result__name">{category.nameRu}</span>
-                  <span className="result__meta">{category.count}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
+        <EmptyState icon="book" title="Все нужные правила — без подключения">
+          Выберите категорию слева или ищите по всему справочнику сразу: «меч», «щит», «эльф»,
+          «fireball».
+        </EmptyState>
       ) : (
         <>
           {results.isError && <QueryError error={results.error} />}

@@ -1,4 +1,6 @@
 import { CATALOG_QUERY_MAX } from '@koster/shared';
+import { Button } from './Button';
+import { SearchField, SelectField } from './Fields';
 
 // Общие элементы экранов-списков каталога: поиск, выбор фильтра, страницы.
 
@@ -18,14 +20,13 @@ export function SearchInput({
   onChange: (value: string) => void;
 }) {
   return (
-    <input
-      className="search"
-      type="search"
+    <SearchField
+      className="list-search"
+      label={label}
       placeholder={placeholder}
-      aria-label={label}
       maxLength={CATALOG_QUERY_MAX}
       value={value}
-      onChange={(event) => onChange(event.target.value)}
+      onChange={onChange}
     />
   );
 }
@@ -50,17 +51,14 @@ export function FilterSelect({
   onChange: (value: string) => void;
 }) {
   return (
-    <label>
-      {label}
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
-        <option value="">{anyLabel}</option>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.count === undefined ? option.label : `${option.label} (${option.count})`}
-          </option>
-        ))}
-      </select>
-    </label>
+    <SelectField label={label} value={value} onChange={(event) => onChange(event.target.value)}>
+      <option value="">{anyLabel}</option>
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.count === undefined ? option.label : `${option.label} (${option.count})`}
+        </option>
+      ))}
+    </SelectField>
   );
 }
 
@@ -81,15 +79,15 @@ export function Pager({
   }
   return (
     <nav className="pager" aria-label="Страницы">
-      <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+      <Button disabled={page <= 1} onClick={() => onPage(page - 1)}>
         ← Назад
-      </button>
-      <span>
+      </Button>
+      <span className="pager__page">
         Страница {page} из {pageCount}
       </span>
-      <button type="button" disabled={page >= pageCount} onClick={() => onPage(page + 1)}>
+      <Button disabled={page >= pageCount} onClick={() => onPage(page + 1)}>
         Дальше →
-      </button>
+      </Button>
     </nav>
   );
 }
