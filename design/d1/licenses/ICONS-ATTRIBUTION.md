@@ -1,0 +1,69 @@
+# Иконки / Game-icons.net
+
+Авторы: Lorc и Delapouite. Лицензия: [Creative Commons Attribution 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+Изменения: удалён фон SVG; цвет приведён к currentColor для ультрамариновой печати.
+
+- [Spell Book](https://game-icons.net/1x1/delapouite/spell-book.html) — Delapouite.
+- [Broadsword](https://game-icons.net/1x1/lorc/broadsword.html) — Lorc.
+- [Cowled](https://game-icons.net/1x1/lorc/cowled.html) — Lorc.
+- [Crossed Swords](https://game-icons.net/1x1/lorc/crossed-swords.html) — Lorc.
+- [Quill Ink](https://game-icons.net/1x1/lorc/quill-ink.html) — Lorc.
+- [Aura](https://game-icons.net/1x1/lorc/aura.html) — Lorc.
+- [Archery Target](https://game-icons.net/1x1/lorc/archery-target.html) — Lorc.
+- [Conversation](https://game-icons.net/1x1/lorc/conversation.html) — Lorc.
+- [Bleeding Eye](https://game-icons.net/1x1/lorc/bleeding-eye.html) — Lorc.
+- [Biceps](https://game-icons.net/1x1/delapouite/biceps.html) — Delapouite.
+- [Sprint](https://game-icons.net/1x1/lorc/sprint.html) — Lorc.
+- [Heart Organ](https://game-icons.net/1x1/lorc/heart-organ.html) — Lorc.
+- [Brain](https://game-icons.net/1x1/lorc/brain.html) — Lorc.
+- [Owl](https://game-icons.net/1x1/lorc/owl.html) — Lorc.
+- [Shining Heart](https://game-icons.net/1x1/lorc/shining-heart.html) — Lorc.
+- [Fireball](https://game-icons.net/1x1/lorc/fireball.html) — Lorc.
+- [Snowflake 1](https://game-icons.net/1x1/lorc/snowflake-1.html) — Lorc.
+- [Lightning Arc](https://game-icons.net/1x1/lorc/lightning-arc.html) — Lorc.
+- [Poison Bottle](https://game-icons.net/1x1/lorc/poison-bottle.html) — Lorc.
+- [Acid Blob](https://game-icons.net/1x1/lorc/acid-blob.html) — Lorc.
+- [Skull Crossed Bones](https://game-icons.net/1x1/lorc/skull-crossed-bones.html) — Lorc.
+- [Sun](https://game-icons.net/1x1/lorc/sun.html) — Lorc.
+- [Psychic Waves](https://game-icons.net/1x1/lorc/psychic-waves.html) — Lorc.
+- [Sonic Boom](https://game-icons.net/1x1/lorc/sonic-boom.html) — Lorc.
+- [Sword Wound](https://game-icons.net/1x1/lorc/sword-wound.html) — Lorc.
+- [Arrow Cluster](https://game-icons.net/1x1/lorc/arrow-cluster.html) — Lorc.
+- [Hammer Drop](https://game-icons.net/1x1/lorc/hammer-drop.html) — Lorc.
+- [Magic Swirl](https://game-icons.net/1x1/lorc/magic-swirl.html) — Lorc.
+- [Shield Reflect](https://game-icons.net/1x1/lorc/shield-reflect.html) — Lorc.
+- [Pentagram Rose](https://game-icons.net/1x1/lorc/pentagram-rose.html) — Lorc.
+- [Crystal Ball](https://game-icons.net/1x1/lorc/crystal-ball.html) — Lorc.
+- [Enlightenment](https://game-icons.net/1x1/lorc/enlightenment.html) — Lorc.
+- [Fairy Wand](https://game-icons.net/1x1/lorc/fairy-wand.html) — Lorc.
+- [Feather](https://game-icons.net/1x1/lorc/feather.html) — Lorc.
+- [Visored Helm](https://game-icons.net/1x1/lorc/visored-helm.html) — Lorc.
+- [Wing Cloak](https://game-icons.net/1x1/lorc/wing-cloak.html) — Lorc.
+- [Chest Armor](https://game-icons.net/1x1/delapouite/chest-armor.html) — Delapouite.
+- [Gauntlet](https://game-icons.net/1x1/delapouite/gauntlet.html) — Delapouite.
+- [Boots](https://game-icons.net/1x1/lorc/boots.html) — Lorc.
+- [Gem Necklace](https://game-icons.net/1x1/lorc/gem-necklace.html) — Lorc.
+- [Ring](https://game-icons.net/1x1/delapouite/ring.html) — Delapouite.
+- [Bordered Shield](https://game-icons.net/1x1/lorc/bordered-shield.html) — Lorc.
+- [Bowman](https://game-icons.net/1x1/lorc/bowman.html) — Lorc.
+- [Plain Dagger](https://game-icons.net/1x1/lorc/plain-dagger.html) — Lorc.
+- [Potion Ball](https://game-icons.net/1x1/lorc/potion-ball.html) — Lorc.
+- [Knapsack](https://game-icons.net/1x1/lorc/knapsack.html) — Lorc.
+- [Two Coins](https://game-icons.net/1x1/delapouite/two-coins.html) — Delapouite.
+- [Perspective Dice Six Faces Random](https://game-icons.net/1x1/delapouite/perspective-dice-six-faces-random.html) — Delapouite.
+- [Book Cover](https://game-icons.net/1x1/lorc/book-cover.html) — Lorc.
+- [Scroll Unfurled](https://game-icons.net/1x1/lorc/scroll-unfurled.html) — Lorc.
+- [Rope Coil](https://game-icons.net/1x1/delapouite/rope-coil.html) — Delapouite.
+- [Torch](https://game-icons.net/1x1/delapouite/torch.html) — Delapouite.
+- [Meat](https://game-icons.net/1x1/lorc/meat.html) — Lorc.
+- [Droplets](https://game-icons.net/1x1/lorc/droplets.html) — Lorc.
+- [Campfire](https://game-icons.net/1x1/lorc/campfire.html) — Lorc.
+- [Padlock](https://game-icons.net/1x1/lorc/padlock.html) — Lorc.
+- [Magnifying Glass](https://game-icons.net/1x1/lorc/magnifying-glass.html) — Lorc.
+- [Treasure Map](https://game-icons.net/1x1/lorc/treasure-map.html) — Lorc.
+- [Cross Mark](https://game-icons.net/1x1/lorc/cross-mark.html) — Lorc.
+- [Check Mark](https://game-icons.net/1x1/delapouite/check-mark.html) — Delapouite.
+- [Cog](https://game-icons.net/1x1/lorc/cog.html) — Lorc.
+- [Exit Door](https://game-icons.net/1x1/delapouite/exit-door.html) — Delapouite.
+- [Lockpicks](https://game-icons.net/1x1/delapouite/lockpicks.html) — Delapouite.

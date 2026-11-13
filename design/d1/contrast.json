@@ -1,0 +1,12 @@
+{
+  "text/paper": 8.75,
+  "secondary/paper": 5.64,
+  "secondary/inset": 4.93,
+  "accent/paper": 5.76,
+  "button": 7.05,
+  "disabled/inset": 4.99,
+  "blue/paper": 6.12,
+  "warning/paper": 5.49,
+  "error/paper": 5.35,
+  "success/paper": 5.74
+}

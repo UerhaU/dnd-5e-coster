@@ -1,0 +1,17 @@
+{
+  "mode": "built-in image_gen, previously approved light direction; no new images generated for other directions",
+  "assets": [
+    {
+      "file": "engraving.webp",
+      "prompt": "Use case: illustration-story. Asset type: original artwork for a desktop fantasy rulebook interface, 16:9 landscape. Primary request: A richly detailed antique copperplate etching printed on visibly fibrous old ivory paper: a medieval human adventurer in traveling cloak with sword at hip stands by a campfire under a gnarled tree, looking toward a gigantic ruined hilltop castle across a river. Packed crosshatching, engraved clouds, distant mountains, old topographic marks without any lettering, minor plate imperfections and ink pooling. Dark ultramarine blue ink rather than black, selective hand-colored vermilion red flames and banners, muted moss pigment. Main standing adventurer occupies middle-right, tree frames right edge, castle in background. Left third lighter weathered paper with faint cartographic texture and enough openness for menu text. Tactile handmade paper edges not necessary. Historically informed woodcut and copperplate hybrid, exceptionally intricate readable silhouettes. No text, no letters, no typography, no interface, no panels, no watermarks. No smooth digital airbrush, no 3D render, no flat vector, no gold luxury design."
+    },
+    {
+      "file": "fighter-engraving.webp",
+      "prompt": "Use case: illustration-story. Supplied image is ONLY a style reference for copperplate printing. Create a NEW illustrated fighter-class rulebook plate, landscape 4:3. A full-body human mercenary standing in practical medieval mail and plate with long sword and shield; entire figure including boots. Antique ultramarine copperplate crosshatching printed onto strongly textured warm handmade paper, limited vermilion highlights on mantle, pale olive touches. Spare engraved study diagrams of a helmet, sword, shield and gauntlet arranged at the edges, NO text or labels or numbers. Anatomically convincing, precisely engraved material detail, old print imperfections. Centered character with space at edges. No background castle, no campfire, no landscape, no text, no letters, no UI, no modern flat-vector shapes, no smooth digital airbrush. Preserve the reference's printmaking craft, create a distinct new composition for a character class."
+    },
+    {
+      "file": "fireball-engraving.webp",
+      "prompt": "Use case: illustration-story. Supplied image is ONLY an antique printmaking style reference. Create a NEW horizontal 16:9 fantasy grimoire illustration of the FIREBALL spell: a large spherical billowing flame suspended above a raised human palm, fine engraved concentric magic circles behind the flame, precise copperplate crosshatching with ultramarine blue ink and selective cinnabar-red and warm ochre flame pigment on visibly rough old ivory paper. Complex etched detail, tactile paper grain, old print imperfections, believable hand anatomy. Orb and hand occupy the right half, left third is pale worn textured paper with sparse faint concentric circle lines, suitable for a heading overlay. No readable text, no letters, no numeric symbols, no UI, no panels, no gold luxury design, no smooth glossy digital airbrush. Rich ink-on-paper character in the same printmaking family as the reference but completely different subject and composition."
+    }
+  ]
+}

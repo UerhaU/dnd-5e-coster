@@ -1,0 +1,485 @@
+{
+  "spells": {
+    "author": "delapouite",
+    "title": "Spell Book",
+    "source": "https://game-icons.net/1x1/delapouite/spell-book.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "equipment": {
+    "author": "lorc",
+    "title": "Broadsword",
+    "source": "https://game-icons.net/1x1/lorc/broadsword.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "races": {
+    "author": "lorc",
+    "title": "Cowled",
+    "source": "https://game-icons.net/1x1/lorc/cowled.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "classes": {
+    "author": "lorc",
+    "title": "Crossed Swords",
+    "source": "https://game-icons.net/1x1/lorc/crossed-swords.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "backgrounds": {
+    "author": "lorc",
+    "title": "Quill Ink",
+    "source": "https://game-icons.net/1x1/lorc/quill-ink.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "feats": {
+    "author": "lorc",
+    "title": "Aura",
+    "source": "https://game-icons.net/1x1/lorc/aura.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "skills": {
+    "author": "lorc",
+    "title": "Archery Target",
+    "source": "https://game-icons.net/1x1/lorc/archery-target.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "languages": {
+    "author": "lorc",
+    "title": "Conversation",
+    "source": "https://game-icons.net/1x1/lorc/conversation.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "conditions": {
+    "author": "lorc",
+    "title": "Bleeding Eye",
+    "source": "https://game-icons.net/1x1/lorc/bleeding-eye.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "strength": {
+    "author": "delapouite",
+    "title": "Biceps",
+    "source": "https://game-icons.net/1x1/delapouite/biceps.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "dexterity": {
+    "author": "lorc",
+    "title": "Sprint",
+    "source": "https://game-icons.net/1x1/lorc/sprint.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "constitution": {
+    "author": "lorc",
+    "title": "Heart Organ",
+    "source": "https://game-icons.net/1x1/lorc/heart-organ.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "intelligence": {
+    "author": "lorc",
+    "title": "Brain",
+    "source": "https://game-icons.net/1x1/lorc/brain.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "wisdom": {
+    "author": "lorc",
+    "title": "Owl",
+    "source": "https://game-icons.net/1x1/lorc/owl.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "charisma": {
+    "author": "lorc",
+    "title": "Shining Heart",
+    "source": "https://game-icons.net/1x1/lorc/shining-heart.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "fire": {
+    "author": "lorc",
+    "title": "Fireball",
+    "source": "https://game-icons.net/1x1/lorc/fireball.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "cold": {
+    "author": "lorc",
+    "title": "Snowflake 1",
+    "source": "https://game-icons.net/1x1/lorc/snowflake-1.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "lightning": {
+    "author": "lorc",
+    "title": "Lightning Arc",
+    "source": "https://game-icons.net/1x1/lorc/lightning-arc.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "poison": {
+    "author": "lorc",
+    "title": "Poison Bottle",
+    "source": "https://game-icons.net/1x1/lorc/poison-bottle.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "acid": {
+    "author": "lorc",
+    "title": "Acid Blob",
+    "source": "https://game-icons.net/1x1/lorc/acid-blob.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "necrotic": {
+    "author": "lorc",
+    "title": "Skull Crossed Bones",
+    "source": "https://game-icons.net/1x1/lorc/skull-crossed-bones.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "radiant": {
+    "author": "lorc",
+    "title": "Sun",
+    "source": "https://game-icons.net/1x1/lorc/sun.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "psychic": {
+    "author": "lorc",
+    "title": "Psychic Waves",
+    "source": "https://game-icons.net/1x1/lorc/psychic-waves.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "thunder": {
+    "author": "lorc",
+    "title": "Sonic Boom",
+    "source": "https://game-icons.net/1x1/lorc/sonic-boom.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "slashing": {
+    "author": "lorc",
+    "title": "Sword Wound",
+    "source": "https://game-icons.net/1x1/lorc/sword-wound.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "piercing": {
+    "author": "lorc",
+    "title": "Arrow Cluster",
+    "source": "https://game-icons.net/1x1/lorc/arrow-cluster.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "bludgeoning": {
+    "author": "lorc",
+    "title": "Hammer Drop",
+    "source": "https://game-icons.net/1x1/lorc/hammer-drop.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "force": {
+    "author": "lorc",
+    "title": "Magic Swirl",
+    "source": "https://game-icons.net/1x1/lorc/magic-swirl.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "abjuration": {
+    "author": "lorc",
+    "title": "Shield Reflect",
+    "source": "https://game-icons.net/1x1/lorc/shield-reflect.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "conjuration": {
+    "author": "lorc",
+    "title": "Pentagram Rose",
+    "source": "https://game-icons.net/1x1/lorc/pentagram-rose.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "divination": {
+    "author": "lorc",
+    "title": "Crystal Ball",
+    "source": "https://game-icons.net/1x1/lorc/crystal-ball.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "enchantment": {
+    "author": "lorc",
+    "title": "Enlightenment",
+    "source": "https://game-icons.net/1x1/lorc/enlightenment.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "evocation": {
+    "author": "lorc",
+    "title": "Fireball",
+    "source": "https://game-icons.net/1x1/lorc/fireball.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "illusion": {
+    "author": "lorc",
+    "title": "Fairy Wand",
+    "source": "https://game-icons.net/1x1/lorc/fairy-wand.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "necromancy": {
+    "author": "lorc",
+    "title": "Skull Crossed Bones",
+    "source": "https://game-icons.net/1x1/lorc/skull-crossed-bones.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "transmutation": {
+    "author": "lorc",
+    "title": "Feather",
+    "source": "https://game-icons.net/1x1/lorc/feather.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "head": {
+    "author": "lorc",
+    "title": "Visored Helm",
+    "source": "https://game-icons.net/1x1/lorc/visored-helm.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "cloak": {
+    "author": "lorc",
+    "title": "Wing Cloak",
+    "source": "https://game-icons.net/1x1/lorc/wing-cloak.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "armor": {
+    "author": "delapouite",
+    "title": "Chest Armor",
+    "source": "https://game-icons.net/1x1/delapouite/chest-armor.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "gloves": {
+    "author": "delapouite",
+    "title": "Gauntlet",
+    "source": "https://game-icons.net/1x1/delapouite/gauntlet.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "boots": {
+    "author": "lorc",
+    "title": "Boots",
+    "source": "https://game-icons.net/1x1/lorc/boots.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "amulet": {
+    "author": "lorc",
+    "title": "Gem Necklace",
+    "source": "https://game-icons.net/1x1/lorc/gem-necklace.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "ring": {
+    "author": "delapouite",
+    "title": "Ring",
+    "source": "https://game-icons.net/1x1/delapouite/ring.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "shield": {
+    "author": "lorc",
+    "title": "Bordered Shield",
+    "source": "https://game-icons.net/1x1/lorc/bordered-shield.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "sword": {
+    "author": "lorc",
+    "title": "Broadsword",
+    "source": "https://game-icons.net/1x1/lorc/broadsword.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "bow": {
+    "author": "lorc",
+    "title": "Bowman",
+    "source": "https://game-icons.net/1x1/lorc/bowman.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "dagger": {
+    "author": "lorc",
+    "title": "Plain Dagger",
+    "source": "https://game-icons.net/1x1/lorc/plain-dagger.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "potion": {
+    "author": "lorc",
+    "title": "Potion Ball",
+    "source": "https://game-icons.net/1x1/lorc/potion-ball.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "backpack": {
+    "author": "lorc",
+    "title": "Knapsack",
+    "source": "https://game-icons.net/1x1/lorc/knapsack.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "coins": {
+    "author": "delapouite",
+    "title": "Two Coins",
+    "source": "https://game-icons.net/1x1/delapouite/two-coins.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "dice": {
+    "author": "delapouite",
+    "title": "Perspective Dice Six Faces Random",
+    "source": "https://game-icons.net/1x1/delapouite/perspective-dice-six-faces-random.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "person": {
+    "author": "lorc",
+    "title": "Cowled",
+    "source": "https://game-icons.net/1x1/lorc/cowled.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "book": {
+    "author": "lorc",
+    "title": "Book Cover",
+    "source": "https://game-icons.net/1x1/lorc/book-cover.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "scroll": {
+    "author": "lorc",
+    "title": "Scroll Unfurled",
+    "source": "https://game-icons.net/1x1/lorc/scroll-unfurled.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "rope": {
+    "author": "delapouite",
+    "title": "Rope Coil",
+    "source": "https://game-icons.net/1x1/delapouite/rope-coil.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "torch": {
+    "author": "delapouite",
+    "title": "Torch",
+    "source": "https://game-icons.net/1x1/delapouite/torch.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "rations": {
+    "author": "lorc",
+    "title": "Meat",
+    "source": "https://game-icons.net/1x1/lorc/meat.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "water": {
+    "author": "lorc",
+    "title": "Droplets",
+    "source": "https://game-icons.net/1x1/lorc/droplets.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "flame": {
+    "author": "lorc",
+    "title": "Campfire",
+    "source": "https://game-icons.net/1x1/lorc/campfire.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "lock": {
+    "author": "lorc",
+    "title": "Padlock",
+    "source": "https://game-icons.net/1x1/lorc/padlock.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "search": {
+    "author": "lorc",
+    "title": "Magnifying Glass",
+    "source": "https://game-icons.net/1x1/lorc/magnifying-glass.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "map": {
+    "author": "lorc",
+    "title": "Treasure Map",
+    "source": "https://game-icons.net/1x1/lorc/treasure-map.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "plus": {
+    "author": "lorc",
+    "title": "Cross Mark",
+    "source": "https://game-icons.net/1x1/lorc/cross-mark.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "heart": {
+    "author": "lorc",
+    "title": "Heart Organ",
+    "source": "https://game-icons.net/1x1/lorc/heart-organ.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "quill": {
+    "author": "lorc",
+    "title": "Quill Ink",
+    "source": "https://game-icons.net/1x1/lorc/quill-ink.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "check": {
+    "author": "delapouite",
+    "title": "Check Mark",
+    "source": "https://game-icons.net/1x1/delapouite/check-mark.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "settings": {
+    "author": "lorc",
+    "title": "Cog",
+    "source": "https://game-icons.net/1x1/lorc/cog.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "exit": {
+    "author": "delapouite",
+    "title": "Exit Door",
+    "source": "https://game-icons.net/1x1/delapouite/exit-door.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  },
+  "tools": {
+    "author": "delapouite",
+    "title": "Lockpicks",
+    "source": "https://game-icons.net/1x1/delapouite/lockpicks.html",
+    "license": "https://creativecommons.org/licenses/by/3.0/",
+    "modified": "Удалён фон; цвет заменён на currentColor."
+  }
+}
