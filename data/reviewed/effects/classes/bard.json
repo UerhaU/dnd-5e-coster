@@ -127,6 +127,289 @@
         "feature": "superior-inspiration",
         "textReason": "Действие в бою: вдохновение при броске инициативы"
       }
+    ],
+    "subclass:bard-creation": [
+      {
+        "feature": "mote-of-potential",
+        "match": "Частица потенциала",
+        "textReason": "Действие в бою: частица на кости вдохновения"
+      },
+      {
+        "feature": "performance-of-creation",
+        "match": "Созидательное выступление",
+        "textReason": "Действие: создание предмета"
+      },
+      {
+        "feature": "animating-performance",
+        "match": "Оживляющее выступление",
+        "textReason": "Действие: оживлённый предмет"
+      },
+      {
+        "feature": "creative-crescendo",
+        "match": "Крещендо созидания",
+        "textReason": "Действие: несколько предметов"
+      }
+    ],
+    "subclass:bard-eloquence": [
+      {
+        "feature": "silver-tongue",
+        "match": "Златоуст",
+        "textReason": "Ситуативно: в Убеждении и Обмане 9 и меньше на к20 считается 10"
+      },
+      {
+        "feature": "unsettling-words",
+        "match": "Тревожащие слова",
+        "textReason": "Действие в бою: кость вдохновения вычитается из спасброска"
+      },
+      {
+        "feature": "unfailing-inspiration",
+        "match": "Неисчерпаемое вдохновение",
+        "textReason": "Действие в бою: кость вдохновения не тратится при провале"
+      },
+      {
+        "feature": "universal-speech",
+        "match": "Универсальная речь",
+        "textReason": "Действие: понимают вас на час"
+      },
+      {
+        "feature": "infectious-inspiration",
+        "match": "Заразительное вдохновение",
+        "textReason": "Действие в бою: реакция — вдохновение ещё одному"
+      }
+    ],
+    "subclass:bard-glamour": [
+      {
+        "feature": "enthralling-performance",
+        "match": "ЗАВОРАЖИВАЮЩЕЕ ВЫСТУПЛЕНИЕ",
+        "textReason": "Действие: очарование выступлением"
+      },
+      {
+        "feature": "mantle-of-inspiration",
+        "match": "МАНТИЯ ВДОХНОВЕНИЯ",
+        "textReason": "Действие в бою: временные хиты и перемещение союзникам"
+      },
+      {
+        "feature": "mantle-of-majesty",
+        "match": "МАНТИЯ ВЕЛИЧИЯ",
+        "textReason": "Действие в бою: «Приказ» бонусным действием"
+      },
+      {
+        "feature": "unbreakable-majesty",
+        "match": "НЕСОКРУШИМОЕ ВЕЛИЧИЕ",
+        "textReason": "Действие в бою: атакующий выбирает другую цель"
+      }
+    ],
+    "subclass:bard-lore": [
+      {
+        "feature": "bonus-proficiencies",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ НАВЫКИ",
+        "choices": [
+          {
+            "id": "skills",
+            "label": "Навыки коллегии знаний",
+            "kind": "skill",
+            "count": 3,
+            "options": null
+          }
+        ]
+      },
+      {
+        "feature": "cutting-words",
+        "match": "ОСТРОЕ СЛОВЦО",
+        "textReason": "Действие в бою: реакция — кость вдохновения вычитается из броска"
+      },
+      {
+        "feature": "additional-magical-secrets",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ ТАЙНЫ МАГИИ",
+        "choices": [
+          {
+            "id": "secrets",
+            "label": "Дополнительные тайны магии",
+            "kind": "spell",
+            "count": 2,
+            "options": ["spells:any:0", "spells:any:1", "spells:any:2", "spells:any:3"],
+            "spell": {
+              "sourceKey": "class:bard",
+              "mode": "granted",
+              "levels": [0, 1, 2, 3],
+              "classLists": []
+            }
+          }
+        ],
+        "textReason": "Уровень заклинаний — доступный барду 6-го уровня; не входят в число известных"
+      },
+      {
+        "feature": "peerless-skill",
+        "match": "НЕПРЕВЗОЙДЁННЫЙ НАВЫК",
+        "textReason": "Действие в бою: кость вдохновения к своей проверке"
+      }
+    ],
+    "subclass:bard-spirits": [
+      {
+        "feature": "guiding-whispers",
+        "match": "Направляющий шёпот",
+        "grants": [
+          {
+            "target": "spell.spell-guidance",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:bard",
+              "mode": "granted"
+            }
+          }
+        ]
+      },
+      {
+        "feature": "spiritual-focus",
+        "match": "Спиритическая фокусировка",
+        "textReason": "Ситуативно: фокус: +1к6 к урону или лечению заклинаний"
+      },
+      {
+        "feature": "tales-from-beyond",
+        "match": "Истории с того света",
+        "textReason": "Действие в бою: случайная история за кость вдохновения"
+      },
+      {
+        "feature": "spirit-session",
+        "match": "Спиритический сеанс",
+        "textReason": "Действие: ритуал: временное заклинание прорицания или некромантии"
+      },
+      {
+        "feature": "mystical-connection",
+        "match": "Мистическая связь",
+        "textReason": "Действие в бою: выбор истории броском"
+      }
+    ],
+    "subclass:bard-swords": [
+      {
+        "feature": "fighting-style",
+        "match": "БОЕВОЙ СТИЛЬ",
+        "choices": [
+          {
+            "id": "style",
+            "label": "Боевой стиль",
+            "kind": "option",
+            "count": 1,
+            "options": ["dueling", "two_weapon"],
+            "optionGrants": {
+              "dueling": {
+                "label": "Дуэлянт",
+                "grants": [
+                  {
+                    "target": "damage.melee_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "оружие в одной руке, в другой нет оружия"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "two_weapon": {
+                "label": "Сражение двумя оружиями",
+                "grants": [],
+                "choices": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "feature": "bonus-proficiencies",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ ВЛАДЕНИЯ",
+        "grants": [
+          {
+            "target": "armor.medium",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "weapon.item-scimitar",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "textReason": "Фокус — оружие ближнего боя, которым владеете"
+      },
+      {
+        "feature": "blade-flourish",
+        "match": "росчерк КЛИНКа",
+        "textReason": "Действие в бою: приёмы клинка за кость вдохновения"
+      },
+      {
+        "feature": "extra-attack",
+        "match": "ДОПОЛНИТЕЛЬНАЯ АТАКА",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "masters-flourish",
+        "match": "МАСТЕРСКий Росчерк",
+        "textReason": "Действие в бою: приём без траты вдохновения"
+      }
+    ],
+    "subclass:bard-valor": [
+      {
+        "feature": "bonus-proficiencies",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ НАВЫКИ",
+        "grants": [
+          {
+            "target": "armor.medium",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "armor.shield",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "weapon.martial",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "combat-inspiration",
+        "match": "БОЕВОЕ ВДОХНОВЕНИЕ",
+        "textReason": "Действие в бою: кость вдохновения к урону или КД"
+      },
+      {
+        "feature": "extra-attack",
+        "match": "ДОПОЛНИТЕЛЬНАЯ АТАКА",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "battle-magic",
+        "match": "БОЕВАЯ МАГИЯ",
+        "textReason": "Действие в бою: атака бонусным действием после заклинания"
+      }
+    ],
+    "subclass:bard-whispers": [
+      {
+        "feature": "psychic-blades",
+        "match": "ПСИХИЧЕСКИЕ КЛИНКИ",
+        "textReason": "Действие в бою: психический урон за кость вдохновения"
+      },
+      {
+        "feature": "words-of-terror",
+        "match": "СЛОВА УЖАСА",
+        "textReason": "Действие: испуг беседой"
+      },
+      {
+        "feature": "mantle-of-whispers",
+        "match": "МАНТИЯ ШЁПОТОВ",
+        "textReason": "Действие: облик убитого"
+      },
+      {
+        "feature": "shadow-lore",
+        "match": "ЗНАНИЕ ТЕНИ",
+        "textReason": "Действие: очарование тайной"
+      }
     ]
   }
 }

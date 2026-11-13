@@ -115,6 +115,330 @@
         "feature": "stroke-of-luck",
         "textReason": "Действие в бою: промах — попадание, провал проверки — 20"
       }
+    ],
+    "subclass:rogue-arcane-trickster": [
+      {
+        "feature": "spellcasting",
+        "match": "ИСПОЛЬЗОВАНИЕ ЗАКЛИНАНИЙ",
+        "textReason": "Заклинательство подкласса — из subclass-rules (spellcasting, spellTable), считает движок; «Волшебная рука» и ограничение школ — выбор этапа 4.2"
+      },
+      {
+        "feature": "mage-hand-legerdemain",
+        "match": "УЛУЧШЕННАЯ ВОЛШЕБНАЯ РУКА",
+        "textReason": "Действие в бою: невидимая волшебная рука"
+      },
+      {
+        "feature": "magical-ambush",
+        "match": "МАГИЧЕСКАЯ ЗАСАДА",
+        "textReason": "Действие в бою: помеха спасброску из укрытия"
+      },
+      {
+        "feature": "versatile-trickster",
+        "match": "МНОГОГРАННЫЙ ЛОВКАЧ",
+        "textReason": "Действие в бою: преимущество за волшебную руку"
+      },
+      {
+        "feature": "spell-thief",
+        "match": "ВОР ЗАКЛИНАНИЙ",
+        "textReason": "Действие в бою: реакция — кража заклинания"
+      }
+    ],
+    "subclass:rogue-assassin": [
+      {
+        "feature": "bonus-proficiencies",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ ВЛАДЕНИЯ",
+        "grants": [
+          {
+            "target": "tool.item-disguise-kit",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "tool.item-poisoners-kit",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "assassinate",
+        "match": "ЛИКВИДАЦИЯ",
+        "textReason": "Действие в бою: преимущество и критическое попадание в начале боя"
+      },
+      {
+        "feature": "infiltration-expertise",
+        "match": "МАСТЕР ПРОНИКНОВЕНИЯ",
+        "textReason": "Повествовательное: ложная личность"
+      },
+      {
+        "feature": "impostor",
+        "match": "САМОЗВАНЕЦ",
+        "textReason": "Действие: подражание другому"
+      },
+      {
+        "feature": "death-strike",
+        "match": "СМЕРТЕЛЬНЫЙ УДАР",
+        "textReason": "Действие в бою: удвоенный урон по застигнутым врасплох"
+      }
+    ],
+    "subclass:rogue-inquisitive": [
+      {
+        "feature": "ear-for-deceit",
+        "match": "СЛУХ НА ОБМАН",
+        "textReason": "Ситуативно: в Проницательности 7 и меньше на к20 считается 8"
+      },
+      {
+        "feature": "eye-for-detail",
+        "match": "ВНИМАТЕЛЬНЫЙ ВЗГЛЯД",
+        "textReason": "Действие в бою: Восприятие и Анализ бонусным действием"
+      },
+      {
+        "feature": "insightful-fighting",
+        "match": "ПРОНИЦАТЕЛЬНЫЙ БОЙ",
+        "textReason": "Действие в бою: скрытая атака без преимущества"
+      },
+      {
+        "feature": "steady-eye",
+        "match": "НЕТОРОПЛИВЫЙ ВЗГЛЯД",
+        "textReason": "Ситуативно: преимущество на Восприятие и Анализ, если почти не двигались"
+      },
+      {
+        "feature": "unerring-eye",
+        "match": "БЕЗОШИБОЧНЫЙ ВЗГЛЯД",
+        "textReason": "Действие: чувство иллюзий и обмана"
+      },
+      {
+        "feature": "eye-for-weakness",
+        "match": "ВЗГЛЯД НА СЛАБОСТЬ",
+        "textReason": "Действие в бою: +3к6 к скрытой атаке"
+      }
+    ],
+    "subclass:rogue-mastermind": [
+      {
+        "feature": "master-of-intrigue",
+        "match": "ИНТРИГАН",
+        "grants": [
+          {
+            "target": "tool.item-disguise-kit",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "tool.item-forgery-kit",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "choices": [
+          {
+            "id": "gaming",
+            "label": "Игровой набор",
+            "kind": "tool",
+            "count": 1,
+            "options": ["group:gaming_set"]
+          },
+          {
+            "id": "languages",
+            "label": "Языки",
+            "kind": "language",
+            "count": 2,
+            "options": null
+          }
+        ],
+        "textReason": "Ситуативно: подражание речи"
+      },
+      {
+        "feature": "master-of-tactics",
+        "match": "МАСТЕР ТАКТИКИ",
+        "textReason": "Действие в бою: Помощь бонусным действием на расстоянии"
+      },
+      {
+        "feature": "insightful-manipulator",
+        "match": "ПРОНИЦАТЕЛЬНЫЙ МАНИПУЛЯТОР",
+        "textReason": "Действие: сравнение характеристик собеседника"
+      },
+      {
+        "feature": "misdirection",
+        "match": "ПОДМЕНА",
+        "textReason": "Действие в бою: реакция — атака по другому"
+      },
+      {
+        "feature": "soul-of-deceit",
+        "match": "ДУША ОБМАНА",
+        "textReason": "Ситуативно: мысли не читаются, ложь не распознаётся магией"
+      }
+    ],
+    "subclass:rogue-phantom": [
+      {
+        "feature": "whispers-of-the-dead",
+        "match": "Шёпот мёртвых",
+        "textReason": "Отдых: владение навыком или инструментом до следующего отдыха"
+      },
+      {
+        "feature": "wails-from-the-grave",
+        "match": "Могильные вопли",
+        "textReason": "Действие в бою: некротический урон второй цели"
+      },
+      {
+        "feature": "tokens-of-the-departed",
+        "match": "Частица души усопшего",
+        "textReason": "Действие в бою: безделушки душ: спасброски, вопросы"
+      },
+      {
+        "feature": "ghost-walk",
+        "match": "Призрачная походка",
+        "textReason": "Действие в бою: призрачный облик"
+      },
+      {
+        "feature": "deaths-friend",
+        "match": "Друг смерти",
+        "textReason": "Действие в бою: безделушка после отдыха, вопли сильнее"
+      }
+    ],
+    "subclass:rogue-scout": [
+      {
+        "feature": "skirmisher",
+        "match": "ЗАЧИНЩИК",
+        "textReason": "Действие в бою: реакция — отход от врага"
+      },
+      {
+        "feature": "survivalist",
+        "match": "ВЫЖИВАЛЬЩИК",
+        "grants": [
+          {
+            "target": "skill.nature",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "skill.survival",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "skill.nature",
+            "operation": "expertise",
+            "value": 2
+          },
+          {
+            "target": "skill.survival",
+            "operation": "expertise",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "feature": "superior-mobility",
+        "match": "ПРЕВОСХОДНАЯ МОБИЛЬНОСТЬ",
+        "grants": [
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 10
+          }
+        ],
+        "textReason": "Ситуативно: скорость лазания и плавания тоже +10, если есть"
+      },
+      {
+        "feature": "ambush-master",
+        "match": "МАСТЕР ЗАСАД",
+        "textReason": "Ситуативно: преимущество на инициативу; союзники — по первой цели"
+      },
+      {
+        "feature": "sudden-strike",
+        "match": "ВНЕЗАПНЫЙ УДАР",
+        "textReason": "Действие в бою: вторая атака бонусным действием"
+      }
+    ],
+    "subclass:rogue-soulknife": [
+      {
+        "feature": "psionic-power",
+        "match": "Псионическая сила",
+        "textReason": "Действие в бою: кости псионической энергии: проверки, телепатия"
+      },
+      {
+        "feature": "psychic-blades",
+        "match": "Психические клинки",
+        "textReason": "Действие в бою: психические клинки"
+      },
+      {
+        "feature": "soul-blades",
+        "match": "Клинки души",
+        "textReason": "Действие в бою: наведённый удар и телепорт"
+      },
+      {
+        "feature": "psychic-veil",
+        "match": "Психическая завеса",
+        "textReason": "Действие в бою: невидимость"
+      },
+      {
+        "feature": "rend-mind",
+        "match": "Раздирание разума",
+        "textReason": "Действие в бою: ошеломление клинком"
+      }
+    ],
+    "subclass:rogue-swashbuckler": [
+      {
+        "feature": "fancy-footwork",
+        "match": "ЛОВКОЕ МАНЕВРИРОВАНИЕ",
+        "textReason": "Действие в бою: без провоцированных атак от цели"
+      },
+      {
+        "feature": "rakish-audacity",
+        "match": "ЛИХАЯ УДАЛЬ",
+        "grants": [
+          {
+            "target": "initiative",
+            "operation": "add",
+            "value": {
+              "ability": "cha"
+            }
+          }
+        ],
+        "textReason": "Действие в бою: скрытая атака один на один"
+      },
+      {
+        "feature": "panache",
+        "match": "ЩЕГОЛЬСТВО",
+        "textReason": "Действие: очарование или помеха в бою"
+      },
+      {
+        "feature": "elegant-maneuver",
+        "match": "ЭЛЕГАНТНЫЙ МАНЁВР",
+        "textReason": "Действие в бою: преимущество на Акробатику и Атлетику"
+      },
+      {
+        "feature": "master-duelist",
+        "match": "МАСТЕР ДУЭЛЯНТ",
+        "textReason": "Действие в бою: переброс промаха"
+      }
+    ],
+    "subclass:rogue-thief": [
+      {
+        "feature": "fast-hands",
+        "match": "БЫСТРЫЕ РУКИ",
+        "textReason": "Действие в бою: Хитрое действие: ловкость рук, инструменты, предметы"
+      },
+      {
+        "feature": "second-story-work",
+        "match": "ФОРТОЧНИК",
+        "textReason": "Ситуативно: лазание без затрат, прыжок дальше"
+      },
+      {
+        "feature": "supreme-sneak",
+        "match": "ВЫСОКАЯ СКРЫТНОСТЬ",
+        "textReason": "Ситуативно: преимущество на Скрытность при медленном движении"
+      },
+      {
+        "feature": "use-magic-device",
+        "match": "ИСПОЛЬЗОВАНИЕ МАГИЧЕСКИХ ПРЕДМЕТОВ",
+        "textReason": "Игнорирует требования предметов — магические предметы (этап 6)"
+      },
+      {
+        "feature": "thiefs-reflexes",
+        "match": "ВОРОВСКИЕ РЕФЛЕКСЫ",
+        "textReason": "Действие в бою: два хода в первом раунде"
+      }
     ]
   }
 }

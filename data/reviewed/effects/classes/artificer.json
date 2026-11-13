@@ -92,6 +92,230 @@
         "feature": "soul-of-artifice",
         "textReason": "Ситуативно: +1 к спасброскам за каждый настроенный предмет (этап 6); реакция при 0 хитов"
       }
+    ],
+    "subclass:artificer-alchemist": [
+      {
+        "feature": "tool-proficiency",
+        "match": "ВЛАДЕНИЕ ИНСТРУМЕНТАМИ",
+        "grants": [
+          {
+            "target": "tool.item-alchemists-supplies",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "alchemist-spells",
+        "match": "ЗАКЛИНАНИЯ АЛХИМИКОВ",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "experimental-elixir",
+        "match": "ЭКСПЕРИМЕНТАЛЬНЫЙ ЭЛИКСИР",
+        "textReason": "Действие: эликсиры после отдыха и за ячейку"
+      },
+      {
+        "feature": "alchemical-savant",
+        "match": "УЧЁНЫЙ АЛХИМИК",
+        "textReason": "Ситуативно: модификатор Интеллекта к лечению и урону заклинаний через алхимические инструменты"
+      },
+      {
+        "feature": "restorative-reagents",
+        "match": "ВОССТАНАВЛИВАЮЩИЕ РЕАГЕНТЫ",
+        "textReason": "Действие: временные хиты от эликсира, «Малое восстановление» без ячейки"
+      },
+      {
+        "feature": "chemical-mastery",
+        "match": "ХИМИЧЕСКОЕ МАСТЕРСТВО",
+        "grants": [
+          {
+            "target": "resistance.acid",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "resistance.poison",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "condition_immunity.poisoned",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Действие: «Высшее восстановление» и «Исцеление» без ячейки раз в отдых"
+      }
+    ],
+    "subclass:artificer-armorer": [
+      {
+        "feature": "tools-of-the-trade",
+        "match": "ВЛАДЕНИЕ ИНСТРУМЕНТАМИ",
+        "grants": [
+          {
+            "target": "armor.heavy",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "tool.item-smiths-tools",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "armorer-spells",
+        "match": "ЗАКЛИНАНИЯ БРОННИКА",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "arcane-armor",
+        "match": "мистический ДОСПЕХ",
+        "textReason": "Действие: доспех становится мистическим: без требования Силы, заменяет конечности"
+      },
+      {
+        "feature": "armor-model",
+        "match": "МОДЕЛЬ ДОСПЕХА",
+        "choices": [
+          {
+            "id": "model",
+            "label": "Модель доспеха",
+            "kind": "option",
+            "count": 1,
+            "options": ["guardian", "infiltrator"],
+            "optionGrants": {
+              "guardian": {
+                "label": "Страж",
+                "grants": [],
+                "choices": []
+              },
+              "infiltrator": {
+                "label": "Лазутчик",
+                "grants": [
+                  {
+                    "target": "speed.walk",
+                    "operation": "add",
+                    "value": 5,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "в мистическом доспехе"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: встроенное оружие атакует Интеллектом; временные хиты, преимущество на Скрытность"
+      },
+      {
+        "feature": "extra-attack",
+        "match": "ДОПОЛНИТЕЛЬНАЯ АТАКА",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "armor-modifications",
+        "match": "МОДИФИКАЦИИ ДОСПЕХА",
+        "textReason": "Насыщение частей доспеха — магические предметы (этап 6)"
+      },
+      {
+        "feature": "perfected-armor",
+        "match": "ИДЕАЛЬНАЯ БРОНЯ",
+        "textReason": "Действие в бою: притягивание или подсветка цели"
+      }
+    ],
+    "subclass:artificer-artillerist": [
+      {
+        "feature": "tool-proficiency",
+        "match": "Владение инструментами",
+        "grants": [
+          {
+            "target": "tool.item-woodcarvers-tools",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "artillerist-spells",
+        "match": "ЗАКЛИНАНИЯ АРТИЛЛЕРИСТА",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "eldritch-cannon",
+        "match": "МИСТИЧЕСКАЯ ПУШКА",
+        "textReason": "Действие в бою: призванная пушка"
+      },
+      {
+        "feature": "arcane-firearm",
+        "match": "Мистическое ОГНЕСТРЕЛЬНОЕ ОРУЖИЕ",
+        "textReason": "Ситуативно: +1к8 к урону заклинания через мистическое оружие"
+      },
+      {
+        "feature": "explosive-cannon",
+        "match": "ВЗРЫВООПАСНАЯ ПУШКА",
+        "textReason": "Действие в бою: усиленная пушка, подрыв"
+      },
+      {
+        "feature": "fortified-position",
+        "match": "УКРЕПЛЁННАЯ ПОЗИЦИЯ",
+        "textReason": "Действие в бою: две пушки; половинное укрытие союзникам"
+      }
+    ],
+    "subclass:artificer-battle-smith": [
+      {
+        "feature": "tool-proficiency",
+        "match": "ВЛАДЕНИЕ ИНСТРУМЕНТАМИ",
+        "grants": [
+          {
+            "target": "tool.item-smiths-tools",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "battle-smith-spells",
+        "match": "ЗАКЛИНАНИЯ БОЕВОГО КУЗНЕЦА",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "battle-ready",
+        "match": "БОЕВАЯ ГОТОВНОСТЬ",
+        "grants": [
+          {
+            "target": "weapon.martial",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "textReason": "Ситуативно: атака магическим оружием Интеллектом — признак «магическое» появится с предметами (этап 6)"
+      },
+      {
+        "feature": "steel-defender",
+        "match": "СТАЛЬНОЙ ЗАЩИТНИК",
+        "textReason": "Действие в бою: призванный защитник"
+      },
+      {
+        "feature": "extra-attack",
+        "match": "ДОПОЛНИТЕЛЬНАЯ АТАКА",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "arcane-jolt",
+        "match": "МАГИЧЕСКАЯ ВСТРЯСКА",
+        "textReason": "Действие в бою: урон или лечение при попадании"
+      },
+      {
+        "feature": "improved-defender",
+        "match": "УЛУЧШЕННЫЙ ЗАЩИТНИК",
+        "textReason": "Действие в бою: усиление защитника"
+      }
     ]
   }
 }

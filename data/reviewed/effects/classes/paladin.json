@@ -335,6 +335,251 @@
         "feature": "cleansing-touch",
         "textReason": "Действие в бою: окончание заклинания на существе"
       }
+    ],
+    "subclass:paladin-ancients": [
+      {
+        "feature": "oath-spells",
+        "match": "ЗАКЛИНАНИЯ КЛЯТВЫ",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "channel-divinity-ancients",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "aura-of-warding",
+        "match": "АУРА ОПЕКИ",
+        "textReason": "Ситуативно: вы и союзники рядом — сопротивление урону заклинаний"
+      },
+      {
+        "feature": "undying-sentinel",
+        "match": "БЕССМЕРТНЫЙ СТРАЖ",
+        "textReason": "Действие в бою: 1 хит вместо 0 раз в отдых; без старения"
+      },
+      {
+        "feature": "elder-champion",
+        "match": "ДРЕВНИЙ ЧЕМПИОН",
+        "textReason": "Действие в бою: облик древней силы"
+      }
+    ],
+    "subclass:paladin-conquest": [
+      {
+        "feature": "oath-spells",
+        "match": "ЗАКЛИНАНИЯ КЛЯТВЫ",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "channel-divinity-conquest",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "aura-of-conquest",
+        "match": "АУРА ПОКОРЕНИЯ",
+        "textReason": "Действие в бою: испуганные рядом стоят и получают урон"
+      },
+      {
+        "feature": "scornful-rebuke",
+        "match": "ПРЕЗРИТЕЛЬНОЕ ВОЗМЕЗДИЕ",
+        "textReason": "Действие в бою: урон атакующему"
+      },
+      {
+        "feature": "invincible-conqueror",
+        "match": "НЕПОБЕДИМЫЙ ПОКОРИТЕЛЬ",
+        "textReason": "Действие в бою: облик покорителя"
+      }
+    ],
+    "subclass:paladin-crown": [
+      {
+        "feature": "oath-spells",
+        "match": "ЗАКЛИНАНИЯ КЛЯТВЫ",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "channel-divinity-crown",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "divine-allegiance",
+        "match": "БОЖЕСТВЕННАЯ ПРЕДАННОСТЬ",
+        "textReason": "Действие в бою: реакция — урон за союзника"
+      },
+      {
+        "feature": "unyielding-spirit",
+        "match": "НЕПОКОЛЕБИМЫЙ ДУХ",
+        "textReason": "Ситуативно: преимущество против паралича и ошеломления"
+      },
+      {
+        "feature": "exalted-champion",
+        "match": "ВОЗВЫШЕННЫЙ ЧЕМПИОН",
+        "textReason": "Действие в бою: облик чемпиона на час"
+      }
+    ],
+    "subclass:paladin-devotion": [
+      {
+        "feature": "oath-spells",
+        "match": "ЗАКЛИНАНИЯ КЛЯТВЫ",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "channel-divinity-devotion",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "aura-of-devotion",
+        "match": "АУРА ПРЕДАННОСТИ",
+        "textReason": "Ситуативно: вы и союзники рядом не очаровываются"
+      },
+      {
+        "feature": "purity-of-spirit",
+        "match": "ЧИСТОТА ДУХА",
+        "textReason": "Ситуативно: постоянная «Защита от добра и зла»"
+      },
+      {
+        "feature": "holy-nimbus",
+        "match": "СВЯТОЙ НИМБ",
+        "textReason": "Действие в бою: аура света и урон"
+      }
+    ],
+    "subclass:paladin-glory": [
+      {
+        "feature": "oath-spells",
+        "match": "Заклинания клятвы",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "channel-divinity-glory",
+        "match": "Божественный канал",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "aura-of-alacrity",
+        "match": "Аура рвения",
+        "grants": [
+          {
+            "target": "speed.walk",
+            "operation": "add",
+            "value": 10
+          }
+        ],
+        "textReason": "Ситуативно: союзники рядом в начале хода — +10 футов"
+      },
+      {
+        "feature": "glorious-defense",
+        "match": "Блестящая оборона",
+        "textReason": "Действие в бою: реакция — бонус к КД и атака"
+      },
+      {
+        "feature": "living-legend",
+        "match": "Живая легенда",
+        "textReason": "Действие в бою: облик легенды"
+      }
+    ],
+    "subclass:paladin-oathbreaker": [
+      {
+        "feature": "channel-divinity-oathbreaker",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "aura-of-hate",
+        "match": "АУРА НЕНАВИСТИ",
+        "textReason": "Ситуативно: модификатор Харизмы к урону рукопашным оружием — вам, исчадиям и нежити рядом"
+      },
+      {
+        "feature": "supernatural-resistance",
+        "match": "СВЕРХЪЕСТЕСТВЕННОЕ СОПРОТИВЛЕНИЕ",
+        "textReason": "Ситуативно: сопротивление урону немагического оружия"
+      },
+      {
+        "feature": "dread-lord",
+        "match": "ЖУТКИЙ ЛОРД",
+        "textReason": "Действие в бою: аура мрака"
+      }
+    ],
+    "subclass:paladin-redemption": [
+      {
+        "feature": "oath-spells",
+        "match": "ЗАКЛИНАНИЯ КЛЯТВЫ",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "channel-divinity-redemption",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "aura-of-the-guardian",
+        "match": "АУРА Защитника",
+        "textReason": "Действие в бою: реакция — урон за союзника"
+      },
+      {
+        "feature": "protective-spirit",
+        "match": "ДУХ ЗАЩИТНИК",
+        "textReason": "Действие в бою: лечение в конце хода при половине хитов"
+      },
+      {
+        "feature": "emissary-of-redemption",
+        "match": "ЭМИССАР ИСКУПЛЕНИЯ",
+        "textReason": "Действие в бою: сопротивление урону и отражение"
+      }
+    ],
+    "subclass:paladin-vengeance": [
+      {
+        "feature": "oath-spells",
+        "match": "ЗАКЛИНАНИЯ КЛЯТВЫ",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "channel-divinity-vengeance",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "relentless-avenger",
+        "match": "НЕУМОЛИМЫЙ МСТИТЕЛЬ",
+        "textReason": "Действие в бою: перемещение после провоцированной атаки"
+      },
+      {
+        "feature": "soul-of-vengeance",
+        "match": "ДУША МЕСТИ",
+        "textReason": "Действие в бою: реакция — атака по клятвенному врагу"
+      },
+      {
+        "feature": "avenging-angel",
+        "match": "МСТЯЩИЙ АНГЕЛ",
+        "textReason": "Действие в бою: облик ангела"
+      }
+    ],
+    "subclass:paladin-watchers": [
+      {
+        "feature": "oath-spells",
+        "match": "Заклинания клятвы",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "channel-divinity-watchers",
+        "match": "Божественный канал",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "aura-of-the-sentinel",
+        "match": "Аура стража",
+        "textReason": "Ситуативно: бонус мастерства к инициативе — вам и союзникам рядом"
+      },
+      {
+        "feature": "vigilant-rebuke",
+        "match": "Бдительное возмездие",
+        "textReason": "Действие в бою: реакция — урон заклинателю"
+      },
+      {
+        "feature": "mortal-bulwark",
+        "match": "Оплот смертных",
+        "textReason": "Действие в бою: облик стража"
+      }
     ]
   }
 }

@@ -120,6 +120,406 @@
         ],
         "textReason": "Всегда подготовлены; каждое раз в короткий отдых без ячейки"
       }
+    ],
+    "subclass:wizard-abjuration": [
+      {
+        "feature": "abjuration-savant",
+        "match": "МАСТЕР ОГРАЖДЕНИЯ",
+        "textReason": "Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)"
+      },
+      {
+        "feature": "arcane-ward",
+        "match": "МАГИЧЕСКАЯ ЗАЩИТА",
+        "textReason": "Действие в бою: магическая защита поглощает урон"
+      },
+      {
+        "feature": "projected-ward",
+        "match": "ПРОЕКЦИЯ ЗАЩИТЫ",
+        "textReason": "Действие в бою: реакция — защита союзника"
+      },
+      {
+        "feature": "improved-abjuration",
+        "match": "УЛУЧШЕННОЕ ОГРАЖДЕНИЕ",
+        "textReason": "Ситуативно: бонус мастерства к проверкам заклинаний ограждения"
+      },
+      {
+        "feature": "spell-resistance",
+        "match": "СОПРОТИВЛЕНИЕ ЗАКЛИНАНИЯМ",
+        "textReason": "Ситуативно: преимущество на спасброски и сопротивление урону заклинаний"
+      }
+    ],
+    "subclass:wizard-bladesinging": [
+      {
+        "feature": "training-in-war-and-song",
+        "match": "Тренировка войны и песни",
+        "grants": [
+          {
+            "target": "armor.light",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "skill.performance",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "choices": [
+          {
+            "id": "weapon",
+            "label": "Одноручное рукопашное оружие",
+            "kind": "weapon",
+            "count": 1,
+            "options": ["category:simple", "category:martial"]
+          }
+        ],
+        "textReason": "Ограничение «одноручное рукопашное» — проверка этапа 4.2; Выступление — замена повтора"
+      },
+      {
+        "feature": "bladesong",
+        "match": "Песнь клинка",
+        "textReason": "Действие в бою: песнь: КД, скорость, концентрация"
+      },
+      {
+        "feature": "extra-attack",
+        "match": "Дополнительная атака",
+        "textReason": "Действие в бою: две атаки за действие Атака"
+      },
+      {
+        "feature": "song-of-defense",
+        "match": "Песнь защиты",
+        "textReason": "Действие в бою: реакция — ячейка уменьшает урон"
+      },
+      {
+        "feature": "song-of-victory",
+        "match": "Песнь победы",
+        "textReason": "Действие в бою: модификатор Интеллекта к урону в песни"
+      }
+    ],
+    "subclass:wizard-chronurgy": [
+      {
+        "feature": "chronal-shift",
+        "match": "ХРОНО-СДВИГ",
+        "textReason": "Действие в бою: реакция — переброс"
+      },
+      {
+        "feature": "temporal-awareness",
+        "match": "ВНЕВРЕМЕННАЯ ОСВЕДОМЛЕННОСТЬ",
+        "grants": [
+          {
+            "target": "initiative",
+            "operation": "add",
+            "value": {
+              "ability": "int"
+            }
+          }
+        ]
+      },
+      {
+        "feature": "momentary-stasis",
+        "match": "КРАТКОВРЕМЕННЫЙ СТАЗИС",
+        "textReason": "Действие в бою: стазис цели"
+      },
+      {
+        "feature": "arcane-abeyance",
+        "match": "СЖАТИЕ МАГИИ",
+        "textReason": "Действие: заклинание в бусине"
+      },
+      {
+        "feature": "convergent-future",
+        "match": "ВЕРОЯТНОЕ БУДУЩЕЕ",
+        "textReason": "Действие в бою: исход броска на выбор"
+      }
+    ],
+    "subclass:wizard-conjuration": [
+      {
+        "feature": "conjuration-savant",
+        "match": "МАСТЕР СОЗИДАНИЯ",
+        "textReason": "Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)"
+      },
+      {
+        "feature": "minor-conjuration",
+        "match": "МАЛЫЙ ВЫЗОВ",
+        "textReason": "Действие: создание предмета"
+      },
+      {
+        "feature": "benign-transposition",
+        "match": "БЕЗОПАСНОЕ ПЕРЕМЕЩЕНИЕ",
+        "textReason": "Действие в бою: телепорт и обмен местами"
+      },
+      {
+        "feature": "focused-conjuration",
+        "match": "ФОКУСИРОВАННЫЙ ВЫЗОВ",
+        "textReason": "Ситуативно: концентрация на вызове не сбивается уроном"
+      },
+      {
+        "feature": "durable-summons",
+        "match": "НАДЁЖНЫЙ ПРИЗЫВ",
+        "textReason": "Ситуативно: призванные получают 30 временных хитов"
+      }
+    ],
+    "subclass:wizard-divination": [
+      {
+        "feature": "divination-savant",
+        "match": "МАСТЕР ПРОРИЦАНИЯ",
+        "textReason": "Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)"
+      },
+      {
+        "feature": "portent",
+        "match": "ЗНАМЕНИЕ",
+        "textReason": "Действие в бою: замена броска знамением"
+      },
+      {
+        "feature": "expert-divination",
+        "match": "ЭКСПЕРТ ПРОРИЦАНИЯ",
+        "textReason": "Отдых: ячейка при заклинании прорицания"
+      },
+      {
+        "feature": "the-third-eye",
+        "match": "ТРЕТИЙ ГЛАЗ",
+        "textReason": "Отдых: после отдыха: тёмное зрение, эфирное зрение, чтение языков или видимость невидимого"
+      },
+      {
+        "feature": "greater-portent",
+        "match": "ВЕЛИКОЕ ЗНАМЕНИЕ",
+        "textReason": "Действие в бою: три знамения"
+      }
+    ],
+    "subclass:wizard-enchantment": [
+      {
+        "feature": "enchantment-savant",
+        "match": "МАСТЕР ОЧАРОВАНИЯ",
+        "textReason": "Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)"
+      },
+      {
+        "feature": "hypnotic-gaze",
+        "match": "ГИПНОТИЧЕСКИЙ ВЗГЛЯД",
+        "textReason": "Действие в бою: ошеломление взглядом"
+      },
+      {
+        "feature": "instinctive-charm",
+        "match": "ИНСТИНКТИВНОЕ ОЧАРОВАНИЕ",
+        "textReason": "Действие в бою: реакция — перенаправление атаки"
+      },
+      {
+        "feature": "split-enchantment",
+        "match": "УСИЛЕННОЕ ОЧАРОВАНИЕ",
+        "textReason": "Ситуативно: очарование на две цели"
+      },
+      {
+        "feature": "alter-memories",
+        "match": "ЛОЖНЫЕ ВОСПОМИНАНИЯ",
+        "textReason": "Действие в бою: стирание памяти очарованного"
+      }
+    ],
+    "subclass:wizard-evocation": [
+      {
+        "feature": "evocation-savant",
+        "match": "МАСТЕР ВОПЛОЩЕНИЯ",
+        "textReason": "Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)"
+      },
+      {
+        "feature": "sculpt-spells",
+        "match": "ПОСТРОЕНИЕ ЗАКЛИНАНИЙ",
+        "textReason": "Действие в бою: союзники вне действия воплощения"
+      },
+      {
+        "feature": "potent-cantrip",
+        "match": "МОЩНЫЙ ЗАГОВОР",
+        "textReason": "Действие в бою: половина урона заговора при успехе спасброска"
+      },
+      {
+        "feature": "empowered-evocation",
+        "match": "УСИЛЕННОЕ ВОПЛОЩЕНИЕ",
+        "textReason": "Ситуативно: модификатор Интеллекта к урону заклинаний воплощения"
+      },
+      {
+        "feature": "overchannel",
+        "match": "ПЕРЕГРУЗКА",
+        "textReason": "Действие в бою: максимальный урон заклинания"
+      }
+    ],
+    "subclass:wizard-graviturgy": [
+      {
+        "feature": "adjust-density",
+        "match": "УПРАВЛЕНИЕ ТЯЖЕСТЬЮ",
+        "textReason": "Действие в бою: вес существа вдвое"
+      },
+      {
+        "feature": "gravity-well",
+        "match": "ГРАВИТАЦИОННЫЙ КОЛОДЕЦ",
+        "textReason": "Действие в бою: перемещение цели заклинанием"
+      },
+      {
+        "feature": "violent-attraction",
+        "match": "АГРЕССИВНОЕ ПРИТЯЖЕНИЕ",
+        "textReason": "Действие в бою: реакция — урон оружия или падения"
+      },
+      {
+        "feature": "event-horizon",
+        "match": "ГОРИЗОНТ СОБЫТИЙ",
+        "textReason": "Действие в бою: гравитационное поле"
+      }
+    ],
+    "subclass:wizard-illusion": [
+      {
+        "feature": "illusion-savant",
+        "match": "МАСТЕР ИЛЛЮЗИЙ",
+        "textReason": "Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)"
+      },
+      {
+        "feature": "improved-minor-illusion",
+        "match": "УЛУЧШЕННАЯ МАЛАЯ ИЛЛЮЗИЯ",
+        "grants": [
+          {
+            "target": "spell.spell-minor-illusion",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:wizard",
+              "mode": "granted"
+            }
+          }
+        ],
+        "textReason": "Если уже известна — другой заговор волшебника (этап 4.2); звук и образ сразу"
+      },
+      {
+        "feature": "malleable-illusions",
+        "match": "ПЛАСТИЧНЫЕ ИЛЛЮЗИИ",
+        "textReason": "Действие в бою: изменение иллюзии действием"
+      },
+      {
+        "feature": "illusory-self",
+        "match": "СОБСТВЕННАЯ ИЛЛЮЗОРНОСТЬ",
+        "textReason": "Действие в бою: реакция — промах по двойнику"
+      },
+      {
+        "feature": "illusory-reality",
+        "match": "ИЛЛЮЗОРНАЯ РЕАЛЬНОСТЬ",
+        "textReason": "Действие в бою: часть иллюзии реальна"
+      }
+    ],
+    "subclass:wizard-necromancy": [
+      {
+        "feature": "necromancy-savant",
+        "match": "МАСТЕР НЕКРОМАНТИИ",
+        "textReason": "Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)"
+      },
+      {
+        "feature": "grim-harvest",
+        "match": "МРАЧНАЯ ЖАТВА",
+        "textReason": "Действие в бою: лечение при убийстве заклинанием"
+      },
+      {
+        "feature": "undead-thralls",
+        "match": "НЕЖИВЫЕ РАБЫ",
+        "textReason": "Заклинание «Восставший труп» в книге — выбор этапа 4.2; созданная нежить крепче"
+      },
+      {
+        "feature": "inured-to-undeath",
+        "match": "ЕДИНЕНИЕ С НЕ-ЖИЗНЬЮ",
+        "grants": [
+          {
+            "target": "resistance.necrotic",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: максимум хитов не уменьшается"
+      },
+      {
+        "feature": "command-undead",
+        "match": "УПРАВЛЕНИЕ НЕЖИТЬЮ",
+        "textReason": "Действие в бою: подчинение нежити"
+      }
+    ],
+    "subclass:wizard-scribes": [
+      {
+        "feature": "wizardly-quill",
+        "match": "Волшебное перо",
+        "textReason": "Действие: магическое перо"
+      },
+      {
+        "feature": "awakened-spellbook",
+        "match": "Пробуждённая книга заклинаний",
+        "textReason": "Действие в бою: замена вида урона; ритуал за обычное время"
+      },
+      {
+        "feature": "manifest-mind",
+        "match": "Пробуждение разума",
+        "textReason": "Действие в бою: проявление разума книги"
+      },
+      {
+        "feature": "master-scrivener",
+        "match": "Мастер скриптория",
+        "textReason": "Отдых: магический свиток после отдыха"
+      },
+      {
+        "feature": "one-with-the-word",
+        "match": "Единство со словом",
+        "textReason": "Действие в бою: реакция — книга принимает урон"
+      }
+    ],
+    "subclass:wizard-transmutation": [
+      {
+        "feature": "transmutation-savant",
+        "match": "МАСТЕР ПРЕОБРАЗОВАНИЯ",
+        "textReason": "Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)"
+      },
+      {
+        "feature": "minor-alchemy",
+        "match": "МАЛАЯ АЛХИМИЯ",
+        "textReason": "Действие: превращение материала"
+      },
+      {
+        "feature": "transmuters-stone",
+        "match": "КАМЕНЬ ПРЕОБРАЗОВАНИЯ",
+        "textReason": "Отдых: камень: тёмное зрение, скорость, владение спасброском Телосложения или сопротивление"
+      },
+      {
+        "feature": "shapechanger",
+        "match": "ПЕРЕВЁРТЫШ",
+        "textReason": "Превращение в книге — выбор этапа 4.2; на себя без ячейки раз в отдых"
+      },
+      {
+        "feature": "master-transmuter",
+        "match": "ГЕНИЙ ПРЕОБРАЗОВАНИЯ",
+        "textReason": "Действие: разрушение камня ради эффекта"
+      }
+    ],
+    "subclass:wizard-war-magic": [
+      {
+        "feature": "arcane-deflection",
+        "match": "МАГИЧЕСКОЕ ОТРАЖЕНИЕ",
+        "textReason": "Действие в бою: реакция — +2 к КД или +4 к спасброску"
+      },
+      {
+        "feature": "tactical-wit",
+        "match": "ТАКТИЧЕСКАЯ СМЕКАЛКА",
+        "grants": [
+          {
+            "target": "initiative",
+            "operation": "add",
+            "value": {
+              "ability": "int"
+            }
+          }
+        ]
+      },
+      {
+        "feature": "power-surge",
+        "match": "ВСПЛЕСК МОЩИ",
+        "textReason": "Действие в бою: дополнительный урон силовым полем"
+      },
+      {
+        "feature": "durable-magic",
+        "match": "СТОЙКАЯ МАГИЯ",
+        "textReason": "Ситуативно: +2 к КД и спасброскам при концентрации"
+      },
+      {
+        "feature": "deflecting-shroud",
+        "match": "ОТРАЖАЮЩИЙ ПОКРОВ",
+        "textReason": "Действие в бою: урон от «Магического отражения»"
+      }
     ]
   }
 }

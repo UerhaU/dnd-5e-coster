@@ -47,6 +47,12 @@ function visible(sheet: Sheet, spec: EffectSpec, id: string): boolean | null {
       return sheet.spells.some((spell) => spell.spellId === `spell:${key.slice('spell-'.length)}`);
     case 'check':
       return Object.values(sheet.skills).some((skill) => hasSource(skill.total.parts, id));
+    case 'skill':
+      return key === 'all' ? null : hasSource(sheet.skills[key]?.total.parts, id);
+    case 'armor':
+      return sourced(sheet.proficiencies.armor, id);
+    case 'weapon':
+      return sourced(sheet.proficiencies.weapons, id);
     case 'tool':
       return sheet.proficiencies.tools.some((tool) => tool.sources.includes(id)) || null;
     case 'resource':
@@ -66,18 +72,29 @@ function answer(choice: ChoiceDef, prefix: string, out: Record<string, string[]>
   return [...option.grants, ...option.choices.flatMap((nested) => answer(nested, prefix, out))];
 }
 
-function levels(classId: string, level: number, choices: Record<string, string[]>) {
+function levels(
+  classId: string,
+  level: number,
+  choices: Record<string, string[]>,
+  subclassId: string | null = null,
+) {
   return Array.from({ length: level }, (_, i) => ({
     level: i + 1,
     class: ref(classId),
-    subclass: null,
+    subclass: subclassId ? ref(subclassId) : null,
     hitPoints: { method: 'max' as const },
     choices: i === 0 ? choices : {},
   }));
 }
 
-function withLevels(build: CharacterBuild, classId: string, level: number, choices = {}) {
-  return { ...build, levels: levels(classId, level, choices) } as CharacterBuild;
+function withLevels(
+  build: CharacterBuild,
+  classId: string,
+  level: number,
+  choices = {},
+  subclassId: string | null = null,
+) {
+  return { ...build, levels: levels(classId, level, choices, subclassId) } as CharacterBuild;
 }
 
 const fighterEntry = CONTROL['Воин (разновидность человека, солдат)'];
@@ -98,6 +115,10 @@ const featRecords = [...catalog.entries.values()]
 const classRecords = [...catalog.entries.values()]
   .filter((entry) => entry.category === 'class')
   .flatMap((entry) => effectsOf(entry.id));
+const subclassEntries = [...catalog.entries.values()].filter((e) => e.category === 'subclass');
+const subclassRecords = subclassEntries.flatMap((entry) => effectsOf(entry.id));
+const classOfSubclass = (id: string) =>
+  (catalog.entries.get(id)?.rules as { subclassOf?: string } | null)?.subclassOf ?? '';
 /** Опциональные особенности TCE (Р74) движок включает только выбором — этап 4.2. */
 const optional = (record: FeatureEffects) =>
   catalog.entries
@@ -231,5 +252,77 @@ describe('классы: числа вручную', () => {
     const lang = (sheet: Sheet) => sheet.proficiencies.languages.map((l) => l.value);
     expect(lang(at('class:druid', 1))).toContain('Друидический');
     expect(lang(at('class:rogue', 1))).toContain('Воровской жаргон');
+  });
+});
+
+describe('подклассы: механика данными', () => {
+  it('у каждой особенности 118 подклассов есть запись', () => {
+    expect(subclassEntries.length).toBe(118);
+    for (const entry of subclassEntries) {
+      const keys = new Set(effectsOf(entry.id).map((r) => r.feature));
+      for (const feature of entry.features ?? []) expect(keys, entry.id).toContain(feature.key);
+    }
+  });
+  it.each(subclassRecords.filter((r) => r.grants.length > 0 || r.choices.length > 0))(
+    '$entityId $feature: выдачи 20-го уровня видны в листе',
+    (record: FeatureEffects) => {
+      const answers: Record<string, string[]> = {};
+      const specs = [
+        ...record.grants,
+        ...record.choices.flatMap((choice) =>
+          answer(choice, `${record.entityId}#${record.feature}.`, answers),
+        ),
+      ];
+      const classId = classOfSubclass(record.entityId);
+      const build = withLevels(makeBuild(fighter), classId, 20, answers, record.entityId);
+      const { sheet } = computeCharacter(build, catalog);
+      for (const spec of specs) {
+        if (spec.conditions?.length) continue; // зависит от доспеха и обстановки
+        const seen = visible(sheet, spec, record.entityId);
+        if (seen !== null) expect(seen, `${spec.target}`).toBe(true);
+      }
+    },
+  );
+});
+
+describe('подклассы: числа вручную', () => {
+  const at = (classId: string, subclassId: string, level: number, choices = {}) =>
+    computeCharacter(withLevels(makeBuild(fighter), classId, level, choices, subclassId), catalog)
+      .sheet;
+  it('мистический рыцарь 3: магия подкласса — 2 ячейки 1-го круга, Интеллект', () => {
+    const sheet = at('class:fighter', 'subclass:fighter-eldritch-knight', 3);
+    expect(sheet.spellSlots[0]).toBe(2);
+    expect(at('class:fighter', 'subclass:fighter-eldritch-knight', 7).spellSlots[1]).toBe(2);
+    const ids = sheet.choices.map((c) => c.id);
+    expect(ids).toContain('subclass:fighter-eldritch-knight#cantrips');
+    expect(ids).toContain('subclass:fighter-eldritch-knight#known');
+  });
+  it('круг земли: заклинания только выбранной местности', () => {
+    const choice = { 'subclass:druid-land#circle-spells.spell-list': ['2'] };
+    const sheet = at('class:druid', 'subclass:druid-land', 3, choice);
+    const always = sheet.spells.filter(
+      (s) => s.sourceKey === 'class:druid' && s.mode === 'alwaysPrepared',
+    );
+    // Лес (третий список): «Кожа-кора» и «Паук».
+    expect(always.map((s) => s.spellId).sort()).toEqual(['spell:barkskin', 'spell:spider-climb']);
+  });
+  it('сумрачный охотник: Мудрость к инициативе, тёмное зрение 60', () => {
+    const plain = at('class:ranger', 'subclass:ranger-hunter', 3);
+    const sheet = at('class:ranger', 'subclass:ranger-gloom-stalker', 3);
+    expect(sheet.initiative.total).toBe(plain.initiative.total + sheet.abilities.wis.modifier);
+    expect(sheet.senses['darkvision']?.total).toBeGreaterThanOrEqual(60);
+  });
+  it('чемпион 7: половина бонуса мастерства к проверкам Силы', () => {
+    const sheet = at('class:fighter', 'subclass:fighter-champion', 7);
+    const athletics = sheet.skills['athletics'];
+    expect(athletics?.multiplier).toBeGreaterThanOrEqual(0.5);
+  });
+  it('буревестник «Море»: сопротивление электричеству и плавание 30 с 6-го', () => {
+    const choice = { 'subclass:barbarian-storm-herald#storm-aura.environment': ['sea'] };
+    const at3 = at('class:barbarian', 'subclass:barbarian-storm-herald', 3, choice);
+    const at6 = at('class:barbarian', 'subclass:barbarian-storm-herald', 6, choice);
+    expect(at3.resistances.map((r) => r.value)).not.toContain('lightning');
+    expect(at6.resistances.map((r) => r.value)).toContain('lightning');
+    expect(at6.speed.swim?.total).toBe(30);
   });
 });

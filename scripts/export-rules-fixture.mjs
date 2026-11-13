@@ -58,7 +58,9 @@ const ids = new Set(ROOT_IDS);
 const add = (sql, ...args) => {
   for (const row of db.prepare(sql).all(...args)) ids.add(row.id);
 };
-add("select id from content_entities where category in ('class','skill','language','item')");
+add(
+  "select id from content_entities where category in ('class','subclass','skill','language','item')",
+);
 add('select entity_id as id from spell_index where level <= 1');
 add("select to_id as id from content_links where kind = 'feat_spell'");
 // Все черты (тесты механики данными, часть Б) и заклинания, которые выдаёт их механика.

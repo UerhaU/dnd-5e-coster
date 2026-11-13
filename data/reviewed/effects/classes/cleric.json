@@ -75,6 +75,318 @@
         "textReason": "Действие: просьба о помощи божества"
       }
     ],
+    "subclass:cleric-arcana": [
+      {
+        "feature": "arcane-initiate",
+        "match": "НАЧИНАЮЩИЙ МАГ",
+        "grants": [
+          {
+            "target": "skill.arcana",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "choices": [
+          {
+            "id": "cantrips",
+            "label": "Заговоры волшебника",
+            "kind": "spell",
+            "count": 2,
+            "options": ["spells:class:wizard:0"],
+            "spell": {
+              "sourceKey": "class:cleric",
+              "mode": "granted",
+              "levels": [0],
+              "classLists": []
+            }
+          }
+        ]
+      },
+      {
+        "feature": "channel-divinity-arcana",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: ОГРАЖДЕНИЕ МАГИЕЙ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "spell-breaker",
+        "match": "РАЗРУШИТЕЛЬ ЗАКЛИНАНИЙ",
+        "textReason": "Ситуативно: лечение снимает заклинание"
+      },
+      {
+        "feature": "potent-spellcasting",
+        "match": "Могущественное КОЛДОВСТВО",
+        "textReason": "Ситуативно: модификатор Мудрости к урону заговоров жреца"
+      },
+      {
+        "feature": "arcane-mastery",
+        "match": "МАСТЕРСТВО МАГИИ",
+        "choices": [
+          {
+            "id": "spell-6",
+            "label": "Заклинание волшебника 6-го уровня",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:wizard:6"],
+            "spell": {
+              "sourceKey": "class:cleric",
+              "mode": "granted",
+              "levels": [6],
+              "classLists": []
+            }
+          },
+          {
+            "id": "spell-7",
+            "label": "Заклинание волшебника 7-го уровня",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:wizard:7"],
+            "spell": {
+              "sourceKey": "class:cleric",
+              "mode": "granted",
+              "levels": [7],
+              "classLists": []
+            }
+          },
+          {
+            "id": "spell-8",
+            "label": "Заклинание волшебника 8-го уровня",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:wizard:8"],
+            "spell": {
+              "sourceKey": "class:cleric",
+              "mode": "granted",
+              "levels": [8],
+              "classLists": []
+            }
+          },
+          {
+            "id": "spell-9",
+            "label": "Заклинание волшебника 9-го уровня",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:wizard:9"],
+            "spell": {
+              "sourceKey": "class:cleric",
+              "mode": "granted",
+              "levels": [9],
+              "classLists": []
+            }
+          }
+        ]
+      }
+    ],
+    "subclass:cleric-death": [
+      {
+        "feature": "bonus-proficiency",
+        "match": "БОНУСНОЕ ВЛАДЕНИЕ",
+        "grants": [
+          {
+            "target": "weapon.martial",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "reaper",
+        "match": "ЖНЕЦ",
+        "choices": [
+          {
+            "id": "cantrip",
+            "label": "Заговор некромантии",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:school:necromancy:0"],
+            "spell": {
+              "sourceKey": "class:cleric",
+              "mode": "granted",
+              "levels": [0],
+              "classLists": []
+            }
+          }
+        ],
+        "textReason": "Действие в бою: заговор некромантии — на две цели"
+      },
+      {
+        "feature": "channel-divinity-death",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: КАСАНИЕ СМЕРТИ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "inescapable-destruction",
+        "match": "НЕИЗБЕЖНОЕ РАЗРУШЕНИЕ",
+        "textReason": "Ситуативно: некротический урон игнорирует сопротивление"
+      },
+      {
+        "feature": "divine-strike",
+        "match": "БОЖЕСТВЕННЫЙ УДАР",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "improved-reaper",
+        "match": "УЛУЧШЕННЫЙ ЖНЕЦ",
+        "textReason": "Действие в бою: заклинание некромантии — на две цели"
+      }
+    ],
+    "subclass:cleric-forge": [
+      {
+        "feature": "bonus-proficiency",
+        "match": "БОНУСНОЕ ВЛАДЕНИЕ",
+        "grants": [
+          {
+            "target": "armor.heavy",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "tool.item-smiths-tools",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "blessing-of-the-forge",
+        "match": "БЛАГОСЛОВЛЕНИЕ КУЗНИЦЫ",
+        "textReason": "Действие: +1 к доспеху или оружию до отдыха — предмет (этап 6)"
+      },
+      {
+        "feature": "channel-divinity-forge",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: БЛАГОСЛОВЕНИЕ РЕМЕСЛЕННИКА",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "soul-of-the-forge",
+        "match": "ДУША КУЗНИЦЫ",
+        "grants": [
+          {
+            "target": "resistance.fire",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "ac.bonus",
+            "operation": "add",
+            "value": 1,
+            "conditions": [
+              {
+                "kind": "armor",
+                "state": "heavy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "feature": "divine-strike",
+        "match": "БОЖЕСТВЕННЫЙ УДАР",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "saint-of-forge-and-fire",
+        "match": "СВЯТОЙ КУЗНИЦЫ И ОГНЯ",
+        "grants": [
+          {
+            "target": "immunity.fire",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: в тяжёлом доспехе — сопротивление урону немагического оружия"
+      }
+    ],
+    "subclass:cleric-grave": [
+      {
+        "feature": "circle-of-mortality",
+        "match": "КРУГ СМЕРТИ",
+        "grants": [
+          {
+            "target": "spell.spell-spare-the-dying",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:cleric",
+              "mode": "granted"
+            }
+          }
+        ],
+        "textReason": "Ситуативно: лечение существа с 0 хитов — максимум костей"
+      },
+      {
+        "feature": "eyes-of-the-grave",
+        "match": "ГЛАЗА МОГИЛЫ",
+        "textReason": "Действие: обнаружение нежити"
+      },
+      {
+        "feature": "channel-divinity-grave",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: ПУТЬ К МОГИЛЕ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "sentinel-at-deaths-door",
+        "match": "СТРАЖ НА ПОРОГЕ СМЕРТИ",
+        "textReason": "Действие в бою: реакция — отмена критического попадания"
+      },
+      {
+        "feature": "potent-spellcasting",
+        "match": "МОГУЩЕСТВЕННОЕ КОЛДОВСТВО",
+        "textReason": "Ситуативно: модификатор Мудрости к урону заговоров жреца"
+      },
+      {
+        "feature": "keeper-of-souls",
+        "match": "ХРАНИТЕЛЬ ДУШ",
+        "textReason": "Действие в бою: лечение при смерти врага"
+      }
+    ],
+    "subclass:cleric-knowledge": [
+      {
+        "feature": "blessings-of-knowledge",
+        "match": "БЛАГОСЛОВЕНИЕ ЗНАНИЙ",
+        "choices": [
+          {
+            "id": "languages",
+            "label": "Языки",
+            "kind": "language",
+            "count": 2,
+            "options": null
+          },
+          {
+            "id": "skills",
+            "label": "Навыки домена знаний",
+            "kind": "skill",
+            "count": 2,
+            "options": ["skill:arcana", "skill:history", "skill:nature", "skill:religion"]
+          },
+          {
+            "id": "expertise",
+            "label": "Компетентность в выбранных навыках",
+            "kind": "expertise",
+            "count": 2,
+            "options": ["skill:arcana", "skill:history", "skill:nature", "skill:religion"]
+          }
+        ]
+      },
+      {
+        "feature": "channel-divinity-knowledge-of-the-ages",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: ЗНАНИЯ ВЕКОВ",
+        "textReason": "Действие в бою: владение навыком или инструментом на 10 минут"
+      },
+      {
+        "feature": "channel-divinity-read-thoughts",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: ЧТЕНИЕ МЫСЛЕЙ",
+        "textReason": "Действие в бою: чтение мыслей, «Внушение» без ячейки"
+      },
+      {
+        "feature": "potent-spellcasting",
+        "match": "МОГУЩЕСТВЕННОЕ КОЛДОВСТВО",
+        "textReason": "Ситуативно: модификатор Мудрости к урону заговоров жреца"
+      },
+      {
+        "feature": "visions-of-the-past",
+        "match": "ВИДЕНИЯ ПРОШЛОГО",
+        "textReason": "Действие: видения прошлого предмета или места"
+      }
+    ],
     "subclass:cleric-life": [
       {
         "feature": "bonus-proficiency",
@@ -91,6 +403,408 @@
         "feature": "disciple-of-life",
         "match": "ПОБОРНИК ЖИЗНИ",
         "textReason": "Ситуативно: +2 + уровень заклинания к лечению"
+      },
+      {
+        "feature": "channel-divinity-life",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: СОХРАНЕНИЕ ЖИЗНИ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "blessed-healer",
+        "match": "БЛАГОСЛОВЕННЫЙ ЦЕЛИТЕЛЬ",
+        "textReason": "Ситуативно: лечение другого лечит и вас"
+      },
+      {
+        "feature": "divine-strike",
+        "match": "БОЖЕСТВЕННЫЙ УДАР",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "supreme-healing",
+        "match": "ВЫСШЕЕ ИСЦЕЛЕНИЕ",
+        "textReason": "Ситуативно: кости лечения — максимум"
+      }
+    ],
+    "subclass:cleric-light": [
+      {
+        "feature": "bonus-cantrip",
+        "match": "ДОПОЛНИТЕЛЬНЫЙ ЗАГОВОР",
+        "grants": [
+          {
+            "target": "spell.spell-light",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:cleric",
+              "mode": "granted"
+            }
+          }
+        ]
+      },
+      {
+        "feature": "warding-flare",
+        "match": "ЗАЩИЩАЮЩАЯ ВСПЫШКА",
+        "textReason": "Действие в бою: реакция — помеха атакующему"
+      },
+      {
+        "feature": "channel-divinity-light",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: СИЯНИЕ РАССВЕТА",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "improved-flare",
+        "match": "УЛУЧШЕННАЯ ВСПЫШКА",
+        "textReason": "Действие в бою: вспышка защищает союзника"
+      },
+      {
+        "feature": "potent-spellcasting",
+        "match": "МОГУЩЕСТВЕННОЕ КОЛДОВСТВО",
+        "textReason": "Ситуативно: модификатор Мудрости к урону заговоров жреца"
+      },
+      {
+        "feature": "corona-of-light",
+        "match": "КОРОНА СВЕТА",
+        "textReason": "Действие в бою: аура яркого света, помеха спасброскам врагов"
+      }
+    ],
+    "subclass:cleric-nature": [
+      {
+        "feature": "acolyte-of-nature",
+        "match": "ПОСЛУШНИК ПРИРОДЫ",
+        "choices": [
+          {
+            "id": "cantrip",
+            "label": "Заговор друида",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:druid:0"],
+            "spell": {
+              "sourceKey": "class:cleric",
+              "mode": "granted",
+              "levels": [0],
+              "classLists": []
+            }
+          },
+          {
+            "id": "skill",
+            "label": "Навык домена природы",
+            "kind": "skill",
+            "count": 1,
+            "options": ["skill:animal-handling", "skill:nature", "skill:survival"]
+          }
+        ]
+      },
+      {
+        "feature": "bonus-proficiency",
+        "match": "БОНУСНОЕ ВЛАДЕНИЕ",
+        "grants": [
+          {
+            "target": "armor.heavy",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "channel-divinity-nature",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: ОЧАРОВАНИЕ ЖИВОТНЫХ И РАСТЕНИЙ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "dampen-elements",
+        "match": "СДЕРЖИВАНИЕ СТИХИЙ",
+        "textReason": "Действие в бою: реакция — сопротивление стихийному урону"
+      },
+      {
+        "feature": "divine-strike",
+        "match": "БОЖЕСТВЕННЫЙ УДАР",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "master-of-nature",
+        "match": "МАСТЕР ПРИРОДЫ",
+        "textReason": "Действие в бою: приказы очарованным зверям и растениям"
+      }
+    ],
+    "subclass:cleric-order": [
+      {
+        "feature": "domain-spells",
+        "match": "Заклинания домена",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "bonus-proficiencies",
+        "match": "Бонусные владения",
+        "grants": [
+          {
+            "target": "armor.heavy",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "choices": [
+          {
+            "id": "skill",
+            "label": "Навык домена порядка",
+            "kind": "skill",
+            "count": 1,
+            "options": ["skill:intimidation", "skill:persuasion"]
+          }
+        ]
+      },
+      {
+        "feature": "voice-of-authority",
+        "match": "Голос авторитета",
+        "textReason": "Действие в бою: союзник атакует реакцией"
+      },
+      {
+        "feature": "channel-divinity-order",
+        "match": "Божественный канал: Требование порядка",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "embodiment-of-the-law",
+        "match": "Воплощение закона",
+        "textReason": "Действие в бою: очарование бонусным действием"
+      },
+      {
+        "feature": "divine-strike",
+        "match": "Божественный удар",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "orders-wrath",
+        "match": "Гнев порядка",
+        "textReason": "Действие в бою: проклятие цели"
+      }
+    ],
+    "subclass:cleric-peace": [
+      {
+        "feature": "domain-spells",
+        "match": "Заклинания домена",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "implement-of-peace",
+        "match": "Установление мира",
+        "choices": [
+          {
+            "id": "skill",
+            "label": "Навык домена мира",
+            "kind": "skill",
+            "count": 1,
+            "options": ["skill:insight", "skill:performance", "skill:persuasion"]
+          }
+        ]
+      },
+      {
+        "feature": "emboldening-bond",
+        "match": "Ободряющая связь",
+        "textReason": "Действие в бою: к4 к броскам связанных существ"
+      },
+      {
+        "feature": "channel-divinity-peace",
+        "match": "Божественный канал: Бальзам мира",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "protective-bond",
+        "match": "Защитная связь",
+        "textReason": "Действие в бою: реакция — телепорт и урон за союзника"
+      },
+      {
+        "feature": "potent-spellcasting",
+        "match": "Могущественное колдовство",
+        "textReason": "Ситуативно: модификатор Мудрости к урону заговоров жреца"
+      },
+      {
+        "feature": "expansive-bond",
+        "match": "Расширенная связь",
+        "textReason": "Действие в бою: дальность связи, сопротивление урону"
+      }
+    ],
+    "subclass:cleric-tempest": [
+      {
+        "feature": "bonus-proficiencies",
+        "match": "БОНУСНОЕ ВЛАДЕНИЕ",
+        "grants": [
+          {
+            "target": "weapon.martial",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "armor.heavy",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "wrath-of-the-storm",
+        "match": "ГНЕВ БУРИ",
+        "textReason": "Действие в бою: реакция — урон атакующему"
+      },
+      {
+        "feature": "channel-divinity-tempest",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: РАЗРУШИТЕЛЬНЫЙ ГНЕВ",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "thunderbolt-strike",
+        "match": "УДАР ГРОМА",
+        "textReason": "Действие в бою: отталкивание Большого и меньше"
+      },
+      {
+        "feature": "divine-strike",
+        "match": "БОЖЕСТВЕННЫЙ УДАР",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "stormborn",
+        "match": "РОЖДЁННЫЙ БУРЕЙ",
+        "grants": [
+          {
+            "target": "speed.fly",
+            "operation": "setBase",
+            "value": "walk",
+            "conditions": [
+              {
+                "kind": "text",
+                "text": "не под землёй и не в помещении"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subclass:cleric-trickery": [
+      {
+        "feature": "blessing-of-the-trickster",
+        "match": "БЛАГОСЛОВЕНИЕ ОБМАНЩИКА",
+        "textReason": "Действие: преимущество на Скрытность другому"
+      },
+      {
+        "feature": "channel-divinity-invoke-duplicity",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: ДВУЛИЧНОСТЬ",
+        "textReason": "Действие в бою: иллюзорный двойник"
+      },
+      {
+        "feature": "channel-divinity-cloak-of-shadows",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: ПЛАЩ ТЕНЕЙ",
+        "textReason": "Действие в бою: невидимость до конца хода"
+      },
+      {
+        "feature": "divine-strike",
+        "match": "БОЖЕСТВЕННЫЙ УДАР",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "improved-duplicity",
+        "match": "УЛУЧШЕННАЯ ДВУЛИЧНОСТЬ",
+        "textReason": "Действие в бою: четыре двойника"
+      }
+    ],
+    "subclass:cleric-twilight": [
+      {
+        "feature": "domain-spells",
+        "match": "Заклинания домена",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "bonus-proficiencies",
+        "match": "БОНУСНОЕ ВЛАДЕНИЕ",
+        "grants": [
+          {
+            "target": "weapon.martial",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "armor.heavy",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "eyes-of-night",
+        "match": "Глаза ночи",
+        "grants": [
+          {
+            "target": "sense.darkvision",
+            "operation": "max",
+            "value": 300
+          }
+        ],
+        "textReason": "Действие: поделиться тёмным зрением"
+      },
+      {
+        "feature": "vigilant-blessing",
+        "match": "Благословение бдительности",
+        "textReason": "Действие: преимущество на инициативу другому"
+      },
+      {
+        "feature": "channel-divinity-twilight",
+        "match": "Божественный канал: Сумеречное святилище",
+        "textReason": "Действие в бою: вариант Божественного канала"
+      },
+      {
+        "feature": "steps-of-night",
+        "match": "Шаги ночи",
+        "textReason": "Действие в бою: полёт в темноте бонусным действием"
+      },
+      {
+        "feature": "divine-strike",
+        "match": "Божественный удар",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "twilight-shroud",
+        "match": "Сумеречная пелена",
+        "textReason": "Действие в бою: укрытие в сумерках"
+      }
+    ],
+    "subclass:cleric-war": [
+      {
+        "feature": "bonus-proficiencies",
+        "match": "БОНУСНОЕ ВЛАДЕНИЕ",
+        "grants": [
+          {
+            "target": "weapon.martial",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "armor.heavy",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "war-priest",
+        "match": "БОЕВОЙ СВЯЩЕННИК",
+        "textReason": "Действие в бою: атака бонусным действием"
+      },
+      {
+        "feature": "channel-divinity-guided-strike",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: НАПРАВЛЕННЫЙ УДАР",
+        "textReason": "Действие в бою: +10 к своей атаке"
+      },
+      {
+        "feature": "channel-divinity-war-gods-blessing",
+        "match": "БОЖЕСТВЕННЫЙ КАНАЛ: БЛАГОСЛОВЕНИЕ БОГА ВОЙНЫ",
+        "textReason": "Действие в бою: реакция — +10 к атаке союзника"
+      },
+      {
+        "feature": "divine-strike",
+        "match": "БОЖЕСТВЕННЫЙ УДАР",
+        "textReason": "Ситуативно: раз в ход дополнительный урон оружием"
+      },
+      {
+        "feature": "avatar-of-battle",
+        "match": "ВОПЛОЩЕНИЕ БИТВЫ",
+        "textReason": "Ситуативно: сопротивление урону немагического оружия"
       }
     ]
   }

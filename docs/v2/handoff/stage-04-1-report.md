@@ -242,15 +242,16 @@
 
 ## Часть Б — механика черт и особенностей данными (Р77)
 
-Статус: **промежуточный**. Черты и особенности классов готовы; **подклассы (118, 608 особенностей) — в следующем чате** (контекст этого чата перевалил за 40 %). Коммит: `789b78d`.
+Статус: **готово** (2026-11-13). Черты, особенности классов и подклассов — все с записью. Коммиты: `789b78d` (черты, классы), итог подклассов — следующий коммит ветки.
 
 ### Готово, когда (пункты 8–10 брифа)
 
 - [x] Черты: у всех 105 — запись (данными или `textReason`), тест на каждую запись с данными.
 - [x] Особенности 13 классов всех уровней: у всех 149 (170 минус заклинательство и выбор подкласса, их считает движок) — запись; тест на каждую с данными (персонаж 20-го уровня).
-- [ ] Особенности подклассов: 6 из 608 (образец части А). Сборка пока даёт **118 ошибок** «механика не записана» — это и есть список работы.
+- [x] Особенности подклассов: у всех 608 особенностей 118 подклассов — запись; тест на каждую из 100 записей с данными (класс 20-го уровня + подкласс, выдача видна в листе с источником) и 5 тестов «числа вручную».
+- [x] Полная сборка: 0 ошибок `effects`; каталог **v20**, 118 новых ревизий (только подклассы), повторная — 0. Образец движка перевыгружен (1087 объектов, теперь со всеми подклассами).
 - [x] Журнал ревизий: каталог v19, 191 новая ревизия только у изменённых объектов (105 черт, 13 классов, 59 разновидностей, 9 рас, 3 подкласса, 2 новых языка), повторная сборка — 0.
-- [x] `npm run check` зелёный: 42 файла, 495 тестов.
+- [x] `npm run check` зелёный: 601 тест (после подклассов).
 
 ### Сделано
 
@@ -270,7 +271,7 @@
 | --- | ---: | ---: | ---: | ---: |
 | Черты | 105 | 11 | 27 | 67 (из них 6 — «вся механика в схеме feat-rules/v1») |
 | Особенности классов | 149 | 9 | 35 | 105 |
-| Особенности подклассов | 608 | 3 | 0 | 3 (остальные 602 — следующий чат) |
+| Особенности подклассов | 608 | 40 | 60 | 508 |
 | Особенности рас (образец части А) | 24 | 6 | 0 | 18 |
 
 «Только текстом» — механики на листе нет: действие в бою, реакция, ситуативное преимущество, повествовательное, отдых; либо выбор уровня, который появится в 4.2. Полный список — ниже.
@@ -283,10 +284,25 @@
 - Черты, где заклинательная характеристика «та же, что выбрана в увеличении» («Тронутый феями», «Тронутый тенью»), — отдельный выбор характеристики (связать с выбором увеличения словарь пока не умеет).
 - «Сопротивление на выбор после отдыха» («Планарный странник»), «реакция — сопротивление» («Дар хроматического дракона») — текстом: постоянного числа на листе нет.
 - Опциональные особенности TCE (Р74) записаны, но движок их не применяет без выбора; тест «видно в листе» их пропускает.
+- Подклассы: эффекты «в ярости», «в облике», «пока крылья расправлены», «после отдыха на выбор» — текстом: постоянного числа на листе нет. Постоянные с условием обстановки — выдачей с условием `text` (полёт «Рождённого бурей», +1 КД в тяжёлом доспехе), в итог не входят.
+- Магия мистического рыцаря и ловкача — список волшебника без ограничения школ (ограничение — проверка выбора этапа 4.2). Заклинательная характеристика заговоров у подклассов без магии: варвар-великан и предок-хранитель — Мудрость, мистический лучник и пси-воин — Интеллект, монах тени — Мудрость (источник `innate`).
+- Выбор подкласса, нужный особенности более высокого уровня (среда буревестника, вид гения), — в особенности, где он делается; выдачи с `unlockLevel` 6.
+- «Дополнительное мастерство магии» (домен магии, 17) и «Божественная склонность» — режим `granted` (режима `alwaysPrepared` у выбора заклинаний нет).
+- «Теневой взор» сумрачного охотника: тёмное зрение 60 (`max`); «+30 к расовому» словарь пока не умеет. «Выдающийся атлет»: ½ бонуса мастерства округляется вверх, движок округляет вниз.
+- Повтор владения (уже есть Убеждение, Великаний, спасбросок Мудрости) — общий выбор замены движка или текст «этап 4.2»; списки «замены из особенности» не записаны.
+
+### Подклассы (продолжение, 2026-11-13)
+
+- **Записи** — в `data/reviewed/effects/classes/<класс>.json` рядом с классом; `match` — название особенности на сайте, `feature` — английский ключ (Р85). Ключи `Божественного канала` подклассов — с суффиксом (`channel-divinity-life`), чтобы не совпасть с особенностью класса. Записи части А (жизнь, драконья кровь, исчадие) сохранены, ключ выбора `subclass:sorcerer-draconic#dragon-ancestor.ancestry` не изменился.
+- **Данными:** владения (доспехи, оружие, навыки, инструменты, языки, спасброски), компетентность, сопротивления и иммунитеты, иммунитеты к состояниям, чувства, скорости, КД («Душа кузницы»), инициатива (`{ ability }`), «Выдающийся атлет» (½ к проверкам Сил/Лов/Тел), заговоры и заклинания (выданные, всегда подготовленные, раз в отдых), выборы (навыки, языки, инструменты, оружие кэнсэя, заговоры по списку или школе, «Тайны магии» коллегии знаний, заклинания волшебника 6–9 домена магии, боевой стиль, аспект и среда варвара, вид гения, божественная склонность, модель доспеха).
+- **Движок** (`collect/from-class.ts`):
+  - **магия подкласса** — мистический рыцарь и мистический ловкач: `subclass-rules.spellcasting` + `spellTable` дают источник магии `spellcasting.<подкласс>`, заговоры, известные, ячейки (общий помощник `grantCasting` с классом);
+  - **круг земли** — списков местностей восемь; если запись подкласса объявляет выбор `spell-list`, движок не выдаёт списки сам — заклинания выдаёт выбранный вариант (с `unlockLevel` 3/5/7/9).
+- Тест `feature-effects.test.ts`: блок «подклассы» + проверки видимости навыков, доспехов и оружия (раньше не проверялись — черты и классы тоже прошли).
 
 ### Что важно знать следующему чату части Б
 
-- Осталось: 118 подклассов. Список — ошибки сборки `effects` в отчёте импорта (`npm run catalog:build -- --no-ledger --out <временный файл>`).
+- Часть Б закрыта. Генераторы подклассов — `gen/subclasses-<класс>.mjs` и `gen/sh.mjs` в общей папке заметок: записи по порядку особенностей, названия берутся из `catalog.db` (проверка числа). `write-classes.mjs` пишет класс + подклассы; затем `npx prettier --write data/reviewed/effects/classes/*.json`.
 - Промежуточные сборки — **с `--no-ledger --out`**, иначе номера ревизий растут на каждой пробе. Настоящая сборка с журналом — один раз в конце, потом повторная (0 ревизий) и `node scripts/export-rules-fixture.mjs` + `npx prettier --write packages/rules/src/fixtures/catalog-sample.json`.
 - Генераторы, которыми писались `feats.json` и `classes/*.json` (помощники: боевые стили, выбор характеристики, заклинания по классу), — в общей папке заметок (`gen/`). Исходник правды — JSON; генераторы — для удобства.
 - Тест `feature-effects.test.ts` проверяет каждую запись с данными («выдача видна в разборе листа с источником») — для подклассов добавить такой же блок (класс 20-го уровня + подкласс).
@@ -492,11 +508,516 @@
 - `race:dragonborn` `Оружие дыхания` — Действие в бою: урон по области, тип — от предка
 - `race:dragonborn` `Сопротивление урону` — Записано в «Наследии драконов»: тип от предка
 
-##### Особенности подклассов (образец части А) — 3
+##### Особенности подклассов — 508
 
+- `subclass:artificer-alchemist` `alchemist-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:artificer-alchemist` `experimental-elixir` — Действие: эликсиры после отдыха и за ячейку
+- `subclass:artificer-alchemist` `alchemical-savant` — Ситуативно: модификатор Интеллекта к лечению и урону заклинаний через алхимические инструменты
+- `subclass:artificer-alchemist` `restorative-reagents` — Действие: временные хиты от эликсира, «Малое восстановление» без ячейки
+- `subclass:artificer-armorer` `armorer-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:artificer-armorer` `arcane-armor` — Действие: доспех становится мистическим: без требования Силы, заменяет конечности
+- `subclass:artificer-armorer` `extra-attack` — Действие в бою: две атаки за действие Атака
+- `subclass:artificer-armorer` `armor-modifications` — Насыщение частей доспеха — магические предметы (этап 6)
+- `subclass:artificer-armorer` `perfected-armor` — Действие в бою: притягивание или подсветка цели
+- `subclass:artificer-artillerist` `artillerist-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:artificer-artillerist` `eldritch-cannon` — Действие в бою: призванная пушка
+- `subclass:artificer-artillerist` `arcane-firearm` — Ситуативно: +1к8 к урону заклинания через мистическое оружие
+- `subclass:artificer-artillerist` `explosive-cannon` — Действие в бою: усиленная пушка, подрыв
+- `subclass:artificer-artillerist` `fortified-position` — Действие в бою: две пушки; половинное укрытие союзникам
+- `subclass:artificer-battle-smith` `battle-smith-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:artificer-battle-smith` `steel-defender` — Действие в бою: призванный защитник
+- `subclass:artificer-battle-smith` `extra-attack` — Действие в бою: две атаки за действие Атака
+- `subclass:artificer-battle-smith` `arcane-jolt` — Действие в бою: урон или лечение при попадании
+- `subclass:artificer-battle-smith` `improved-defender` — Действие в бою: усиление защитника
+- `subclass:barbarian-ancestral-guardian` `ancestral-protectors` — Действие в бою: цель атакует других с помехой
+- `subclass:barbarian-ancestral-guardian` `spirit-shield` — Действие в бою: реакция — уменьшение урона союзнику
+- `subclass:barbarian-ancestral-guardian` `vengeful-ancestors` — Действие в бою: урон атакующему
+- `subclass:barbarian-battlerager` `battlerager-armor` — Действие в бою: шипованный доспех: атака бонусным действием, урон при захвате
+- `subclass:barbarian-battlerager` `reckless-abandon` — Действие в бою: временные хиты при безрассудной атаке
+- `subclass:barbarian-battlerager` `battlerager-charge` — Действие в бою: рывок бонусным действием в ярости
+- `subclass:barbarian-battlerager` `spiked-retribution` — Действие в бою: урон атакующему вплотную
+- `subclass:barbarian-beast` `form-of-the-beast` — Действие в бою: природное оружие в ярости
+- `subclass:barbarian-beast` `bestial-soul` — Отдых: после отдыха — плавание, лазание или прыжок; оружие магическое
+- `subclass:barbarian-beast` `infectious-fury` — Действие в бою: проклятие цели при попадании
+- `subclass:barbarian-beast` `call-the-hunt` — Действие в бою: союзники получают урон к атакам
+- `subclass:barbarian-berserker` `frenzy` — Действие в бою: атака бонусным действием, истощение
+- `subclass:barbarian-berserker` `mindless-rage` — Ситуативно: в ярости — иммунитет к очарованию и испугу
+- `subclass:barbarian-berserker` `intimidating-presence` — Действие в бою: испуг действием
+- `subclass:barbarian-berserker` `retaliation` — Действие в бою: реакция — атака в ответ
+- `subclass:barbarian-giant` `giants-havoc` — Действие в бою: в ярости досягаемость +5 футов и Большой размер, бросок существ
+- `subclass:barbarian-giant` `elemental-cleaver` — Действие в бою: стихийное оружие в ярости
+- `subclass:barbarian-giant` `mighty-impel` — Действие в бою: бросок существа бонусным действием
+- `subclass:barbarian-giant` `demiurgic-colossus` — Действие в бою: в ярости досягаемость +10 футов, размер до Огромного
+- `subclass:barbarian-storm-herald` `storm-soul` — Сопротивление и скорость плавания — по среде из «Ауры бури» (с 6-го уровня); остальное повествовательное
+- `subclass:barbarian-storm-herald` `shielding-storm` — Действие в бою: союзники в ауре получают то же сопротивление
+- `subclass:barbarian-storm-herald` `raging-storm` — Действие в бою: реакция — эффект среды
+- `subclass:barbarian-totem-warrior` `spirit-seeker` — Ситуативно: ритуалы «Чувство зверя» и «Разговор с животными»
+- `subclass:barbarian-totem-warrior` `totem-spirit` — Действие в бою: тотем действует в ярости
+- `subclass:barbarian-totem-warrior` `spirit-walker` — Ситуативно: ритуал «Общение с природой»
+- `subclass:barbarian-totem-warrior` `totemic-attunement` — Действие в бою: эффект тотема в ярости
+- `subclass:barbarian-wild-magic` `magic-awareness` — Действие: чувство магии рядом
+- `subclass:barbarian-wild-magic` `wild-surge` — Действие в бою: случайный эффект при ярости
+- `subclass:barbarian-wild-magic` `bolstering-magic` — Действие: бонус к броскам или ячейка союзнику
+- `subclass:barbarian-wild-magic` `unstable-backlash` — Действие в бою: реакция — новый всплеск
+- `subclass:barbarian-wild-magic` `controlled-surge` — Действие в бою: выбор из двух всплесков
+- `subclass:barbarian-zealot` `divine-fury` — Действие в бою: дополнительный урон в ярости
+- `subclass:barbarian-zealot` `warrior-of-the-gods` — Повествовательное: воскрешение без материальных компонентов
+- `subclass:barbarian-zealot` `fanatical-focus` — Действие в бою: переброс спасброска в ярости
+- `subclass:barbarian-zealot` `zealous-presence` — Действие в бою: преимущество союзникам
+- `subclass:barbarian-zealot` `rage-beyond-death` — Действие в бою: не падает при 0 хитов в ярости
+- `subclass:bard-creation` `mote-of-potential` — Действие в бою: частица на кости вдохновения
+- `subclass:bard-creation` `performance-of-creation` — Действие: создание предмета
+- `subclass:bard-creation` `animating-performance` — Действие: оживлённый предмет
+- `subclass:bard-creation` `creative-crescendo` — Действие: несколько предметов
+- `subclass:bard-eloquence` `silver-tongue` — Ситуативно: в Убеждении и Обмане 9 и меньше на к20 считается 10
+- `subclass:bard-eloquence` `unsettling-words` — Действие в бою: кость вдохновения вычитается из спасброска
+- `subclass:bard-eloquence` `unfailing-inspiration` — Действие в бою: кость вдохновения не тратится при провале
+- `subclass:bard-eloquence` `universal-speech` — Действие: понимают вас на час
+- `subclass:bard-eloquence` `infectious-inspiration` — Действие в бою: реакция — вдохновение ещё одному
+- `subclass:bard-glamour` `enthralling-performance` — Действие: очарование выступлением
+- `subclass:bard-glamour` `mantle-of-inspiration` — Действие в бою: временные хиты и перемещение союзникам
+- `subclass:bard-glamour` `mantle-of-majesty` — Действие в бою: «Приказ» бонусным действием
+- `subclass:bard-glamour` `unbreakable-majesty` — Действие в бою: атакующий выбирает другую цель
+- `subclass:bard-lore` `cutting-words` — Действие в бою: реакция — кость вдохновения вычитается из броска
+- `subclass:bard-lore` `peerless-skill` — Действие в бою: кость вдохновения к своей проверке
+- `subclass:bard-spirits` `spiritual-focus` — Ситуативно: фокус: +1к6 к урону или лечению заклинаний
+- `subclass:bard-spirits` `tales-from-beyond` — Действие в бою: случайная история за кость вдохновения
+- `subclass:bard-spirits` `spirit-session` — Действие: ритуал: временное заклинание прорицания или некромантии
+- `subclass:bard-spirits` `mystical-connection` — Действие в бою: выбор истории броском
+- `subclass:bard-swords` `blade-flourish` — Действие в бою: приёмы клинка за кость вдохновения
+- `subclass:bard-swords` `extra-attack` — Действие в бою: две атаки за действие Атака
+- `subclass:bard-swords` `masters-flourish` — Действие в бою: приём без траты вдохновения
+- `subclass:bard-valor` `combat-inspiration` — Действие в бою: кость вдохновения к урону или КД
+- `subclass:bard-valor` `extra-attack` — Действие в бою: две атаки за действие Атака
+- `subclass:bard-valor` `battle-magic` — Действие в бою: атака бонусным действием после заклинания
+- `subclass:bard-whispers` `psychic-blades` — Действие в бою: психический урон за кость вдохновения
+- `subclass:bard-whispers` `words-of-terror` — Действие: испуг беседой
+- `subclass:bard-whispers` `mantle-of-whispers` — Действие: облик убитого
+- `subclass:bard-whispers` `shadow-lore` — Действие: очарование тайной
+- `subclass:cleric-arcana` `channel-divinity-arcana` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-arcana` `spell-breaker` — Ситуативно: лечение снимает заклинание
+- `subclass:cleric-arcana` `potent-spellcasting` — Ситуативно: модификатор Мудрости к урону заговоров жреца
+- `subclass:cleric-death` `channel-divinity-death` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-death` `inescapable-destruction` — Ситуативно: некротический урон игнорирует сопротивление
+- `subclass:cleric-death` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-death` `improved-reaper` — Действие в бою: заклинание некромантии — на две цели
+- `subclass:cleric-forge` `blessing-of-the-forge` — Действие: +1 к доспеху или оружию до отдыха — предмет (этап 6)
+- `subclass:cleric-forge` `channel-divinity-forge` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-forge` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-grave` `eyes-of-the-grave` — Действие: обнаружение нежити
+- `subclass:cleric-grave` `channel-divinity-grave` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-grave` `sentinel-at-deaths-door` — Действие в бою: реакция — отмена критического попадания
+- `subclass:cleric-grave` `potent-spellcasting` — Ситуативно: модификатор Мудрости к урону заговоров жреца
+- `subclass:cleric-grave` `keeper-of-souls` — Действие в бою: лечение при смерти врага
+- `subclass:cleric-knowledge` `channel-divinity-knowledge-of-the-ages` — Действие в бою: владение навыком или инструментом на 10 минут
+- `subclass:cleric-knowledge` `channel-divinity-read-thoughts` — Действие в бою: чтение мыслей, «Внушение» без ячейки
+- `subclass:cleric-knowledge` `potent-spellcasting` — Ситуативно: модификатор Мудрости к урону заговоров жреца
+- `subclass:cleric-knowledge` `visions-of-the-past` — Действие: видения прошлого предмета или места
 - `subclass:cleric-life` `disciple-of-life` — Ситуативно: +2 + уровень заклинания к лечению
+- `subclass:cleric-life` `channel-divinity-life` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-life` `blessed-healer` — Ситуативно: лечение другого лечит и вас
+- `subclass:cleric-life` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-life` `supreme-healing` — Ситуативно: кости лечения — максимум
+- `subclass:cleric-light` `warding-flare` — Действие в бою: реакция — помеха атакующему
+- `subclass:cleric-light` `channel-divinity-light` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-light` `improved-flare` — Действие в бою: вспышка защищает союзника
+- `subclass:cleric-light` `potent-spellcasting` — Ситуативно: модификатор Мудрости к урону заговоров жреца
+- `subclass:cleric-light` `corona-of-light` — Действие в бою: аура яркого света, помеха спасброскам врагов
+- `subclass:cleric-nature` `channel-divinity-nature` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-nature` `dampen-elements` — Действие в бою: реакция — сопротивление стихийному урону
+- `subclass:cleric-nature` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-nature` `master-of-nature` — Действие в бою: приказы очарованным зверям и растениям
+- `subclass:cleric-order` `domain-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:cleric-order` `voice-of-authority` — Действие в бою: союзник атакует реакцией
+- `subclass:cleric-order` `channel-divinity-order` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-order` `embodiment-of-the-law` — Действие в бою: очарование бонусным действием
+- `subclass:cleric-order` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-order` `orders-wrath` — Действие в бою: проклятие цели
+- `subclass:cleric-peace` `domain-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:cleric-peace` `emboldening-bond` — Действие в бою: к4 к броскам связанных существ
+- `subclass:cleric-peace` `channel-divinity-peace` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-peace` `protective-bond` — Действие в бою: реакция — телепорт и урон за союзника
+- `subclass:cleric-peace` `potent-spellcasting` — Ситуативно: модификатор Мудрости к урону заговоров жреца
+- `subclass:cleric-peace` `expansive-bond` — Действие в бою: дальность связи, сопротивление урону
+- `subclass:cleric-tempest` `wrath-of-the-storm` — Действие в бою: реакция — урон атакующему
+- `subclass:cleric-tempest` `channel-divinity-tempest` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-tempest` `thunderbolt-strike` — Действие в бою: отталкивание Большого и меньше
+- `subclass:cleric-tempest` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-trickery` `blessing-of-the-trickster` — Действие: преимущество на Скрытность другому
+- `subclass:cleric-trickery` `channel-divinity-invoke-duplicity` — Действие в бою: иллюзорный двойник
+- `subclass:cleric-trickery` `channel-divinity-cloak-of-shadows` — Действие в бою: невидимость до конца хода
+- `subclass:cleric-trickery` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-trickery` `improved-duplicity` — Действие в бою: четыре двойника
+- `subclass:cleric-twilight` `domain-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:cleric-twilight` `vigilant-blessing` — Действие: преимущество на инициативу другому
+- `subclass:cleric-twilight` `channel-divinity-twilight` — Действие в бою: вариант Божественного канала
+- `subclass:cleric-twilight` `steps-of-night` — Действие в бою: полёт в темноте бонусным действием
+- `subclass:cleric-twilight` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-twilight` `twilight-shroud` — Действие в бою: укрытие в сумерках
+- `subclass:cleric-war` `war-priest` — Действие в бою: атака бонусным действием
+- `subclass:cleric-war` `channel-divinity-guided-strike` — Действие в бою: +10 к своей атаке
+- `subclass:cleric-war` `channel-divinity-war-gods-blessing` — Действие в бою: реакция — +10 к атаке союзника
+- `subclass:cleric-war` `divine-strike` — Ситуативно: раз в ход дополнительный урон оружием
+- `subclass:cleric-war` `avatar-of-battle` — Ситуативно: сопротивление урону немагического оружия
+- `subclass:druid-dreams` `balm-of-the-summer-court` — Действие в бою: лечение и временные хиты костями фей
+- `subclass:druid-dreams` `hearth-of-moonlight-and-shadow` — Отдых: защищённый лагерь
+- `subclass:druid-dreams` `hidden-paths` — Действие в бою: телепорт бонусным действием
+- `subclass:druid-dreams` `walker-in-dreams` — Действие: заклинание без ячейки после отдыха
+- `subclass:druid-land` `natural-recovery` — Отдых: восстановление ячеек на коротком отдыхе
+- `subclass:druid-land` `lands-stride` — Ситуативно: труднопроходимая местность и растения не мешают
+- `subclass:druid-land` `natures-sanctuary` — Действие в бою: звери и растения не атакуют без спасброска
+- `subclass:druid-moon` `combat-wild-shape` — Действие в бою: дикий облик бонусным действием, лечение ячейками
+- `subclass:druid-moon` `circle-forms` — Облики зверей с большим показателем опасности — превращение (этап 4.2)
+- `subclass:druid-moon` `primal-strike` — Ситуативно: атаки в облике зверя магические
+- `subclass:druid-moon` `elemental-wild-shape` — Действие в бою: облик элементаля за два использования
+- `subclass:druid-shepherd` `spirit-totem` — Действие в бою: аура духа
+- `subclass:druid-shepherd` `mighty-summoner` — Ситуативно: призванные звери и феи крепче, их атаки магические
+- `subclass:druid-shepherd` `guardian-spirit` — Действие в бою: лечение призванных в ауре
+- `subclass:druid-shepherd` `faithful-summons` — Действие в бою: призыв животных при 0 хитов
+- `subclass:druid-spores` `halo-of-spores` — Действие в бою: реакция — некротический урон
+- `subclass:druid-spores` `symbiotic-entity` — Действие в бою: временные хиты вместо дикого облика
+- `subclass:druid-spores` `fungal-infestation` — Действие в бою: реакция — оживление зомби
+- `subclass:druid-spores` `spreading-spores` — Действие в бою: облако спор
+- `subclass:druid-stars` `starry-form` — Действие в бою: звёздный облик вместо дикого
+- `subclass:druid-stars` `cosmic-omen` — Отдых: знамение после отдыха
+- `subclass:druid-stars` `twinkling-constellations` — Действие в бою: усиление созвездий, полёт «Дракона»
+- `subclass:druid-stars` `full-of-stars` — Действие в бою: сопротивление в звёздном облике
+- `subclass:druid-wildfire` `circle-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:druid-wildfire` `summon-wildfire-spirit` — Действие в бою: призыв духа
+- `subclass:druid-wildfire` `enhanced-bond` — Ситуативно: +1к8 к урону огнём или лечению заклинания при духе
+- `subclass:druid-wildfire` `cauterizing-flames` — Действие в бою: лечение или урон в месте смерти
+- `subclass:druid-wildfire` `blazing-revival` — Действие в бою: возвращение при 0 хитов
+- `subclass:fighter-arcane-archer` `arcane-shot` — Действие в бою: магические выстрелы — выбор вариантов этап 4.2
+- `subclass:fighter-arcane-archer` `magic-arrow` — Ситуативно: немагические стрелы становятся магическими
+- `subclass:fighter-arcane-archer` `curving-shot` — Действие в бою: перенаправление промаха
+- `subclass:fighter-arcane-archer` `ever-ready-shot` — Действие в бою: магический выстрел восстанавливается при инициативе
+- `subclass:fighter-banneret` `rallying-cry` — Действие в бою: временные хиты союзникам при Втором дыхании
+- `subclass:fighter-banneret` `inspiring-surge` — Действие в бою: атака союзника при Всплеске действий
+- `subclass:fighter-banneret` `bulwark` — Действие в бою: Упорство делится с союзником
+- `subclass:fighter-battle-master` `combat-superiority` — Действие в бою: приёмы и кости превосходства — выбор приёмов этап 4.2
+- `subclass:fighter-battle-master` `know-your-enemy` — Действие: сравнение характеристик после наблюдения
+- `subclass:fighter-battle-master` `improved-combat-superiority` — Действие в бою: кость превосходства к10, с 18-го — к12
+- `subclass:fighter-battle-master` `relentless` — Действие в бою: кость превосходства при инициативе
+- `subclass:fighter-cavalier` `unwavering-mark` — Действие в бою: метка и атака бонусным действием
+- `subclass:fighter-cavalier` `born-to-the-saddle` — Ситуативно: посадка в седло и падение с ездового
+- `subclass:fighter-cavalier` `warding-maneuver` — Действие в бою: реакция — бонус к КД союзника
+- `subclass:fighter-cavalier` `hold-the-line` — Действие в бою: провоцированная атака останавливает
+- `subclass:fighter-cavalier` `ferocious-charger` — Действие в бою: сбивание с ног после разбега
+- `subclass:fighter-cavalier` `vigilant-defender` — Действие в бою: провоцированная атака каждый ход
+- `subclass:fighter-champion` `improved-critical` — Действие в бою: критическое попадание на 19–20
+- `subclass:fighter-champion` `superior-critical` — Действие в бою: критическое попадание на 18–20
+- `subclass:fighter-champion` `survivor` — Действие в бою: лечение в начале хода при половине хитов
+- `subclass:fighter-echo-knight` `manifest-echo` — Действие в бою: эхо и атаки с его места
+- `subclass:fighter-echo-knight` `unleash-incarnation` — Действие в бою: дополнительная атака эхом
+- `subclass:fighter-echo-knight` `echo-avatar` — Действие: видеть и слышать через эхо
+- `subclass:fighter-echo-knight` `shadow-martyr` — Действие в бою: эхо принимает атаку
+- `subclass:fighter-echo-knight` `reclaim-potential` — Действие в бою: временные хиты при разрушении эха
+- `subclass:fighter-echo-knight` `legion-of-one` — Действие в бою: два эха
+- `subclass:fighter-eldritch-knight` `spellcasting` — Заклинательство подкласса — из subclass-rules (spellcasting, spellTable), считает движок; ограничение школ — выбор этапа 4.2
+- `subclass:fighter-eldritch-knight` `weapon-bond` — Действие: связь с оружием, призыв в руку
+- `subclass:fighter-eldritch-knight` `war-magic` — Действие в бою: атака бонусным действием после заговора
+- `subclass:fighter-eldritch-knight` `eldritch-strike` — Действие в бою: помеха спасброску после попадания
+- `subclass:fighter-eldritch-knight` `arcane-charge` — Действие в бою: телепорт при Всплеске действий
+- `subclass:fighter-eldritch-knight` `improved-war-magic` — Действие в бою: атака бонусным действием после заклинания
+- `subclass:fighter-psi-warrior` `psionic-power` — Действие в бою: кости псионической энергии: защита, удар, движение
+- `subclass:fighter-psi-warrior` `telekinetic-adept` — Действие в бою: рывок и толчок
+- `subclass:fighter-psi-warrior` `bulwark-of-force` — Действие в бою: укрытие союзникам
+- `subclass:fighter-rune-knight` `rune-carver` — Руны — выбор этапа 4.2; пассивные эффекты зависят от предмета с руной
+- `subclass:fighter-rune-knight` `giants-might` — Действие в бою: Большой размер, урон, преимущество на Силу
+- `subclass:fighter-rune-knight` `runic-shield` — Действие в бою: реакция — переброс атаки по союзнику
+- `subclass:fighter-rune-knight` `great-stature` — Ситуативно: рост и больший урон «Мощи великана»
+- `subclass:fighter-rune-knight` `master-of-runes` — Действие в бою: каждую руну — дважды за отдых
+- `subclass:fighter-rune-knight` `runic-juggernaut` — Действие в бою: Огромный размер и досягаемость
+- `subclass:fighter-samurai` `fighting-spirit` — Действие в бою: преимущество и временные хиты
+- `subclass:fighter-samurai` `tireless-spirit` — Действие в бою: восстановление при инициативе
+- `subclass:fighter-samurai` `rapid-strike` — Действие в бою: лишняя атака вместо преимущества
+- `subclass:fighter-samurai` `strength-before-death` — Действие в бою: ход при 0 хитов
+- `subclass:monk-ascendant-dragon` `breath-of-the-dragon` — Действие в бою: дыхание вместо атаки
+- `subclass:monk-ascendant-dragon` `wings-unfurled` — Действие в бою: полёт при Шаге ветра
+- `subclass:monk-ascendant-dragon` `aspect-of-the-wyrm` — Действие в бою: аура: испуг или сопротивление союзникам
+- `subclass:monk-astral-self` `arms-of-the-astral-self` — Действие в бою: астральные руки: удары Мудростью, урон силовым полем
+- `subclass:monk-astral-self` `visage-of-the-astral-self` — Действие в бою: астральное лицо: зрение во тьме, голос
+- `subclass:monk-astral-self` `body-of-the-astral-self` — Действие в бою: отражение урона, дополнительный урон
+- `subclass:monk-astral-self` `awakened-astral-self` — Действие в бою: всё астральное тело: КД и атаки
+- `subclass:monk-drunken-master` `drunken-technique` — Действие в бою: отход и скорость при Шквале ударов
+- `subclass:monk-drunken-master` `tipsy-sway` — Действие в бою: подъём и перенаправление атаки
+- `subclass:monk-drunken-master` `drunkards-luck` — Действие в бою: снятие помехи за ци
+- `subclass:monk-drunken-master` `intoxicated-frenzy` — Действие в бою: лишние удары разным целям
+- `subclass:monk-four-elements` `disciple-of-the-elements` — Действие в бою: стихийные техники за ци — выбор техник этап 4.2
+- `subclass:monk-kensei` `one-with-the-blade` — Ситуативно: атаки оружием кэнсэя магические; урон за ци
+- `subclass:monk-kensei` `sharpen-the-blade` — Действие в бою: бонус к атаке и урону за ци
+- `subclass:monk-kensei` `unerring-accuracy` — Действие в бою: переброс промаха
+- `subclass:monk-long-death` `touch-of-death` — Действие в бою: временные хиты при убийстве
+- `subclass:monk-long-death` `hour-of-reaping` — Действие в бою: испуг вокруг
+- `subclass:monk-long-death` `mastery-of-death` — Действие в бою: 1 хит вместо 0 за ци
+- `subclass:monk-long-death` `touch-of-the-long-death` — Действие в бою: некротический урон за ци
+- `subclass:monk-mercy` `hand-of-healing` — Действие в бою: лечение за ци
+- `subclass:monk-mercy` `hand-of-harm` — Действие в бою: некротический урон за ци
+- `subclass:monk-mercy` `physicians-touch` — Действие в бою: снятие болезни, отравление
+- `subclass:monk-mercy` `flurry-of-healing-and-harm` — Действие в бою: лечение и вред при Шквале ударов
+- `subclass:monk-mercy` `hand-of-ultimate-mercy` — Действие: возвращение к жизни
+- `subclass:monk-open-hand` `open-hand-technique` — Действие в бою: эффекты Шквала ударов
+- `subclass:monk-open-hand` `wholeness-of-body` — Действие: лечение себя
+- `subclass:monk-open-hand` `tranquility` — Отдых: «Убежище» после отдыха
+- `subclass:monk-open-hand` `quivering-palm` — Действие в бою: смертельная вибрация
+- `subclass:monk-shadow` `shadow-step` — Действие в бою: телепорт в тени
+- `subclass:monk-shadow` `cloak-of-shadows` — Действие в бою: невидимость в тени
+- `subclass:monk-shadow` `opportunist` — Действие в бою: реакция — атака
+- `subclass:monk-sun-soul` `radiant-sun-bolt` — Действие в бою: дальнобойная атака излучением
+- `subclass:monk-sun-soul` `searing-arc-strike` — Действие в бою: «Огненные ладони» за ци
+- `subclass:monk-sun-soul` `searing-sunburst` — Действие в бою: взрыв излучения
+- `subclass:monk-sun-soul` `sun-shield` — Действие в бою: свет и урон атакующему
+- `subclass:paladin-ancients` `oath-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:paladin-ancients` `channel-divinity-ancients` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-ancients` `aura-of-warding` — Ситуативно: вы и союзники рядом — сопротивление урону заклинаний
+- `subclass:paladin-ancients` `undying-sentinel` — Действие в бою: 1 хит вместо 0 раз в отдых; без старения
+- `subclass:paladin-ancients` `elder-champion` — Действие в бою: облик древней силы
+- `subclass:paladin-conquest` `oath-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:paladin-conquest` `channel-divinity-conquest` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-conquest` `aura-of-conquest` — Действие в бою: испуганные рядом стоят и получают урон
+- `subclass:paladin-conquest` `scornful-rebuke` — Действие в бою: урон атакующему
+- `subclass:paladin-conquest` `invincible-conqueror` — Действие в бою: облик покорителя
+- `subclass:paladin-crown` `oath-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:paladin-crown` `channel-divinity-crown` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-crown` `divine-allegiance` — Действие в бою: реакция — урон за союзника
+- `subclass:paladin-crown` `unyielding-spirit` — Ситуативно: преимущество против паралича и ошеломления
+- `subclass:paladin-crown` `exalted-champion` — Действие в бою: облик чемпиона на час
+- `subclass:paladin-devotion` `oath-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:paladin-devotion` `channel-divinity-devotion` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-devotion` `aura-of-devotion` — Ситуативно: вы и союзники рядом не очаровываются
+- `subclass:paladin-devotion` `purity-of-spirit` — Ситуативно: постоянная «Защита от добра и зла»
+- `subclass:paladin-devotion` `holy-nimbus` — Действие в бою: аура света и урон
+- `subclass:paladin-glory` `oath-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:paladin-glory` `channel-divinity-glory` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-glory` `glorious-defense` — Действие в бою: реакция — бонус к КД и атака
+- `subclass:paladin-glory` `living-legend` — Действие в бою: облик легенды
+- `subclass:paladin-oathbreaker` `channel-divinity-oathbreaker` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-oathbreaker` `aura-of-hate` — Ситуативно: модификатор Харизмы к урону рукопашным оружием — вам, исчадиям и нежити рядом
+- `subclass:paladin-oathbreaker` `supernatural-resistance` — Ситуативно: сопротивление урону немагического оружия
+- `subclass:paladin-oathbreaker` `dread-lord` — Действие в бою: аура мрака
+- `subclass:paladin-redemption` `oath-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:paladin-redemption` `channel-divinity-redemption` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-redemption` `aura-of-the-guardian` — Действие в бою: реакция — урон за союзника
+- `subclass:paladin-redemption` `protective-spirit` — Действие в бою: лечение в конце хода при половине хитов
+- `subclass:paladin-redemption` `emissary-of-redemption` — Действие в бою: сопротивление урону и отражение
+- `subclass:paladin-vengeance` `oath-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:paladin-vengeance` `channel-divinity-vengeance` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-vengeance` `relentless-avenger` — Действие в бою: перемещение после провоцированной атаки
+- `subclass:paladin-vengeance` `soul-of-vengeance` — Действие в бою: реакция — атака по клятвенному врагу
+- `subclass:paladin-vengeance` `avenging-angel` — Действие в бою: облик ангела
+- `subclass:paladin-watchers` `oath-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:paladin-watchers` `channel-divinity-watchers` — Действие в бою: вариант Божественного канала
+- `subclass:paladin-watchers` `aura-of-the-sentinel` — Ситуативно: бонус мастерства к инициативе — вам и союзникам рядом
+- `subclass:paladin-watchers` `vigilant-rebuke` — Действие в бою: реакция — урон заклинателю
+- `subclass:paladin-watchers` `mortal-bulwark` — Действие в бою: облик стража
+- `subclass:ranger-beast-master` `rangers-companion` — Действие в бою: спутник-зверь
+- `subclass:ranger-beast-master` `exceptional-training` — Действие в бою: команды зверю бонусным действием
+- `subclass:ranger-beast-master` `bestial-fury` — Действие в бою: две атаки зверя
+- `subclass:ranger-beast-master` `share-spells` — Действие в бою: заклинание на себя действует и на зверя
+- `subclass:ranger-beast-master` `primal-companion` — Вариант TCE: первобытный зверь вместо спутника — выбор этапа 4.2
+- `subclass:ranger-drakewarden` `drake-companion` — Действие в бою: призванный дрейк
+- `subclass:ranger-drakewarden` `bond-of-fang-and-scale` — Действие в бою: полёт дрейка; сопротивление по сущности дрейка
+- `subclass:ranger-drakewarden` `drakes-breath` — Действие в бою: дыхание дрейка
+- `subclass:ranger-drakewarden` `perfected-bond` — Действие в бою: реакция — сопротивление урону
+- `subclass:ranger-fey-wanderer` `dreadful-strikes` — Действие в бою: психический урон раз в ход
+- `subclass:ranger-fey-wanderer` `fey-wanderer-magic` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:ranger-fey-wanderer` `beguiling-twist` — Действие в бою: реакция — очарование или испуг
+- `subclass:ranger-fey-wanderer` `misty-wanderer` — Действие в бою: «Туманный шаг» без ячейки с союзником
+- `subclass:ranger-gloom-stalker` `gloom-stalker-magic` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:ranger-gloom-stalker` `stalkers-flurry` — Действие в бою: атака после промаха
+- `subclass:ranger-gloom-stalker` `shadowy-dodge` — Действие в бою: реакция — помеха атакующему
+- `subclass:ranger-horizon-walker` `horizon-walker-magic` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:ranger-horizon-walker` `detect-portal` — Действие: чувство портала
+- `subclass:ranger-horizon-walker` `planar-warrior` — Действие в бою: урон силовым полем
+- `subclass:ranger-horizon-walker` `ethereal-step` — Действие в бою: Эфирный план бонусным действием
+- `subclass:ranger-horizon-walker` `distant-strike` — Действие в бою: телепорт между атаками
+- `subclass:ranger-horizon-walker` `spectral-defense` — Действие в бою: реакция — сопротивление урону
+- `subclass:ranger-hunter` `hunters-prey` — Действие в бою: приём охотника — выбор этапа 4.2
+- `subclass:ranger-hunter` `defensive-tactics` — Действие в бою: защитный приём — выбор этапа 4.2
+- `subclass:ranger-hunter` `multiattack` — Действие в бою: многократная атака — выбор этапа 4.2
+- `subclass:ranger-hunter` `superior-hunters-defense` — Действие в бою: защита — выбор этапа 4.2
+- `subclass:ranger-monster-slayer` `monster-slayer-magic` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:ranger-monster-slayer` `hunters-sense` — Действие: узнать иммунитеты и сопротивления
+- `subclass:ranger-monster-slayer` `slayers-prey` — Действие в бою: к6 урона по цели
+- `subclass:ranger-monster-slayer` `supernatural-defense` — Действие в бою: к6 к спасброскам против цели
+- `subclass:ranger-monster-slayer` `magic-users-nemesis` — Действие в бою: реакция — срыв заклинания
+- `subclass:ranger-monster-slayer` `slayers-counter` — Действие в бою: реакция — атака при спасброске
+- `subclass:ranger-swarmkeeper` `gathered-swarm` — Действие в бою: урон или перемещение роем
+- `subclass:ranger-swarmkeeper` `writhing-tide` — Действие в бою: полёт роем бонусным действием
+- `subclass:ranger-swarmkeeper` `mighty-swarm` — Действие в бою: усиленный рой
+- `subclass:ranger-swarmkeeper` `swarming-dispersal` — Действие в бою: реакция — сопротивление и телепорт
+- `subclass:rogue-arcane-trickster` `spellcasting` — Заклинательство подкласса — из subclass-rules (spellcasting, spellTable), считает движок; «Волшебная рука» и ограничение школ — выбор этапа 4.2
+- `subclass:rogue-arcane-trickster` `mage-hand-legerdemain` — Действие в бою: невидимая волшебная рука
+- `subclass:rogue-arcane-trickster` `magical-ambush` — Действие в бою: помеха спасброску из укрытия
+- `subclass:rogue-arcane-trickster` `versatile-trickster` — Действие в бою: преимущество за волшебную руку
+- `subclass:rogue-arcane-trickster` `spell-thief` — Действие в бою: реакция — кража заклинания
+- `subclass:rogue-assassin` `assassinate` — Действие в бою: преимущество и критическое попадание в начале боя
+- `subclass:rogue-assassin` `infiltration-expertise` — Повествовательное: ложная личность
+- `subclass:rogue-assassin` `impostor` — Действие: подражание другому
+- `subclass:rogue-assassin` `death-strike` — Действие в бою: удвоенный урон по застигнутым врасплох
+- `subclass:rogue-inquisitive` `ear-for-deceit` — Ситуативно: в Проницательности 7 и меньше на к20 считается 8
+- `subclass:rogue-inquisitive` `eye-for-detail` — Действие в бою: Восприятие и Анализ бонусным действием
+- `subclass:rogue-inquisitive` `insightful-fighting` — Действие в бою: скрытая атака без преимущества
+- `subclass:rogue-inquisitive` `steady-eye` — Ситуативно: преимущество на Восприятие и Анализ, если почти не двигались
+- `subclass:rogue-inquisitive` `unerring-eye` — Действие: чувство иллюзий и обмана
+- `subclass:rogue-inquisitive` `eye-for-weakness` — Действие в бою: +3к6 к скрытой атаке
+- `subclass:rogue-mastermind` `master-of-tactics` — Действие в бою: Помощь бонусным действием на расстоянии
+- `subclass:rogue-mastermind` `insightful-manipulator` — Действие: сравнение характеристик собеседника
+- `subclass:rogue-mastermind` `misdirection` — Действие в бою: реакция — атака по другому
+- `subclass:rogue-mastermind` `soul-of-deceit` — Ситуативно: мысли не читаются, ложь не распознаётся магией
+- `subclass:rogue-phantom` `whispers-of-the-dead` — Отдых: владение навыком или инструментом до следующего отдыха
+- `subclass:rogue-phantom` `wails-from-the-grave` — Действие в бою: некротический урон второй цели
+- `subclass:rogue-phantom` `tokens-of-the-departed` — Действие в бою: безделушки душ: спасброски, вопросы
+- `subclass:rogue-phantom` `ghost-walk` — Действие в бою: призрачный облик
+- `subclass:rogue-phantom` `deaths-friend` — Действие в бою: безделушка после отдыха, вопли сильнее
+- `subclass:rogue-scout` `skirmisher` — Действие в бою: реакция — отход от врага
+- `subclass:rogue-scout` `ambush-master` — Ситуативно: преимущество на инициативу; союзники — по первой цели
+- `subclass:rogue-scout` `sudden-strike` — Действие в бою: вторая атака бонусным действием
+- `subclass:rogue-soulknife` `psionic-power` — Действие в бою: кости псионической энергии: проверки, телепатия
+- `subclass:rogue-soulknife` `psychic-blades` — Действие в бою: психические клинки
+- `subclass:rogue-soulknife` `soul-blades` — Действие в бою: наведённый удар и телепорт
+- `subclass:rogue-soulknife` `psychic-veil` — Действие в бою: невидимость
+- `subclass:rogue-soulknife` `rend-mind` — Действие в бою: ошеломление клинком
+- `subclass:rogue-swashbuckler` `fancy-footwork` — Действие в бою: без провоцированных атак от цели
+- `subclass:rogue-swashbuckler` `panache` — Действие: очарование или помеха в бою
+- `subclass:rogue-swashbuckler` `elegant-maneuver` — Действие в бою: преимущество на Акробатику и Атлетику
+- `subclass:rogue-swashbuckler` `master-duelist` — Действие в бою: переброс промаха
+- `subclass:rogue-thief` `fast-hands` — Действие в бою: Хитрое действие: ловкость рук, инструменты, предметы
+- `subclass:rogue-thief` `second-story-work` — Ситуативно: лазание без затрат, прыжок дальше
+- `subclass:rogue-thief` `supreme-sneak` — Ситуативно: преимущество на Скрытность при медленном движении
+- `subclass:rogue-thief` `use-magic-device` — Игнорирует требования предметов — магические предметы (этап 6)
+- `subclass:rogue-thief` `thiefs-reflexes` — Действие в бою: два хода в первом раунде
+- `subclass:sorcerer-aberrant-mind` `psionic-spells` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:sorcerer-aberrant-mind` `telepathic-speech` — Действие: телепатическая связь
+- `subclass:sorcerer-aberrant-mind` `psionic-sorcery` — Действие в бою: заклинания списка за очки чародейства без компонентов
+- `subclass:sorcerer-aberrant-mind` `revelation-in-flesh` — Действие в бою: полёт, плавание, зрение невидимого за очки
+- `subclass:sorcerer-aberrant-mind` `warping-implosion` — Действие в бою: телепорт и притяжение
+- `subclass:sorcerer-clockwork-soul` `clockwork-magic` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:sorcerer-clockwork-soul` `restore-balance` — Действие в бою: реакция — снятие преимущества или помехи
+- `subclass:sorcerer-clockwork-soul` `bastion-of-law` — Действие в бою: щит из очков чародейства
+- `subclass:sorcerer-clockwork-soul` `trance-of-order` — Действие в бою: броски не ниже 10
+- `subclass:sorcerer-clockwork-soul` `clockwork-cavalcade` — Действие в бою: лечение, починка, снятие заклинаний
+- `subclass:sorcerer-divine-soul` `favored-by-the-gods` — Действие в бою: +2к4 к проваленному броску
+- `subclass:sorcerer-divine-soul` `empowered-healing` — Действие в бою: переброс костей лечения
+- `subclass:sorcerer-divine-soul` `otherworldly-wings` — Действие в бою: крылья бонусным действием
+- `subclass:sorcerer-divine-soul` `unearthly-recovery` — Действие в бою: лечение при половине хитов
+- `subclass:sorcerer-draconic` `elemental-affinity` — Ситуативно: модификатор Харизмы к урону вида предка; сопротивление за очко чародейства
+- `subclass:sorcerer-draconic` `dragon-wings` — Действие в бою: крылья бонусным действием
+- `subclass:sorcerer-draconic` `draconic-presence` — Действие в бою: аура очарования или испуга
+- `subclass:sorcerer-lunar-sorcery` `lunar-embodiment` — Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок
+- `subclass:sorcerer-lunar-sorcery` `lunar-boons` — Действие в бою: скидка очков на школы фазы
+- `subclass:sorcerer-lunar-sorcery` `waxing-and-waning` — Действие в бою: смена фазы бонусным действием
+- `subclass:sorcerer-lunar-sorcery` `lunar-empowerment` — Ситуативно: эффект текущей фазы луны
+- `subclass:sorcerer-lunar-sorcery` `lunar-phenomenon` — Действие в бою: эффект фазы бонусным действием
+- `subclass:sorcerer-shadow` `strength-of-the-grave` — Действие в бою: 1 хит вместо 0
+- `subclass:sorcerer-shadow` `hound-of-ill-omen` — Действие в бою: теневая гончая
+- `subclass:sorcerer-shadow` `shadow-walk` — Действие в бою: телепорт в тени
+- `subclass:sorcerer-shadow` `umbral-form` — Действие в бою: теневой облик
+- `subclass:sorcerer-storm` `tempestuous-magic` — Действие в бою: полёт на 10 футов после заклинания
+- `subclass:sorcerer-storm` `storm-guide` — Действие: управление дождём и ветром
+- `subclass:sorcerer-storm` `storms-fury` — Действие в бою: реакция — урон и отталкивание
+- `subclass:sorcerer-wild-magic` `wild-magic-surge` — Действие в бою: случайный всплеск
+- `subclass:sorcerer-wild-magic` `tides-of-chaos` — Действие в бою: преимущество раз в отдых
+- `subclass:sorcerer-wild-magic` `bend-luck` — Действие в бою: реакция — к4 к броску
+- `subclass:sorcerer-wild-magic` `controlled-chaos` — Действие в бою: выбор из двух всплесков
+- `subclass:sorcerer-wild-magic` `spell-bombardment` — Действие в бою: доп. кость урона
+- `subclass:warlock-archfey` `expanded-spell-list` — Список — в subclass-rules (spellLists), движок добавляет его к выбору
+- `subclass:warlock-archfey` `fey-presence` — Действие в бою: очарование или испуг вокруг
+- `subclass:warlock-archfey` `misty-escape` — Действие в бою: реакция — невидимость и телепорт
+- `subclass:warlock-archfey` `dark-delirium` — Действие в бою: очарование или испуг иллюзией
+- `subclass:warlock-celestial` `expanded-spell-list` — Список — в subclass-rules (spellLists), движок добавляет его к выбору
+- `subclass:warlock-celestial` `healing-light` — Действие в бою: лечение костями к6
+- `subclass:warlock-celestial` `celestial-resilience` — Отдых: временные хиты после отдыха
+- `subclass:warlock-celestial` `searing-vengeance` — Действие в бою: встать при спасброске от смерти
+- `subclass:warlock-fathomless` `expanded-spell-list` — Список — в subclass-rules (spellLists), движок добавляет его к выбору
+- `subclass:warlock-fathomless` `tentacle-of-the-deeps` — Действие в бою: щупальце бонусным действием
+- `subclass:warlock-fathomless` `guardian-coil` — Действие в бою: реакция — уменьшение урона
+- `subclass:warlock-fathomless` `fathomless-plunge` — Действие в бою: телепорт через воду
 - `subclass:warlock-fiend` `expanded-spell-list` — Список — в subclass-rules (spellLists), движок добавляет его к выбору
 - `subclass:warlock-fiend` `dark-ones-blessing` — Действие в бою: временные хиты при убийстве
+- `subclass:warlock-fiend` `dark-ones-own-luck` — Действие в бою: +к10 к проверке или спасброску
+- `subclass:warlock-fiend` `fiendish-resilience` — Отдых: сопротивление урону на выбор после отдыха
+- `subclass:warlock-fiend` `hurl-through-hell` — Действие в бою: бросок цели в ад
+- `subclass:warlock-genie` `genies-vessel` — Действие: сосуд: укрытие и дополнительный урон
+- `subclass:warlock-genie` `elemental-gift` — Сопротивление — по виду гения из «Расширенного списка»; полёт бонусным действием — в бою
+- `subclass:warlock-genie` `sanctuary-vessel` — Действие: союзники в сосуде, отдых
+- `subclass:warlock-genie` `limited-wish` — Действие: заклинание до 6-го уровня раз в несколько отдыхов
+- `subclass:warlock-great-old-one` `expanded-spell-list` — Список — в subclass-rules (spellLists), движок добавляет его к выбору
+- `subclass:warlock-great-old-one` `awakened-mind` — Действие: телепатия
+- `subclass:warlock-great-old-one` `entropic-ward` — Действие в бою: реакция — помеха атакующему
+- `subclass:warlock-great-old-one` `create-thrall` — Действие: очарование гуманоида
+- `subclass:warlock-hexblade` `expanded-spell-list` — Список — в subclass-rules (spellLists), движок добавляет его к выбору
+- `subclass:warlock-hexblade` `hexblades-curse` — Действие в бою: проклятие цели
+- `subclass:warlock-hexblade` `accursed-specter` — Действие в бою: спектр из убитого
+- `subclass:warlock-hexblade` `armor-of-hexes` — Действие в бою: реакция — промах по проклятому
+- `subclass:warlock-hexblade` `master-of-hexes` — Действие в бою: перенос проклятия
+- `subclass:warlock-undead` `expanded-spell-list` — Список — в subclass-rules (spellLists), движок добавляет его к выбору
+- `subclass:warlock-undead` `form-of-dread` — Действие в бою: облик ужаса: временные хиты, иммунитет к испугу, испуг при попадании
+- `subclass:warlock-undead` `grave-touched` — Действие в бою: некротический урон, доп. кость
+- `subclass:warlock-undead` `spirit-projection` — Действие в бою: проекция духа
+- `subclass:warlock-undying` `expanded-spell-list` — Список — в subclass-rules (spellLists), движок добавляет его к выбору
+- `subclass:warlock-undying` `defy-death` — Действие в бою: лечение при спасброске от смерти
+- `subclass:warlock-undying` `undying-nature` — Повествовательное: без воздуха, еды, воды и сна; медленное старение
+- `subclass:warlock-undying` `indestructible-life` — Действие в бою: лечение бонусным действием
+- `subclass:wizard-abjuration` `abjuration-savant` — Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)
+- `subclass:wizard-abjuration` `arcane-ward` — Действие в бою: магическая защита поглощает урон
+- `subclass:wizard-abjuration` `projected-ward` — Действие в бою: реакция — защита союзника
+- `subclass:wizard-abjuration` `improved-abjuration` — Ситуативно: бонус мастерства к проверкам заклинаний ограждения
+- `subclass:wizard-abjuration` `spell-resistance` — Ситуативно: преимущество на спасброски и сопротивление урону заклинаний
+- `subclass:wizard-bladesinging` `bladesong` — Действие в бою: песнь: КД, скорость, концентрация
+- `subclass:wizard-bladesinging` `extra-attack` — Действие в бою: две атаки за действие Атака
+- `subclass:wizard-bladesinging` `song-of-defense` — Действие в бою: реакция — ячейка уменьшает урон
+- `subclass:wizard-bladesinging` `song-of-victory` — Действие в бою: модификатор Интеллекта к урону в песни
+- `subclass:wizard-chronurgy` `chronal-shift` — Действие в бою: реакция — переброс
+- `subclass:wizard-chronurgy` `momentary-stasis` — Действие в бою: стазис цели
+- `subclass:wizard-chronurgy` `arcane-abeyance` — Действие: заклинание в бусине
+- `subclass:wizard-chronurgy` `convergent-future` — Действие в бою: исход броска на выбор
+- `subclass:wizard-conjuration` `conjuration-savant` — Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)
+- `subclass:wizard-conjuration` `minor-conjuration` — Действие: создание предмета
+- `subclass:wizard-conjuration` `benign-transposition` — Действие в бою: телепорт и обмен местами
+- `subclass:wizard-conjuration` `focused-conjuration` — Ситуативно: концентрация на вызове не сбивается уроном
+- `subclass:wizard-conjuration` `durable-summons` — Ситуативно: призванные получают 30 временных хитов
+- `subclass:wizard-divination` `divination-savant` — Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)
+- `subclass:wizard-divination` `portent` — Действие в бою: замена броска знамением
+- `subclass:wizard-divination` `expert-divination` — Отдых: ячейка при заклинании прорицания
+- `subclass:wizard-divination` `the-third-eye` — Отдых: после отдыха: тёмное зрение, эфирное зрение, чтение языков или видимость невидимого
+- `subclass:wizard-divination` `greater-portent` — Действие в бою: три знамения
+- `subclass:wizard-enchantment` `enchantment-savant` — Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)
+- `subclass:wizard-enchantment` `hypnotic-gaze` — Действие в бою: ошеломление взглядом
+- `subclass:wizard-enchantment` `instinctive-charm` — Действие в бою: реакция — перенаправление атаки
+- `subclass:wizard-enchantment` `split-enchantment` — Ситуативно: очарование на две цели
+- `subclass:wizard-enchantment` `alter-memories` — Действие в бою: стирание памяти очарованного
+- `subclass:wizard-evocation` `evocation-savant` — Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)
+- `subclass:wizard-evocation` `sculpt-spells` — Действие в бою: союзники вне действия воплощения
+- `subclass:wizard-evocation` `potent-cantrip` — Действие в бою: половина урона заговора при успехе спасброска
+- `subclass:wizard-evocation` `empowered-evocation` — Ситуативно: модификатор Интеллекта к урону заклинаний воплощения
+- `subclass:wizard-evocation` `overchannel` — Действие в бою: максимальный урон заклинания
+- `subclass:wizard-graviturgy` `adjust-density` — Действие в бою: вес существа вдвое
+- `subclass:wizard-graviturgy` `gravity-well` — Действие в бою: перемещение цели заклинанием
+- `subclass:wizard-graviturgy` `violent-attraction` — Действие в бою: реакция — урон оружия или падения
+- `subclass:wizard-graviturgy` `event-horizon` — Действие в бою: гравитационное поле
+- `subclass:wizard-illusion` `illusion-savant` — Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)
+- `subclass:wizard-illusion` `malleable-illusions` — Действие в бою: изменение иллюзии действием
+- `subclass:wizard-illusion` `illusory-self` — Действие в бою: реакция — промах по двойнику
+- `subclass:wizard-illusion` `illusory-reality` — Действие в бою: часть иллюзии реальна
+- `subclass:wizard-necromancy` `necromancy-savant` — Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)
+- `subclass:wizard-necromancy` `grim-harvest` — Действие в бою: лечение при убийстве заклинанием
+- `subclass:wizard-necromancy` `undead-thralls` — Заклинание «Восставший труп» в книге — выбор этапа 4.2; созданная нежить крепче
+- `subclass:wizard-necromancy` `command-undead` — Действие в бою: подчинение нежити
+- `subclass:wizard-scribes` `wizardly-quill` — Действие: магическое перо
+- `subclass:wizard-scribes` `awakened-spellbook` — Действие в бою: замена вида урона; ритуал за обычное время
+- `subclass:wizard-scribes` `manifest-mind` — Действие в бою: проявление разума книги
+- `subclass:wizard-scribes` `master-scrivener` — Отдых: магический свиток после отдыха
+- `subclass:wizard-scribes` `one-with-the-word` — Действие в бою: реакция — книга принимает урон
+- `subclass:wizard-transmutation` `transmutation-savant` — Время и цена переписывания заклинаний своей школы — вдвое меньше (этап 4.2)
+- `subclass:wizard-transmutation` `minor-alchemy` — Действие: превращение материала
+- `subclass:wizard-transmutation` `transmuters-stone` — Отдых: камень: тёмное зрение, скорость, владение спасброском Телосложения или сопротивление
+- `subclass:wizard-transmutation` `shapechanger` — Превращение в книге — выбор этапа 4.2; на себя без ячейки раз в отдых
+- `subclass:wizard-transmutation` `master-transmuter` — Действие: разрушение камня ради эффекта
+- `subclass:wizard-war-magic` `arcane-deflection` — Действие в бою: реакция — +2 к КД или +4 к спасброску
+- `subclass:wizard-war-magic` `power-surge` — Действие в бою: дополнительный урон силовым полем
+- `subclass:wizard-war-magic` `durable-magic` — Ситуативно: +2 к КД и спасброскам при концентрации
+- `subclass:wizard-war-magic` `deflecting-shroud` — Действие в бою: урон от «Магического отражения»
 
 ## Часть В — `user.db`, API персонажей, «Мои персонажи»
 

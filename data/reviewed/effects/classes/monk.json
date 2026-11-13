@@ -274,6 +274,299 @@
         "feature": "perfect-self",
         "textReason": "Действие в бою: 4 ци при броске инициативы"
       }
+    ],
+    "subclass:monk-ascendant-dragon": [
+      {
+        "feature": "draconic-disciple",
+        "match": "Ученик дракона",
+        "grants": [
+          {
+            "target": "language.draconic",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Если Драконий известен — другой язык (этап 4.2); вид урона ударов и переброс Запугивания/Убеждения — в бою"
+      },
+      {
+        "feature": "breath-of-the-dragon",
+        "match": "Дыхание дракона",
+        "textReason": "Действие в бою: дыхание вместо атаки"
+      },
+      {
+        "feature": "wings-unfurled",
+        "match": "Расправленные крылья",
+        "textReason": "Действие в бою: полёт при Шаге ветра"
+      },
+      {
+        "feature": "aspect-of-the-wyrm",
+        "match": "АСпект вирма",
+        "textReason": "Действие в бою: аура: испуг или сопротивление союзникам"
+      },
+      {
+        "feature": "ascendant-aspect",
+        "match": "Аспект восхождения",
+        "grants": [
+          {
+            "target": "sense.blindsight",
+            "operation": "max",
+            "value": 10
+          }
+        ],
+        "textReason": "Действие в бою: взрыв дыхания"
+      }
+    ],
+    "subclass:monk-astral-self": [
+      {
+        "feature": "arms-of-the-astral-self",
+        "match": "Руки астрального тела",
+        "textReason": "Действие в бою: астральные руки: удары Мудростью, урон силовым полем"
+      },
+      {
+        "feature": "visage-of-the-astral-self",
+        "match": "Лик астрального тела",
+        "textReason": "Действие в бою: астральное лицо: зрение во тьме, голос"
+      },
+      {
+        "feature": "body-of-the-astral-self",
+        "match": "Торс астрального тела",
+        "textReason": "Действие в бою: отражение урона, дополнительный урон"
+      },
+      {
+        "feature": "awakened-astral-self",
+        "match": "Пробуждение астрального тела",
+        "textReason": "Действие в бою: всё астральное тело: КД и атаки"
+      }
+    ],
+    "subclass:monk-drunken-master": [
+      {
+        "feature": "bonus-proficiencies",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ ВЛАДЕНИЯ",
+        "grants": [
+          {
+            "target": "skill.performance",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "tool.item-brewers-supplies",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "drunken-technique",
+        "match": "ТЕХНИКА ПЬЯНИЦЫ",
+        "textReason": "Действие в бою: отход и скорость при Шквале ударов"
+      },
+      {
+        "feature": "tipsy-sway",
+        "match": "ПЬЯНАЯ ПОХОДКА",
+        "textReason": "Действие в бою: подъём и перенаправление атаки"
+      },
+      {
+        "feature": "drunkards-luck",
+        "match": "УДАЧА ПЬЯНИЦЫ",
+        "textReason": "Действие в бою: снятие помехи за ци"
+      },
+      {
+        "feature": "intoxicated-frenzy",
+        "match": "ОПЬЯНЯЮЩАЯ ЯРОСТЬ",
+        "textReason": "Действие в бою: лишние удары разным целям"
+      }
+    ],
+    "subclass:monk-four-elements": [
+      {
+        "feature": "disciple-of-the-elements",
+        "match": "АДЕПТ СТИХИЙ",
+        "textReason": "Действие в бою: стихийные техники за ци — выбор техник этап 4.2"
+      }
+    ],
+    "subclass:monk-kensei": [
+      {
+        "feature": "path-of-the-kensei",
+        "match": "ПУТЬ КэНСЕЯ",
+        "choices": [
+          {
+            "id": "weapons",
+            "label": "Оружие кэнсэя",
+            "kind": "weapon",
+            "count": 2,
+            "options": ["category:simple", "category:martial"]
+          },
+          {
+            "id": "tool",
+            "label": "Инструменты каллиграфа или художника",
+            "kind": "tool",
+            "count": 1,
+            "options": ["item:calligraphers-supplies", "item:painters-supplies"]
+          }
+        ],
+        "textReason": "Одно рукопашное и одно дальнобойное, без свойств «тяжёлое» и «особое» — проверка этапа 4.2; +2 к КД и к4 урона — в бою"
+      },
+      {
+        "feature": "one-with-the-blade",
+        "match": "ЕДИНСТВО С КЛИНКОМ",
+        "textReason": "Ситуативно: атаки оружием кэнсэя магические; урон за ци"
+      },
+      {
+        "feature": "sharpen-the-blade",
+        "match": "ЗАОСТРЕННЫЙ КЛИНОК",
+        "textReason": "Действие в бою: бонус к атаке и урону за ци"
+      },
+      {
+        "feature": "unerring-accuracy",
+        "match": "БЕЗОШИБОЧНАЯ ТОЧНОСТЬ",
+        "textReason": "Действие в бою: переброс промаха"
+      }
+    ],
+    "subclass:monk-long-death": [
+      {
+        "feature": "touch-of-death",
+        "match": "КАСАНИЕ СМЕРТИ",
+        "textReason": "Действие в бою: временные хиты при убийстве"
+      },
+      {
+        "feature": "hour-of-reaping",
+        "match": "ЧАС ЖАТВЫ",
+        "textReason": "Действие в бою: испуг вокруг"
+      },
+      {
+        "feature": "mastery-of-death",
+        "match": "МАСТЕРСТВО СМЕРТИ",
+        "textReason": "Действие в бою: 1 хит вместо 0 за ци"
+      },
+      {
+        "feature": "touch-of-the-long-death",
+        "match": "КАСАНИЕ ДОЛГОЙ СМЕРТИ",
+        "textReason": "Действие в бою: некротический урон за ци"
+      }
+    ],
+    "subclass:monk-mercy": [
+      {
+        "feature": "implements-of-mercy",
+        "match": "Орудия милосердия",
+        "grants": [
+          {
+            "target": "skill.insight",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "skill.medicine",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "tool.item-herbalism-kit",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "feature": "hand-of-healing",
+        "match": "Исцеляющая рука",
+        "textReason": "Действие в бою: лечение за ци"
+      },
+      {
+        "feature": "hand-of-harm",
+        "match": "Повреждающая рука",
+        "textReason": "Действие в бою: некротический урон за ци"
+      },
+      {
+        "feature": "physicians-touch",
+        "match": "Прикосновение целителя",
+        "textReason": "Действие в бою: снятие болезни, отравление"
+      },
+      {
+        "feature": "flurry-of-healing-and-harm",
+        "match": "Шквал исцеления и повреждения",
+        "textReason": "Действие в бою: лечение и вред при Шквале ударов"
+      },
+      {
+        "feature": "hand-of-ultimate-mercy",
+        "match": "Рука абсолютного милосердия",
+        "textReason": "Действие: возвращение к жизни"
+      }
+    ],
+    "subclass:monk-open-hand": [
+      {
+        "feature": "open-hand-technique",
+        "match": "ТЕХНИКИ ОТКРЫТОЙ ЛАДОНИ",
+        "textReason": "Действие в бою: эффекты Шквала ударов"
+      },
+      {
+        "feature": "wholeness-of-body",
+        "match": "ИСЦЕЛЕНИЕ ТЕЛА",
+        "textReason": "Действие: лечение себя"
+      },
+      {
+        "feature": "tranquility",
+        "match": "УМИРОТВОРЕНИЕ",
+        "textReason": "Отдых: «Убежище» после отдыха"
+      },
+      {
+        "feature": "quivering-palm",
+        "match": "ДРОЖАЩАЯ ЛАДОНЬ",
+        "textReason": "Действие в бою: смертельная вибрация"
+      }
+    ],
+    "subclass:monk-shadow": [
+      {
+        "feature": "shadow-arts",
+        "match": "ТЕХНИКА ТЕНИ",
+        "grants": [
+          {
+            "target": "spell.spell-minor-illusion",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "subclass:monk-shadow",
+              "mode": "atWill",
+              "ability": "wis"
+            }
+          }
+        ],
+        "textReason": "Действие: заклинания за 2 ци"
+      },
+      {
+        "feature": "shadow-step",
+        "match": "ШАГ ТЕНИ",
+        "textReason": "Действие в бою: телепорт в тени"
+      },
+      {
+        "feature": "cloak-of-shadows",
+        "match": "ПЛАЩ ТЕНЕЙ",
+        "textReason": "Действие в бою: невидимость в тени"
+      },
+      {
+        "feature": "opportunist",
+        "match": "ОППОРТУНИСТ",
+        "textReason": "Действие в бою: реакция — атака"
+      }
+    ],
+    "subclass:monk-sun-soul": [
+      {
+        "feature": "radiant-sun-bolt",
+        "match": "ЛУЧ СИЯЮЩЕГО СОЛНЦА",
+        "textReason": "Действие в бою: дальнобойная атака излучением"
+      },
+      {
+        "feature": "searing-arc-strike",
+        "match": "УДАР ПЫЛАЮЩЕЙ ДУГИ",
+        "textReason": "Действие в бою: «Огненные ладони» за ци"
+      },
+      {
+        "feature": "searing-sunburst",
+        "match": "ПЫЛАЮЩИЙ СОЛНЕЧНЫЙ ВЗРЫВ",
+        "textReason": "Действие в бою: взрыв излучения"
+      },
+      {
+        "feature": "sun-shield",
+        "match": "СОЛНЕЧНЫЙ ЩИТ",
+        "textReason": "Действие в бою: свет и урон атакующему"
+      }
     ]
   }
 }

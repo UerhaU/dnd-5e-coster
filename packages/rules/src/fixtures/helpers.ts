@@ -10,7 +10,7 @@ import type { EngineResult } from '../model/sheet.ts';
 import { computeCharacter } from '../engine.ts';
 import sample from './catalog-sample.json' with { type: 'json' };
 
-// Помощники тестов: образец каталога (scripts/export-rules-fixture.mjs, каталог v18)
+// Помощники тестов: образец каталога (scripts/export-rules-fixture.mjs, каталог v20)
 // и сборка персонажа 1-го уровня с понятными значениями по умолчанию.
 
 const entries = new Map<string, CatalogEntry>(

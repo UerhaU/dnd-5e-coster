@@ -74,27 +74,7 @@ export function collectClass(out: Collector, catalog: CatalogAccess, ctx: ClassC
 
   // Магия класса.
   if (rules.spellcasting) {
-    const key = entry.id;
-    out.grant(source, `spellcasting.${key}`, 'grant', {
-      ability: rules.spellcasting.ability,
-      progression: rules.spellcasting.progression,
-      kind: row.values.spellsKnown !== undefined ? 'known' : 'prepared',
-      classId: entry.id,
-      classLevel,
-    });
-    const cantrips = row.values.cantripsKnown;
-    if (typeof cantrips === 'number')
-      out.grant(source, `spells.cantrips.${key}`, 'setBase', cantrips);
-    const known = row.values.spellsKnown;
-    if (typeof known === 'number') out.grant(source, `spells.known.${key}`, 'setBase', known);
-    row.spellSlots?.forEach((count, index) => {
-      if (count > 0) out.grant(source, `spell_slots.${index + 1}`, 'setBase', count);
-    });
-    const pactSlots = row.values.pactSlots;
-    const pactLevel = row.values.pactSlotLevel;
-    if (typeof pactSlots === 'number' && typeof pactLevel === 'number') {
-      out.grant(source, 'pact_slots', 'setBase', { count: pactSlots, level: pactLevel });
-    }
+    grantCasting(out, source, entry.id, rules.spellcasting, row, entry.id, classLevel);
   }
 
   // Особенности до текущего уровня класса.
@@ -169,9 +149,30 @@ function collectSubclass(out: Collector, catalog: CatalogAccess, ctx: ClassConte
       true,
     );
   }
-  // Заклинания домена и клятвы (уровень класса) — всегда подготовлены.
+  // Магия подкласса (мистический рыцарь, мистический ловкач) — своя таблица, список
+  // волшебника (предварительно: ограничение школ — этап 4.2).
+  const subclassRow = subclassRules.spellTable?.find((value) => value.level === classLevel);
+  if (subclassRules.spellcasting && subclassRow) {
+    grantCasting(
+      out,
+      source,
+      subclass.id,
+      subclassRules.spellcasting,
+      subclassRow,
+      SUBCLASS_SPELL_LIST,
+      classLevel,
+    );
+  }
+  // Заклинания домена и клятвы (уровень класса) — всегда подготовлены. Если списков
+  // несколько и запись подкласса объявляет выбор `spell-list` (круг земли: местность),
+  // заклинания выдаёт выбранный вариант, а не движок.
+  const listChosen = (subclass.features ?? []).some((feature) =>
+    catalog
+      .effects(subclass.id, feature.key ?? featureSlug(feature.nameRu))
+      ?.choices.some((choice) => choice.id === 'spell-list'),
+  );
   for (const list of subclassRules.spellLists) {
-    if (list.levelKind !== 'class') continue;
+    if (list.levelKind !== 'class' || listChosen) continue;
     for (const row of list.rows) {
       if (row.level > classLevel) continue;
       for (const spellId of row.spellIds) {
@@ -234,6 +235,43 @@ function camelToSnake(value: string): string {
 }
 
 /** Ключ особенности подкласса без `key`: по названию, только для цели `feature.…`. */
+/** Список заклинаний магии подкласса: у обоих подклассов PHB — список волшебника. */
+const SUBCLASS_SPELL_LIST = 'class:wizard';
+
+type CastingRow = { values: Record<string, unknown>; spellSlots?: number[] | null | undefined };
+
+/** Источник магии по строке таблицы: заговоры, известные, ячейки, Магия договора. */
+function grantCasting(
+  out: Collector,
+  source: GrantSource,
+  key: string,
+  casting: { ability: string; progression: string },
+  row: CastingRow,
+  classId: string,
+  classLevel: number,
+): void {
+  out.grant(source, `spellcasting.${key}`, 'grant', {
+    ability: casting.ability,
+    progression: casting.progression,
+    kind: row.values['spellsKnown'] !== undefined ? 'known' : 'prepared',
+    classId,
+    classLevel,
+  });
+  const cantrips = row.values['cantripsKnown'];
+  if (typeof cantrips === 'number')
+    out.grant(source, `spells.cantrips.${key}`, 'setBase', cantrips);
+  const known = row.values['spellsKnown'];
+  if (typeof known === 'number') out.grant(source, `spells.known.${key}`, 'setBase', known);
+  row.spellSlots?.forEach((count, index) => {
+    if (count > 0) out.grant(source, `spell_slots.${index + 1}`, 'setBase', count);
+  });
+  const pactSlots = row.values['pactSlots'];
+  const pactLevel = row.values['pactSlotLevel'];
+  if (typeof pactSlots === 'number' && typeof pactLevel === 'number') {
+    out.grant(source, 'pact_slots', 'setBase', { count: pactSlots, level: pactLevel });
+  }
+}
+
 function featureSlug(name: string): string {
   let hash = 0;
   for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;

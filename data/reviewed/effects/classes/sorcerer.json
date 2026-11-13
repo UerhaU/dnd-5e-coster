@@ -71,6 +71,180 @@
         "textReason": "Отдых: 4 очка чародейства на коротком отдыхе"
       }
     ],
+    "subclass:sorcerer-aberrant-mind": [
+      {
+        "feature": "psionic-spells",
+        "match": "Псионические заклинания",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "telepathic-speech",
+        "match": "Телепатическая речь",
+        "textReason": "Действие: телепатическая связь"
+      },
+      {
+        "feature": "psionic-sorcery",
+        "match": "Псионическое чародейство",
+        "textReason": "Действие в бою: заклинания списка за очки чародейства без компонентов"
+      },
+      {
+        "feature": "psychic-defenses",
+        "match": "Психическая защита",
+        "grants": [
+          {
+            "target": "resistance.psychic",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: преимущество против очарования и испуга"
+      },
+      {
+        "feature": "revelation-in-flesh",
+        "match": "Откровение во плоти",
+        "textReason": "Действие в бою: полёт, плавание, зрение невидимого за очки"
+      },
+      {
+        "feature": "warping-implosion",
+        "match": "Искажающий взрыв",
+        "textReason": "Действие в бою: телепорт и притяжение"
+      }
+    ],
+    "subclass:sorcerer-clockwork-soul": [
+      {
+        "feature": "clockwork-magic",
+        "match": "Заводная магия",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "restore-balance",
+        "match": "Восстановление баланса",
+        "textReason": "Действие в бою: реакция — снятие преимущества или помехи"
+      },
+      {
+        "feature": "bastion-of-law",
+        "match": "Бастион закона",
+        "textReason": "Действие в бою: щит из очков чародейства"
+      },
+      {
+        "feature": "trance-of-order",
+        "match": "Медитация порядка",
+        "textReason": "Действие в бою: броски не ниже 10"
+      },
+      {
+        "feature": "clockwork-cavalcade",
+        "match": "Заводная кавалькада",
+        "textReason": "Действие в бою: лечение, починка, снятие заклинаний"
+      }
+    ],
+    "subclass:sorcerer-divine-soul": [
+      {
+        "feature": "divine-magic",
+        "match": "БОЖЕСТВЕННАЯ МАГИЯ",
+        "choices": [
+          {
+            "id": "affinity",
+            "label": "Божественная склонность",
+            "kind": "option",
+            "count": 1,
+            "options": ["good", "evil", "law", "chaos", "neutrality"],
+            "optionGrants": {
+              "good": {
+                "label": "Добро",
+                "grants": [
+                  {
+                    "target": "spell.spell-cure-wounds",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:sorcerer",
+                      "mode": "granted"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "evil": {
+                "label": "Зло",
+                "grants": [
+                  {
+                    "target": "spell.spell-inflict-wounds",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:sorcerer",
+                      "mode": "granted"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "law": {
+                "label": "Закон",
+                "grants": [
+                  {
+                    "target": "spell.spell-bless",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:sorcerer",
+                      "mode": "granted"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "chaos": {
+                "label": "Хаос",
+                "grants": [
+                  {
+                    "target": "spell.spell-bane",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:sorcerer",
+                      "mode": "granted"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "neutrality": {
+                "label": "Нейтральность",
+                "grants": [
+                  {
+                    "target": "spell.spell-protection-from-evil-and-good",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:sorcerer",
+                      "mode": "granted"
+                    }
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Заклинания жреца в выборе чародея — этап 4.2"
+      },
+      {
+        "feature": "favored-by-the-gods",
+        "match": "ЛЮБИМЧИК БОГОВ",
+        "textReason": "Действие в бою: +2к4 к проваленному броску"
+      },
+      {
+        "feature": "empowered-healing",
+        "match": "УСИЛЕННОЕ ЛЕЧЕНИЕ",
+        "textReason": "Действие в бою: переброс костей лечения"
+      },
+      {
+        "feature": "otherworldly-wings",
+        "match": "КРЫЛЬЯ ИЗ ДРУГОГО МИРА",
+        "textReason": "Действие в бою: крылья бонусным действием"
+      },
+      {
+        "feature": "unearthly-recovery",
+        "match": "НЕЗЕМНОЕ ВОССТАНОВЛЕНИЕ",
+        "textReason": "Действие в бою: лечение при половине хитов"
+      }
+    ],
     "subclass:sorcerer-draconic": [
       {
         "feature": "dragon-ancestor",
@@ -174,6 +348,200 @@
             }
           }
         ]
+      },
+      {
+        "feature": "elemental-affinity",
+        "match": "РОДСТВО СО СТИХИЕЙ",
+        "textReason": "Ситуативно: модификатор Харизмы к урону вида предка; сопротивление за очко чародейства"
+      },
+      {
+        "feature": "dragon-wings",
+        "match": "КРЫЛЬЯ ДРАКОНА",
+        "textReason": "Действие в бою: крылья бонусным действием"
+      },
+      {
+        "feature": "draconic-presence",
+        "match": "ОБРАЗ ДРАКОНА",
+        "textReason": "Действие в бою: аура очарования или испуга"
+      }
+    ],
+    "subclass:sorcerer-lunar-sorcery": [
+      {
+        "feature": "lunar-embodiment",
+        "match": "Лунное воплощение",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "moon-fire",
+        "match": "Лунный Огонь",
+        "grants": [
+          {
+            "target": "spell.spell-sacred-flame",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:sorcerer",
+              "mode": "granted"
+            }
+          }
+        ],
+        "textReason": "Действие в бою: заговор — по двум целям"
+      },
+      {
+        "feature": "lunar-boons",
+        "match": "Лунные Дары",
+        "textReason": "Действие в бою: скидка очков на школы фазы"
+      },
+      {
+        "feature": "waxing-and-waning",
+        "match": "Убывание И Рост",
+        "textReason": "Действие в бою: смена фазы бонусным действием"
+      },
+      {
+        "feature": "lunar-empowerment",
+        "match": "Лунное Усиление",
+        "textReason": "Ситуативно: эффект текущей фазы луны"
+      },
+      {
+        "feature": "lunar-phenomenon",
+        "match": "Лунный Феномен",
+        "textReason": "Действие в бою: эффект фазы бонусным действием"
+      }
+    ],
+    "subclass:sorcerer-shadow": [
+      {
+        "feature": "eyes-of-the-dark",
+        "match": "ГЛАЗА ТЬМЫ",
+        "grants": [
+          {
+            "target": "sense.darkvision",
+            "operation": "max",
+            "value": 120
+          },
+          {
+            "target": "spell.spell-darkness",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:sorcerer",
+              "mode": "granted"
+            },
+            "unlockLevel": 3
+          }
+        ],
+        "textReason": "Действие: «Тьма» за 2 очка чародейства, видно сквозь неё"
+      },
+      {
+        "feature": "strength-of-the-grave",
+        "match": "СИЛА МОГИЛЫ",
+        "textReason": "Действие в бою: 1 хит вместо 0"
+      },
+      {
+        "feature": "hound-of-ill-omen",
+        "match": "ГОНЧАЯ ДУРНОГО ЗНАМЕНИЯ",
+        "textReason": "Действие в бою: теневая гончая"
+      },
+      {
+        "feature": "shadow-walk",
+        "match": "ХОЖДЕНИЕ ПО ТЕНЯМ",
+        "textReason": "Действие в бою: телепорт в тени"
+      },
+      {
+        "feature": "umbral-form",
+        "match": "МРАЧНАЯ ФОРМА",
+        "textReason": "Действие в бою: теневой облик"
+      }
+    ],
+    "subclass:sorcerer-storm": [
+      {
+        "feature": "wind-speaker",
+        "match": "УСТА ВЕТРА",
+        "grants": [
+          {
+            "target": "language.primordial",
+            "operation": "grant",
+            "value": true
+          }
+        ]
+      },
+      {
+        "feature": "tempestuous-magic",
+        "match": "БУРНАЯ МАГИЯ",
+        "textReason": "Действие в бою: полёт на 10 футов после заклинания"
+      },
+      {
+        "feature": "heart-of-the-storm",
+        "match": "СЕРДЦЕ ШТОРМА",
+        "grants": [
+          {
+            "target": "resistance.lightning",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "resistance.thunder",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Действие в бою: урон вокруг после заклинания"
+      },
+      {
+        "feature": "storm-guide",
+        "match": "УПРАВЛЕНИЕ ШТОРМОМ",
+        "textReason": "Действие: управление дождём и ветром"
+      },
+      {
+        "feature": "storms-fury",
+        "match": "ЯРОСТЬ ШТОРМА",
+        "textReason": "Действие в бою: реакция — урон и отталкивание"
+      },
+      {
+        "feature": "wind-soul",
+        "match": "ДУША ВЕТРА",
+        "grants": [
+          {
+            "target": "immunity.lightning",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "immunity.thunder",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "speed.fly",
+            "operation": "setBase",
+            "value": 60
+          }
+        ],
+        "textReason": "Действие: поделиться полётом"
+      }
+    ],
+    "subclass:sorcerer-wild-magic": [
+      {
+        "feature": "wild-magic-surge",
+        "match": "ВОЛНА ДИКОЙ МАГИИ",
+        "textReason": "Действие в бою: случайный всплеск"
+      },
+      {
+        "feature": "tides-of-chaos",
+        "match": "ПОТОК ХАОСА",
+        "textReason": "Действие в бою: преимущество раз в отдых"
+      },
+      {
+        "feature": "bend-luck",
+        "match": "ПОДЧИНЕНИЕ УДАЧИ",
+        "textReason": "Действие в бою: реакция — к4 к броску"
+      },
+      {
+        "feature": "controlled-chaos",
+        "match": "КОНТРОЛИРУЕМЫЙ ХАОС",
+        "textReason": "Действие в бою: выбор из двух всплесков"
+      },
+      {
+        "feature": "spell-bombardment",
+        "match": "РАЗРУШИТЕЛЬНЫЕ ЗАКЛИНАНИЯ",
+        "textReason": "Действие в бою: доп. кость урона"
       }
     ]
   }

@@ -186,6 +186,400 @@
           }
         ]
       }
+    ],
+    "subclass:barbarian-ancestral-guardian": [
+      {
+        "feature": "ancestral-protectors",
+        "match": "ДРЕВНИЕ ЗАЩИТНИКИ",
+        "textReason": "Действие в бою: цель атакует других с помехой"
+      },
+      {
+        "feature": "spirit-shield",
+        "match": "ЩИТ ПРЕДКОВ",
+        "textReason": "Действие в бою: реакция — уменьшение урона союзнику"
+      },
+      {
+        "feature": "consult-the-spirits",
+        "match": "СОВЕТ ПРЕДКОВ",
+        "grants": [
+          {
+            "target": "spell.spell-augury",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "subclass:barbarian-ancestral-guardian",
+              "mode": "oncePerRest",
+              "ability": "wis"
+            }
+          },
+          {
+            "target": "spell.spell-clairvoyance",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "subclass:barbarian-ancestral-guardian",
+              "mode": "oncePerRest",
+              "ability": "wis"
+            }
+          }
+        ],
+        "textReason": "Одно из двух заклинаний за отдых — без ячейки"
+      },
+      {
+        "feature": "vengeful-ancestors",
+        "match": "МСТИТЕЛЬНЫЕ ПРЕДКИ",
+        "textReason": "Действие в бою: урон атакующему"
+      }
+    ],
+    "subclass:barbarian-battlerager": [
+      {
+        "feature": "battlerager-armor",
+        "match": "БРОНЯ БУШУЮЩЕГО В БОЮ",
+        "textReason": "Действие в бою: шипованный доспех: атака бонусным действием, урон при захвате"
+      },
+      {
+        "feature": "reckless-abandon",
+        "match": "ПОЛНОЕ БЕЗРАССУДСТВО",
+        "textReason": "Действие в бою: временные хиты при безрассудной атаке"
+      },
+      {
+        "feature": "battlerager-charge",
+        "match": "НАЛЁТ БУШУЮЩЕГО В БОЮ",
+        "textReason": "Действие в бою: рывок бонусным действием в ярости"
+      },
+      {
+        "feature": "spiked-retribution",
+        "match": "ШИПОВАННАЯ РАСПЛАТА",
+        "textReason": "Действие в бою: урон атакующему вплотную"
+      }
+    ],
+    "subclass:barbarian-beast": [
+      {
+        "feature": "form-of-the-beast",
+        "match": "Форма зверя",
+        "textReason": "Действие в бою: природное оружие в ярости"
+      },
+      {
+        "feature": "bestial-soul",
+        "match": "Звериная душа",
+        "textReason": "Отдых: после отдыха — плавание, лазание или прыжок; оружие магическое"
+      },
+      {
+        "feature": "infectious-fury",
+        "match": "Заразная ярость",
+        "textReason": "Действие в бою: проклятие цели при попадании"
+      },
+      {
+        "feature": "call-the-hunt",
+        "match": "Зов охоты",
+        "textReason": "Действие в бою: союзники получают урон к атакам"
+      }
+    ],
+    "subclass:barbarian-berserker": [
+      {
+        "feature": "frenzy",
+        "match": "БЕШЕНСТВО",
+        "textReason": "Действие в бою: атака бонусным действием, истощение"
+      },
+      {
+        "feature": "mindless-rage",
+        "match": "БЕЗДУМНАЯ ЯРОСТЬ",
+        "textReason": "Ситуативно: в ярости — иммунитет к очарованию и испугу"
+      },
+      {
+        "feature": "intimidating-presence",
+        "match": "ПУГАЮЩЕЕ ПРИСУТСТВИЕ",
+        "textReason": "Действие в бою: испуг действием"
+      },
+      {
+        "feature": "retaliation",
+        "match": "ОТВЕТНЫЙ УДАР",
+        "textReason": "Действие в бою: реакция — атака в ответ"
+      }
+    ],
+    "subclass:barbarian-giant": [
+      {
+        "feature": "giants-power",
+        "match": "Сила великана",
+        "grants": [
+          {
+            "target": "language.giant",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "choices": [
+          {
+            "id": "cantrip",
+            "label": "Заговор",
+            "kind": "option",
+            "count": 1,
+            "options": ["druidcraft", "thaumaturgy"],
+            "optionGrants": {
+              "druidcraft": {
+                "label": "Искусство друидов",
+                "grants": [
+                  {
+                    "target": "spell.spell-druidcraft",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "subclass:barbarian-giant",
+                      "mode": "atWill",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "thaumaturgy": {
+                "label": "Чудотворство",
+                "grants": [
+                  {
+                    "target": "spell.spell-thaumaturgy",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "subclass:barbarian-giant",
+                      "mode": "atWill",
+                      "ability": "wis"
+                    }
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Если Великаний уже известен — другой язык (замена повтора, этап 4.2)"
+      },
+      {
+        "feature": "giants-havoc",
+        "match": "Великанье разрушение",
+        "textReason": "Действие в бою: в ярости досягаемость +5 футов и Большой размер, бросок существ"
+      },
+      {
+        "feature": "elemental-cleaver",
+        "match": "Стихийный тесак",
+        "textReason": "Действие в бою: стихийное оружие в ярости"
+      },
+      {
+        "feature": "mighty-impel",
+        "match": "Пробуждение мощи",
+        "textReason": "Действие в бою: бросок существа бонусным действием"
+      },
+      {
+        "feature": "demiurgic-colossus",
+        "match": "Демиург-колосс",
+        "textReason": "Действие в бою: в ярости досягаемость +10 футов, размер до Огромного"
+      }
+    ],
+    "subclass:barbarian-storm-herald": [
+      {
+        "feature": "storm-aura",
+        "match": "АУРА БУРИ",
+        "choices": [
+          {
+            "id": "environment",
+            "label": "Среда бури",
+            "kind": "option",
+            "count": 1,
+            "options": ["desert", "sea", "tundra"],
+            "optionGrants": {
+              "desert": {
+                "label": "Пустыня",
+                "grants": [
+                  {
+                    "target": "resistance.fire",
+                    "operation": "grant",
+                    "value": true,
+                    "unlockLevel": 6
+                  }
+                ],
+                "choices": []
+              },
+              "sea": {
+                "label": "Море",
+                "grants": [
+                  {
+                    "target": "resistance.lightning",
+                    "operation": "grant",
+                    "value": true,
+                    "unlockLevel": 6
+                  },
+                  {
+                    "target": "speed.swim",
+                    "operation": "setBase",
+                    "value": 30,
+                    "unlockLevel": 6
+                  }
+                ],
+                "choices": []
+              },
+              "tundra": {
+                "label": "Тундра",
+                "grants": [
+                  {
+                    "target": "resistance.cold",
+                    "operation": "grant",
+                    "value": true,
+                    "unlockLevel": 6
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: аура в ярости — эффект выбранной среды"
+      },
+      {
+        "feature": "storm-soul",
+        "match": "ДУША БУРИ",
+        "textReason": "Сопротивление и скорость плавания — по среде из «Ауры бури» (с 6-го уровня); остальное повествовательное"
+      },
+      {
+        "feature": "shielding-storm",
+        "match": "ОГРАЖДАЮЩАЯ БУРЯ",
+        "textReason": "Действие в бою: союзники в ауре получают то же сопротивление"
+      },
+      {
+        "feature": "raging-storm",
+        "match": "НЕИСТОВСТВО БУРИ",
+        "textReason": "Действие в бою: реакция — эффект среды"
+      }
+    ],
+    "subclass:barbarian-totem-warrior": [
+      {
+        "feature": "spirit-seeker",
+        "match": "ИСКАТЕЛЬ ДУХОВ",
+        "textReason": "Ситуативно: ритуалы «Чувство зверя» и «Разговор с животными»"
+      },
+      {
+        "feature": "totem-spirit",
+        "match": "ТОТЕМНЫЙ ДУХ",
+        "textReason": "Действие в бою: тотем действует в ярости"
+      },
+      {
+        "feature": "aspect-of-the-beast",
+        "match": "АСПЕКТ ЗВЕРЯ",
+        "choices": [
+          {
+            "id": "aspect",
+            "label": "Аспект зверя",
+            "kind": "option",
+            "count": 1,
+            "options": ["bear", "eagle", "elk", "tiger", "wolf"],
+            "optionGrants": {
+              "bear": {
+                "label": "Медведь",
+                "grants": [
+                  {
+                    "target": "carry.size_steps",
+                    "operation": "add",
+                    "value": 1
+                  }
+                ],
+                "choices": []
+              },
+              "eagle": {
+                "label": "Орёл",
+                "grants": [],
+                "choices": []
+              },
+              "elk": {
+                "label": "Лось",
+                "grants": [],
+                "choices": []
+              },
+              "tiger": {
+                "label": "Тигр",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "skills",
+                    "label": "Навыки тигра",
+                    "kind": "skill",
+                    "count": 2,
+                    "options": [
+                      "skill:acrobatics",
+                      "skill:athletics",
+                      "skill:stealth",
+                      "skill:survival"
+                    ]
+                  }
+                ]
+              },
+              "wolf": {
+                "label": "Волк",
+                "grants": [],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Ситуативно: орёл — зрение вдаль, лось — скорость путешествия, волк — выслеживание"
+      },
+      {
+        "feature": "spirit-walker",
+        "match": "ГУЛЯЮЩИЙ С ДУХАМИ",
+        "textReason": "Ситуативно: ритуал «Общение с природой»"
+      },
+      {
+        "feature": "totemic-attunement",
+        "match": "ГАРМОНИЯ ТОТЕМА",
+        "textReason": "Действие в бою: эффект тотема в ярости"
+      }
+    ],
+    "subclass:barbarian-wild-magic": [
+      {
+        "feature": "magic-awareness",
+        "match": "Магическая осведомлённость",
+        "textReason": "Действие: чувство магии рядом"
+      },
+      {
+        "feature": "wild-surge",
+        "match": "Всплеск дикости",
+        "textReason": "Действие в бою: случайный эффект при ярости"
+      },
+      {
+        "feature": "bolstering-magic",
+        "match": "Поддерживающая магия",
+        "textReason": "Действие: бонус к броскам или ячейка союзнику"
+      },
+      {
+        "feature": "unstable-backlash",
+        "match": "Нестабильная отдача",
+        "textReason": "Действие в бою: реакция — новый всплеск"
+      },
+      {
+        "feature": "controlled-surge",
+        "match": "Контролируемый всплеск",
+        "textReason": "Действие в бою: выбор из двух всплесков"
+      }
+    ],
+    "subclass:barbarian-zealot": [
+      {
+        "feature": "divine-fury",
+        "match": "БОЖЕСТВЕННЫЙ ГНЕВ",
+        "textReason": "Действие в бою: дополнительный урон в ярости"
+      },
+      {
+        "feature": "warrior-of-the-gods",
+        "match": "ВОИН БОГОВ",
+        "textReason": "Повествовательное: воскрешение без материальных компонентов"
+      },
+      {
+        "feature": "fanatical-focus",
+        "match": "КОНЦЕНТРАЦИЯ ФАНАТИКА",
+        "textReason": "Действие в бою: переброс спасброска в ярости"
+      },
+      {
+        "feature": "zealous-presence",
+        "match": "ФАНАТИЧНОЕ ПРИСУТСТВИЕ",
+        "textReason": "Действие в бою: преимущество союзникам"
+      },
+      {
+        "feature": "rage-beyond-death",
+        "match": "ЯРОСТЬ ПРЕВЫШЕ СМЕРТИ",
+        "textReason": "Действие в бою: не падает при 0 хитов в ярости"
+      }
     ]
   }
 }

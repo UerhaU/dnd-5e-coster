@@ -142,6 +142,157 @@
         "textReason": "Отдых: восстановление ячеек договора"
       }
     ],
+    "subclass:warlock-archfey": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "РАСШИРЕННЫЙ СПИСОК ЗАКЛИНАНИЙ",
+        "textReason": "Список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "fey-presence",
+        "match": "Фейское присутствие",
+        "textReason": "Действие в бою: очарование или испуг вокруг"
+      },
+      {
+        "feature": "misty-escape",
+        "match": "ТУМАННОЕ ИСЧЕЗНОВЕНИЕ",
+        "textReason": "Действие в бою: реакция — невидимость и телепорт"
+      },
+      {
+        "feature": "beguiling-defenses",
+        "match": "ЧАРУЮЩАЯ ЗАЩИТА",
+        "grants": [
+          {
+            "target": "condition_immunity.charmed",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Действие в бою: реакция — ответное очарование"
+      },
+      {
+        "feature": "dark-delirium",
+        "match": "ТЁМНОЕ ИССТУПЛЕНИЕ",
+        "textReason": "Действие в бою: очарование или испуг иллюзией"
+      }
+    ],
+    "subclass:warlock-celestial": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "РАСШИРЕННЫЙ СПИСОК ЗАКЛИНАНИЙ",
+        "textReason": "Список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "bonus-cantrips",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ ЗАГОВОРЫ",
+        "grants": [
+          {
+            "target": "spell.spell-light",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:warlock",
+              "mode": "granted"
+            }
+          },
+          {
+            "target": "spell.spell-sacred-flame",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:warlock",
+              "mode": "granted"
+            }
+          }
+        ]
+      },
+      {
+        "feature": "healing-light",
+        "match": "ЛЕЧАЩИЙ СВЕТ",
+        "textReason": "Действие в бою: лечение костями к6"
+      },
+      {
+        "feature": "radiant-soul",
+        "match": "СИЯЮЩАЯ ДУША",
+        "grants": [
+          {
+            "target": "resistance.radiant",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: модификатор Харизмы к урону излучением или огнём"
+      },
+      {
+        "feature": "celestial-resilience",
+        "match": "НЕБЕСНОЕ СОПРОТИВЛЕНИЕ",
+        "textReason": "Отдых: временные хиты после отдыха"
+      },
+      {
+        "feature": "searing-vengeance",
+        "match": "ЖГУЧЕЕ ВОЗМЕЗДИЕ",
+        "textReason": "Действие в бою: встать при спасброске от смерти"
+      }
+    ],
+    "subclass:warlock-fathomless": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "Расширенный список заклинаний",
+        "textReason": "Список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "tentacle-of-the-deeps",
+        "match": "Щупальце из глубин",
+        "textReason": "Действие в бою: щупальце бонусным действием"
+      },
+      {
+        "feature": "gift-of-the-sea",
+        "match": "Дар моря",
+        "grants": [
+          {
+            "target": "speed.swim",
+            "operation": "setBase",
+            "value": 40
+          }
+        ],
+        "textReason": "Ситуативно: дыхание под водой"
+      },
+      {
+        "feature": "oceanic-soul",
+        "match": "Океаническая душа",
+        "grants": [
+          {
+            "target": "resistance.cold",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: понимание под водой"
+      },
+      {
+        "feature": "guardian-coil",
+        "match": "Защитный изгиб",
+        "textReason": "Действие в бою: реакция — уменьшение урона"
+      },
+      {
+        "feature": "grasping-tentacles",
+        "match": "Опутывающие щупальца",
+        "grants": [
+          {
+            "target": "spell.spell-evards-black-tentacles",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:warlock",
+              "mode": "alwaysPrepared"
+            }
+          }
+        ],
+        "textReason": "Раз в отдых без ячейки; концентрация не сбивается уроном"
+      },
+      {
+        "feature": "fathomless-plunge",
+        "match": "Бездонное погружение",
+        "textReason": "Действие в бою: телепорт через воду"
+      }
+    ],
     "subclass:warlock-fiend": [
       {
         "feature": "expanded-spell-list",
@@ -152,6 +303,261 @@
         "feature": "dark-ones-blessing",
         "match": "БЛАГОСЛОВЕНИЕ ТЕМНЕЙШЕГО",
         "textReason": "Действие в бою: временные хиты при убийстве"
+      },
+      {
+        "feature": "dark-ones-own-luck",
+        "match": "УДАЧА ТЕМНЕЙШЕГО",
+        "textReason": "Действие в бою: +к10 к проверке или спасброску"
+      },
+      {
+        "feature": "fiendish-resilience",
+        "match": "УСТОЙЧИВОСТЬ ИСЧАДИЯ",
+        "textReason": "Отдых: сопротивление урону на выбор после отдыха"
+      },
+      {
+        "feature": "hurl-through-hell",
+        "match": "БРОСОК СКВОЗЬ АД",
+        "textReason": "Действие в бою: бросок цели в ад"
+      }
+    ],
+    "subclass:warlock-genie": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "Расширенный список заклинаний",
+        "choices": [
+          {
+            "id": "kind",
+            "label": "Вид гения",
+            "kind": "option",
+            "count": 1,
+            "options": ["dao", "djinni", "efreeti", "marid"],
+            "optionGrants": {
+              "dao": {
+                "label": "Дао",
+                "grants": [
+                  {
+                    "target": "resistance.bludgeoning",
+                    "operation": "grant",
+                    "value": true,
+                    "unlockLevel": 6
+                  }
+                ],
+                "choices": []
+              },
+              "djinni": {
+                "label": "Джинн",
+                "grants": [
+                  {
+                    "target": "resistance.thunder",
+                    "operation": "grant",
+                    "value": true,
+                    "unlockLevel": 6
+                  }
+                ],
+                "choices": []
+              },
+              "efreeti": {
+                "label": "Ифрит",
+                "grants": [
+                  {
+                    "target": "resistance.fire",
+                    "operation": "grant",
+                    "value": true,
+                    "unlockLevel": 6
+                  }
+                ],
+                "choices": []
+              },
+              "marid": {
+                "label": "Марид",
+                "grants": [
+                  {
+                    "target": "resistance.cold",
+                    "operation": "grant",
+                    "value": true,
+                    "unlockLevel": 6
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Вид гения задаёт сопротивление «Стихийного дара» (с 6-го уровня); список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "genies-vessel",
+        "match": "Сосуд гения",
+        "textReason": "Действие: сосуд: укрытие и дополнительный урон"
+      },
+      {
+        "feature": "elemental-gift",
+        "match": "Стихийный дар",
+        "textReason": "Сопротивление — по виду гения из «Расширенного списка»; полёт бонусным действием — в бою"
+      },
+      {
+        "feature": "sanctuary-vessel",
+        "match": "Спасительный сосуд",
+        "textReason": "Действие: союзники в сосуде, отдых"
+      },
+      {
+        "feature": "limited-wish",
+        "match": "Ограниченное желание",
+        "textReason": "Действие: заклинание до 6-го уровня раз в несколько отдыхов"
+      }
+    ],
+    "subclass:warlock-great-old-one": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "РАСШИРЕННЫЙ СПИСОК ЗАКЛИНАНИЙ",
+        "textReason": "Список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "awakened-mind",
+        "match": "ПРОБУЖДЁННЫЙ РАЗУМ",
+        "textReason": "Действие: телепатия"
+      },
+      {
+        "feature": "entropic-ward",
+        "match": "ЭНТРОПИЧЕСКАЯ ОПЕКА",
+        "textReason": "Действие в бою: реакция — помеха атакующему"
+      },
+      {
+        "feature": "thought-shield",
+        "match": "МЕНТАЛЬНЫЙ ЩИТ",
+        "grants": [
+          {
+            "target": "resistance.psychic",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: мысли не читаются; психический урон отражается"
+      },
+      {
+        "feature": "create-thrall",
+        "match": "СОЗДАТЬ РАБА",
+        "textReason": "Действие: очарование гуманоида"
+      }
+    ],
+    "subclass:warlock-hexblade": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "РАСШИРЕННЫЙ СПИСОК ЗАКЛИНАНИЙ",
+        "textReason": "Список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "hexblades-curse",
+        "match": "ПРОКЛЯТИЕ ВЕДЬМОВСКОГО КЛИНКА",
+        "textReason": "Действие в бою: проклятие цели"
+      },
+      {
+        "feature": "hex-warrior",
+        "match": "ПРОКЛЯТЫЙ ВОИТЕЛЬ",
+        "grants": [
+          {
+            "target": "armor.medium",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "armor.shield",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "weapon.martial",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "textReason": "Ситуативно: атака выбранным оружием Харизмой — выбор этапа 4.2"
+      },
+      {
+        "feature": "accursed-specter",
+        "match": "ПРОКЛЯТЫЙ СПЕКТР",
+        "textReason": "Действие в бою: спектр из убитого"
+      },
+      {
+        "feature": "armor-of-hexes",
+        "match": "ПРОКЛЯТЫЙ ДОСПЕХ",
+        "textReason": "Действие в бою: реакция — промах по проклятому"
+      },
+      {
+        "feature": "master-of-hexes",
+        "match": "МАСТЕР ПРОКЛЯТИЙ",
+        "textReason": "Действие в бою: перенос проклятия"
+      }
+    ],
+    "subclass:warlock-undead": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "Расширенный список заклинаний",
+        "textReason": "Список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "form-of-dread",
+        "match": "Ужасающий облик",
+        "textReason": "Действие в бою: облик ужаса: временные хиты, иммунитет к испугу, испуг при попадании"
+      },
+      {
+        "feature": "grave-touched",
+        "match": "Затронутый могилой",
+        "textReason": "Действие в бою: некротический урон, доп. кость"
+      },
+      {
+        "feature": "necrotic-husk",
+        "match": "Омертвевшая оболочка",
+        "grants": [
+          {
+            "target": "resistance.necrotic",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Действие в бою: взрыв при 0 хитов"
+      },
+      {
+        "feature": "spirit-projection",
+        "match": "Духовная проекция",
+        "textReason": "Действие в бою: проекция духа"
+      }
+    ],
+    "subclass:warlock-undying": [
+      {
+        "feature": "expanded-spell-list",
+        "match": "РАСШИРЕННЫЙ СПИСОК ЗАКЛИНАНИЙ",
+        "textReason": "Список — в subclass-rules (spellLists), движок добавляет его к выбору"
+      },
+      {
+        "feature": "among-the-dead",
+        "match": "СРЕДИ МЁРТВЫХ",
+        "grants": [
+          {
+            "target": "spell.spell-spare-the-dying",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:warlock",
+              "mode": "granted"
+            }
+          }
+        ],
+        "textReason": "Ситуативно: нежить неохотно атакует; преимущество против болезней"
+      },
+      {
+        "feature": "defy-death",
+        "match": "ОТРИНУВ СМЕРТЬ",
+        "textReason": "Действие в бою: лечение при спасброске от смерти"
+      },
+      {
+        "feature": "undying-nature",
+        "match": "БЕССМЕРТНАЯ ПРИРОДА",
+        "textReason": "Повествовательное: без воздуха, еды, воды и сна; медленное старение"
+      },
+      {
+        "feature": "indestructible-life",
+        "match": "НЕРУШИМАЯ ЖИЗНЬ",
+        "textReason": "Действие в бою: лечение бонусным действием"
       }
     ]
   }

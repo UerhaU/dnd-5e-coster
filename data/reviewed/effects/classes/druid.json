@@ -84,6 +84,927 @@
         "feature": "archdruid",
         "textReason": "Действие в бою: неограниченный дикий облик"
       }
+    ],
+    "subclass:druid-dreams": [
+      {
+        "feature": "balm-of-the-summer-court",
+        "match": "УТЕШЕНИЕ ЛЕТНЕГО ДВОРА",
+        "textReason": "Действие в бою: лечение и временные хиты костями фей"
+      },
+      {
+        "feature": "hearth-of-moonlight-and-shadow",
+        "match": "ОЧАГ ЛУННОГО СВЕТА И ТЕНИ",
+        "textReason": "Отдых: защищённый лагерь"
+      },
+      {
+        "feature": "hidden-paths",
+        "match": "СКРЫТЫЕ ПУТИ",
+        "textReason": "Действие в бою: телепорт бонусным действием"
+      },
+      {
+        "feature": "walker-in-dreams",
+        "match": "СТРАННИК ВО СНАХ",
+        "textReason": "Действие: заклинание без ячейки после отдыха"
+      }
+    ],
+    "subclass:druid-land": [
+      {
+        "feature": "bonus-cantrip",
+        "match": "ДОПОЛНИТЕЛЬНЫЙ ЗАГОВОР",
+        "choices": [
+          {
+            "id": "cantrip",
+            "label": "Дополнительный заговор друида",
+            "kind": "spell",
+            "count": 1,
+            "options": ["spells:class:druid:0"],
+            "spell": {
+              "sourceKey": "class:druid",
+              "mode": "granted",
+              "levels": [0],
+              "classLists": []
+            }
+          }
+        ]
+      },
+      {
+        "feature": "natural-recovery",
+        "match": "ЕСТЕСТВЕННОЕ ВОССТАНОВЛЕНИЕ",
+        "textReason": "Отдых: восстановление ячеек на коротком отдыхе"
+      },
+      {
+        "feature": "circle-spells",
+        "match": "ЗАКЛИНАНИЯ КРУГА",
+        "choices": [
+          {
+            "id": "spell-list",
+            "label": "Местность круга",
+            "kind": "option",
+            "count": 1,
+            "options": ["0", "1", "2", "3", "4", "5", "6", "7"],
+            "optionGrants": {
+              "0": {
+                "label": "Болото",
+                "grants": [
+                  {
+                    "target": "spell.spell-melfs-acid-arrow",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-darkness",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-stinking-cloud",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-water-walk",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-locate-creature",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-freedom-of-movement",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-scrying",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  },
+                  {
+                    "target": "spell.spell-insect-plague",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  }
+                ],
+                "choices": []
+              },
+              "1": {
+                "label": "Гора",
+                "grants": [
+                  {
+                    "target": "spell.spell-spider-climb",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-spike-growth",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-lightning-bolt",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-meld-into-stone",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-stone-shape",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-stoneskin",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-wall-of-stone",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  },
+                  {
+                    "target": "spell.spell-passwall",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  }
+                ],
+                "choices": []
+              },
+              "2": {
+                "label": "Лес",
+                "grants": [
+                  {
+                    "target": "spell.spell-barkskin",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-spider-climb",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-call-lightning",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-plant-growth",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-divination",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-freedom-of-movement",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-tree-stride",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  },
+                  {
+                    "target": "spell.spell-commune-with-nature",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  }
+                ],
+                "choices": []
+              },
+              "3": {
+                "label": "Луг",
+                "grants": [
+                  {
+                    "target": "spell.spell-pass-without-trace",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-invisibility",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-daylight",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-haste",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-divination",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-freedom-of-movement",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-dream",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  },
+                  {
+                    "target": "spell.spell-insect-plague",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  }
+                ],
+                "choices": []
+              },
+              "4": {
+                "label": "Побережье",
+                "grants": [
+                  {
+                    "target": "spell.spell-mirror-image",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-misty-step",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-water-breathing",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-water-walk",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-control-water",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-freedom-of-movement",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-scrying",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  },
+                  {
+                    "target": "spell.spell-conjure-elemental",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  }
+                ],
+                "choices": []
+              },
+              "5": {
+                "label": "Подземье",
+                "grants": [
+                  {
+                    "target": "spell.spell-spider-climb",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-web",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-gaseous-form",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-stinking-cloud",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-greater-invisibility",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-stone-shape",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-insect-plague",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  },
+                  {
+                    "target": "spell.spell-cloudkill",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  }
+                ],
+                "choices": []
+              },
+              "6": {
+                "label": "Пустыня",
+                "grants": [
+                  {
+                    "target": "spell.spell-blur",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-silence",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-protection-from-energy",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-create-food-and-water",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-hallucinatory-terrain",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-blight",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-wall-of-stone",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  },
+                  {
+                    "target": "spell.spell-insect-plague",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  }
+                ],
+                "choices": []
+              },
+              "7": {
+                "label": "Тундра",
+                "grants": [
+                  {
+                    "target": "spell.spell-hold-person",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-spike-growth",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 3
+                  },
+                  {
+                    "target": "spell.spell-slow",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-sleet-storm",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 5
+                  },
+                  {
+                    "target": "spell.spell-ice-storm",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-freedom-of-movement",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 7
+                  },
+                  {
+                    "target": "spell.spell-cone-of-cold",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  },
+                  {
+                    "target": "spell.spell-commune-with-nature",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "class:druid",
+                      "mode": "alwaysPrepared"
+                    },
+                    "unlockLevel": 9
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Местность выбирается на 2-м уровне; заклинания — с 3-го, 5-го, 7-го, 9-го уровня класса"
+      },
+      {
+        "feature": "lands-stride",
+        "match": "ТРОПАМИ ЗЕМЛИ",
+        "textReason": "Ситуативно: труднопроходимая местность и растения не мешают"
+      },
+      {
+        "feature": "natures-ward",
+        "match": "ПОКРОВИТЕЛЬСТВО ПРИРОДЫ",
+        "grants": [
+          {
+            "target": "immunity.poison",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "condition_immunity.poisoned",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: болезни; элементали и феи не очаровывают и не пугают"
+      },
+      {
+        "feature": "natures-sanctuary",
+        "match": "ПРИРОДНАЯ БЛАГОДАТЬ",
+        "textReason": "Действие в бою: звери и растения не атакуют без спасброска"
+      }
+    ],
+    "subclass:druid-moon": [
+      {
+        "feature": "combat-wild-shape",
+        "match": "БОЕВОЙ ДИКИЙ ОБЛИК",
+        "textReason": "Действие в бою: дикий облик бонусным действием, лечение ячейками"
+      },
+      {
+        "feature": "circle-forms",
+        "match": "ОБЛИКИ КРУГА",
+        "textReason": "Облики зверей с большим показателем опасности — превращение (этап 4.2)"
+      },
+      {
+        "feature": "primal-strike",
+        "match": "ПРИРОДНЫЙ УДАР",
+        "textReason": "Ситуативно: атаки в облике зверя магические"
+      },
+      {
+        "feature": "elemental-wild-shape",
+        "match": "СТИХИЙНЫЙ ДИКИЙ ОБЛИК",
+        "textReason": "Действие в бою: облик элементаля за два использования"
+      },
+      {
+        "feature": "thousand-forms",
+        "match": "ТЫСЯЧА ЛИЦ",
+        "grants": [
+          {
+            "target": "spell.spell-alter-self",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:druid",
+              "mode": "atWill"
+            }
+          }
+        ]
+      }
+    ],
+    "subclass:druid-shepherd": [
+      {
+        "feature": "speech-of-the-woods",
+        "match": "РЕЧЬ ЛЕСОВ",
+        "grants": [
+          {
+            "target": "language.sylvan",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: звери понимают вас"
+      },
+      {
+        "feature": "spirit-totem",
+        "match": "ТОТЕМ ДУХОВ",
+        "textReason": "Действие в бою: аура духа"
+      },
+      {
+        "feature": "mighty-summoner",
+        "match": "МОГУЩЕСТВЕННЫЙ ПРИЗЫВАТЕЛЬ",
+        "textReason": "Ситуативно: призванные звери и феи крепче, их атаки магические"
+      },
+      {
+        "feature": "guardian-spirit",
+        "match": "ДУХ ЗАЩИТНИК",
+        "textReason": "Действие в бою: лечение призванных в ауре"
+      },
+      {
+        "feature": "faithful-summons",
+        "match": "ВЕРНЫЕ ПРИЗВАННЫЕ",
+        "textReason": "Действие в бою: призыв животных при 0 хитов"
+      }
+    ],
+    "subclass:druid-spores": [
+      {
+        "feature": "circle-spells",
+        "match": "Заклинания круга",
+        "grants": [
+          {
+            "target": "spell.spell-chill-touch",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:druid",
+              "mode": "granted"
+            }
+          }
+        ],
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "halo-of-spores",
+        "match": "Ореол спор",
+        "textReason": "Действие в бою: реакция — некротический урон"
+      },
+      {
+        "feature": "symbiotic-entity",
+        "match": "Симбиотическая сущность",
+        "textReason": "Действие в бою: временные хиты вместо дикого облика"
+      },
+      {
+        "feature": "fungal-infestation",
+        "match": "Грибковая инфекция",
+        "textReason": "Действие в бою: реакция — оживление зомби"
+      },
+      {
+        "feature": "spreading-spores",
+        "match": "Распространение спор",
+        "textReason": "Действие в бою: облако спор"
+      },
+      {
+        "feature": "fungal-body",
+        "match": "Грибное тело",
+        "grants": [
+          {
+            "target": "condition_immunity.blinded",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "condition_immunity.deafened",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "condition_immunity.frightened",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "condition_immunity.poisoned",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Ситуативно: критические попадания по вам — обычные"
+      }
+    ],
+    "subclass:druid-stars": [
+      {
+        "feature": "star-map",
+        "match": "Звёздная карта",
+        "grants": [
+          {
+            "target": "spell.spell-guidance",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:druid",
+              "mode": "granted"
+            }
+          },
+          {
+            "target": "spell.spell-guiding-bolt",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:druid",
+              "mode": "alwaysPrepared"
+            }
+          }
+        ],
+        "textReason": "Действие: «Направленный снаряд» без ячейки — число раз по бонусу мастерства"
+      },
+      {
+        "feature": "starry-form",
+        "match": "Звёздный облик",
+        "textReason": "Действие в бою: звёздный облик вместо дикого"
+      },
+      {
+        "feature": "cosmic-omen",
+        "match": "Космическое знамение",
+        "textReason": "Отдых: знамение после отдыха"
+      },
+      {
+        "feature": "twinkling-constellations",
+        "match": "Мерцающие созвездия",
+        "textReason": "Действие в бою: усиление созвездий, полёт «Дракона»"
+      },
+      {
+        "feature": "full-of-stars",
+        "match": "Состоящий из звёзд",
+        "textReason": "Действие в бою: сопротивление в звёздном облике"
+      }
+    ],
+    "subclass:druid-wildfire": [
+      {
+        "feature": "circle-spells",
+        "match": "Заклинания круга",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "summon-wildfire-spirit",
+        "match": "Призыв духа дикого огня",
+        "textReason": "Действие в бою: призыв духа"
+      },
+      {
+        "feature": "enhanced-bond",
+        "match": "Усиленная связь",
+        "textReason": "Ситуативно: +1к8 к урону огнём или лечению заклинания при духе"
+      },
+      {
+        "feature": "cauterizing-flames",
+        "match": "Прижигающее пламя",
+        "textReason": "Действие в бою: лечение или урон в месте смерти"
+      },
+      {
+        "feature": "blazing-revival",
+        "match": "Огненное возрождение",
+        "textReason": "Действие в бою: возвращение при 0 хитов"
+      }
     ]
   }
 }

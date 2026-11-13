@@ -318,6 +318,304 @@
         "feature": "foe-slayer",
         "textReason": "Действие в бою: модификатор Мудрости к атаке или урону раз в ход"
       }
+    ],
+    "subclass:ranger-beast-master": [
+      {
+        "feature": "rangers-companion",
+        "match": "СПУТНИК СЛЕДОПЫТА",
+        "textReason": "Действие в бою: спутник-зверь"
+      },
+      {
+        "feature": "exceptional-training",
+        "match": "ИСКЛЮЧИТЕЛЬНАЯ ДРЕССИРОВКА",
+        "textReason": "Действие в бою: команды зверю бонусным действием"
+      },
+      {
+        "feature": "bestial-fury",
+        "match": "ЗВЕРИНАЯ ЯРОСТЬ",
+        "textReason": "Действие в бою: две атаки зверя"
+      },
+      {
+        "feature": "share-spells",
+        "match": "ОБЩИЕ ЗАКЛИНАНИЯ",
+        "textReason": "Действие в бою: заклинание на себя действует и на зверя"
+      },
+      {
+        "feature": "primal-companion",
+        "match": "Первичный спутник",
+        "textReason": "Вариант TCE: первобытный зверь вместо спутника — выбор этапа 4.2"
+      }
+    ],
+    "subclass:ranger-drakewarden": [
+      {
+        "feature": "draconic-gift",
+        "match": "Драконий дар",
+        "grants": [
+          {
+            "target": "language.draconic",
+            "operation": "grant",
+            "value": true
+          },
+          {
+            "target": "spell.spell-thaumaturgy",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:ranger",
+              "mode": "granted"
+            }
+          }
+        ],
+        "textReason": "Если Драконий известен — другой язык (этап 4.2)"
+      },
+      {
+        "feature": "drake-companion",
+        "match": "Дрейк-компаньон",
+        "textReason": "Действие в бою: призванный дрейк"
+      },
+      {
+        "feature": "bond-of-fang-and-scale",
+        "match": "Единство клыков и чешуи",
+        "textReason": "Действие в бою: полёт дрейка; сопротивление по сущности дрейка"
+      },
+      {
+        "feature": "drakes-breath",
+        "match": "Дыхание дрейка",
+        "textReason": "Действие в бою: дыхание дрейка"
+      },
+      {
+        "feature": "perfected-bond",
+        "match": "Превосходная связь",
+        "textReason": "Действие в бою: реакция — сопротивление урону"
+      }
+    ],
+    "subclass:ranger-fey-wanderer": [
+      {
+        "feature": "dreadful-strikes",
+        "match": "Ужасающие удары",
+        "textReason": "Действие в бою: психический урон раз в ход"
+      },
+      {
+        "feature": "fey-wanderer-magic",
+        "match": "Магия странника фей",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "otherworldly-glamour",
+        "match": "Потустороннее очарование",
+        "choices": [
+          {
+            "id": "skill",
+            "label": "Навык странника фей",
+            "kind": "skill",
+            "count": 1,
+            "options": ["skill:deception", "skill:performance", "skill:persuasion"]
+          }
+        ],
+        "textReason": "Ситуативно: модификатор Мудрости к проверкам Харизмы"
+      },
+      {
+        "feature": "beguiling-twist",
+        "match": "Заманивающий трюк",
+        "textReason": "Действие в бою: реакция — очарование или испуг"
+      },
+      {
+        "feature": "fey-reinforcements",
+        "match": "Подкрепление фей",
+        "grants": [
+          {
+            "target": "spell.spell-summon-fey",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:ranger",
+              "mode": "alwaysPrepared"
+            }
+          }
+        ],
+        "textReason": "Без материальных компонентов; раз в отдых без ячейки"
+      },
+      {
+        "feature": "misty-wanderer",
+        "match": "Туманный странник",
+        "textReason": "Действие в бою: «Туманный шаг» без ячейки с союзником"
+      }
+    ],
+    "subclass:ranger-gloom-stalker": [
+      {
+        "feature": "gloom-stalker-magic",
+        "match": "МАГИЯ СУМРАЧНОГО ОХОТНИКА",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "dread-ambusher",
+        "match": "УГРОЗА ИЗ ЗАСАДЫ",
+        "grants": [
+          {
+            "target": "initiative",
+            "operation": "add",
+            "value": {
+              "ability": "wis"
+            }
+          }
+        ],
+        "textReason": "Действие в бою: первый ход: скорость +10 и лишняя атака"
+      },
+      {
+        "feature": "umbral-sight",
+        "match": "ТЕНЕВОЙ ВЗОР",
+        "grants": [
+          {
+            "target": "sense.darkvision",
+            "operation": "max",
+            "value": 60
+          }
+        ],
+        "textReason": "Ситуативно: при расовом тёмном зрении — +30 футов (пока не складывается, предварительно); невидимость для тёмного зрения"
+      },
+      {
+        "feature": "iron-mind",
+        "match": "ЖЕЛЕЗНЫЙ РАЗУМ",
+        "grants": [
+          {
+            "target": "save.wis",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "textReason": "Если спасбросок Мудрости уже есть — Инт или Хар (этап 4.2)"
+      },
+      {
+        "feature": "stalkers-flurry",
+        "match": "ОХОТНИЧЬЯ ЯРОСТЬ",
+        "textReason": "Действие в бою: атака после промаха"
+      },
+      {
+        "feature": "shadowy-dodge",
+        "match": "ТЕНЕВОЕ УКЛОНЕНИЕ",
+        "textReason": "Действие в бою: реакция — помеха атакующему"
+      }
+    ],
+    "subclass:ranger-horizon-walker": [
+      {
+        "feature": "horizon-walker-magic",
+        "match": "МАГИЯ СТРАННИКОВ ГОРИЗОНТА",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "detect-portal",
+        "match": "ОБНАРУЖИТЬ ПОРТАЛ",
+        "textReason": "Действие: чувство портала"
+      },
+      {
+        "feature": "planar-warrior",
+        "match": "ПЛАНАРНЫЙ ВОИН",
+        "textReason": "Действие в бою: урон силовым полем"
+      },
+      {
+        "feature": "ethereal-step",
+        "match": "ЭФИРНЫЙ ШАГ",
+        "textReason": "Действие в бою: Эфирный план бонусным действием"
+      },
+      {
+        "feature": "distant-strike",
+        "match": "ДАЛЁКИЙ УДАР",
+        "textReason": "Действие в бою: телепорт между атаками"
+      },
+      {
+        "feature": "spectral-defense",
+        "match": "СПЕКТРАЛЬНАЯ ЗАЩИТА",
+        "textReason": "Действие в бою: реакция — сопротивление урону"
+      }
+    ],
+    "subclass:ranger-hunter": [
+      {
+        "feature": "hunters-prey",
+        "match": "ДОБЫЧА ОХОТНИКА",
+        "textReason": "Действие в бою: приём охотника — выбор этапа 4.2"
+      },
+      {
+        "feature": "defensive-tactics",
+        "match": "ОБОРОНИТЕЛЬНАЯ ТАКТИКА",
+        "textReason": "Действие в бою: защитный приём — выбор этапа 4.2"
+      },
+      {
+        "feature": "multiattack",
+        "match": "МУЛЬТИАТАКА",
+        "textReason": "Действие в бою: многократная атака — выбор этапа 4.2"
+      },
+      {
+        "feature": "superior-hunters-defense",
+        "match": "УЛУЧШЕННАЯ ЗАЩИТА ОХОТНИКА",
+        "textReason": "Действие в бою: защита — выбор этапа 4.2"
+      }
+    ],
+    "subclass:ranger-monster-slayer": [
+      {
+        "feature": "monster-slayer-magic",
+        "match": "МАГИЯ УБИЙЦЫ чудовищ",
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "hunters-sense",
+        "match": "ОХОТНИЧЬИ ЧУВСТВА",
+        "textReason": "Действие: узнать иммунитеты и сопротивления"
+      },
+      {
+        "feature": "slayers-prey",
+        "match": "ДОБЫЧА УБИЙЦЫ",
+        "textReason": "Действие в бою: к6 урона по цели"
+      },
+      {
+        "feature": "supernatural-defense",
+        "match": "СВЕРХЪЕСТЕСТВЕННАЯ ЗАЩИТА",
+        "textReason": "Действие в бою: к6 к спасброскам против цели"
+      },
+      {
+        "feature": "magic-users-nemesis",
+        "match": "ВРАГ ЗАКЛИНАТЕЛЯ",
+        "textReason": "Действие в бою: реакция — срыв заклинания"
+      },
+      {
+        "feature": "slayers-counter",
+        "match": "КОНТРАТАКА УБИЙЦЫ",
+        "textReason": "Действие в бою: реакция — атака при спасброске"
+      }
+    ],
+    "subclass:ranger-swarmkeeper": [
+      {
+        "feature": "gathered-swarm",
+        "match": "Собранный рой",
+        "textReason": "Действие в бою: урон или перемещение роем"
+      },
+      {
+        "feature": "swarmkeeper-magic",
+        "match": "Магия хранителя роя",
+        "grants": [
+          {
+            "target": "spell.spell-mage-hand",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "class:ranger",
+              "mode": "granted"
+            }
+          }
+        ],
+        "textReason": "Список — в subclass-rules (spellLists): всегда подготовлены, выдаёт движок"
+      },
+      {
+        "feature": "writhing-tide",
+        "match": "Извивающаяся волна",
+        "textReason": "Действие в бою: полёт роем бонусным действием"
+      },
+      {
+        "feature": "mighty-swarm",
+        "match": "Могущественный рой",
+        "textReason": "Действие в бою: усиленный рой"
+      },
+      {
+        "feature": "swarming-dispersal",
+        "match": "Растворение в рое",
+        "textReason": "Действие в бою: реакция — сопротивление и телепорт"
+      }
     ]
   }
 }

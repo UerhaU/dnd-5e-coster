@@ -196,6 +196,636 @@
         "feature": "indomitable",
         "textReason": "Действие в бою: переброс спасброска"
       }
+    ],
+    "subclass:fighter-arcane-archer": [
+      {
+        "feature": "arcane-archer-lore",
+        "match": "ЗНАНИЯ МИСТИЧЕСКОГО ЛУЧНИКА",
+        "choices": [
+          {
+            "id": "skill",
+            "label": "Навык мистического лучника",
+            "kind": "skill",
+            "count": 1,
+            "options": ["skill:arcana", "skill:nature"]
+          },
+          {
+            "id": "cantrip",
+            "label": "Заговор",
+            "kind": "option",
+            "count": 1,
+            "options": ["prestidigitation", "druidcraft"],
+            "optionGrants": {
+              "prestidigitation": {
+                "label": "Фокусы",
+                "grants": [
+                  {
+                    "target": "spell.spell-prestidigitation",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "subclass:fighter-arcane-archer",
+                      "mode": "atWill",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": []
+              },
+              "druidcraft": {
+                "label": "Искусство друидов",
+                "grants": [
+                  {
+                    "target": "spell.spell-druidcraft",
+                    "operation": "grant",
+                    "value": {
+                      "sourceKey": "subclass:fighter-arcane-archer",
+                      "mode": "atWill",
+                      "ability": "int"
+                    }
+                  }
+                ],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Заклинательная характеристика заговора — Интеллект (предварительно, как у магических выстрелов)"
+      },
+      {
+        "feature": "arcane-shot",
+        "match": "МАГИЧЕСКИЙ ВЫСТРЕЛ",
+        "textReason": "Действие в бою: магические выстрелы — выбор вариантов этап 4.2"
+      },
+      {
+        "feature": "magic-arrow",
+        "match": "ЗАЧАРОВАННАЯ СТРЕЛА",
+        "textReason": "Ситуативно: немагические стрелы становятся магическими"
+      },
+      {
+        "feature": "curving-shot",
+        "match": "СТРАНСТВУЮЩАЯ СТРЕЛА",
+        "textReason": "Действие в бою: перенаправление промаха"
+      },
+      {
+        "feature": "ever-ready-shot",
+        "match": "ВЫСТРЕЛ ВСЕГДА НАГОТОВЕ",
+        "textReason": "Действие в бою: магический выстрел восстанавливается при инициативе"
+      }
+    ],
+    "subclass:fighter-banneret": [
+      {
+        "feature": "rallying-cry",
+        "match": "СПЛОЧАЮЩИЙ КРИК",
+        "textReason": "Действие в бою: временные хиты союзникам при Втором дыхании"
+      },
+      {
+        "feature": "royal-envoy",
+        "match": "ПОСЛАННИК КОРОНЫ",
+        "grants": [
+          {
+            "target": "skill.persuasion",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "skill.persuasion",
+            "operation": "expertise",
+            "value": 2
+          }
+        ],
+        "textReason": "Если Убеждение уже есть — замена повтора из списка особенности (этап 4.2)"
+      },
+      {
+        "feature": "inspiring-surge",
+        "match": "ВДОХНОВЛЯЮЩИЙ ВСПЛЕСК",
+        "textReason": "Действие в бою: атака союзника при Всплеске действий"
+      },
+      {
+        "feature": "bulwark",
+        "match": "ОПЛОТ",
+        "textReason": "Действие в бою: Упорство делится с союзником"
+      }
+    ],
+    "subclass:fighter-battle-master": [
+      {
+        "feature": "combat-superiority",
+        "match": "БОЕВОЕ ПРЕВОСХОДСТВО",
+        "textReason": "Действие в бою: приёмы и кости превосходства — выбор приёмов этап 4.2"
+      },
+      {
+        "feature": "student-of-war",
+        "match": "УЧЕНИК ВОЙНЫ",
+        "choices": [
+          {
+            "id": "tool",
+            "label": "Инструменты ремесленника",
+            "kind": "tool",
+            "count": 1,
+            "options": ["group:artisans_tools"]
+          }
+        ]
+      },
+      {
+        "feature": "know-your-enemy",
+        "match": "ПОЗНАЙ СВОЕГО ВРАГА",
+        "textReason": "Действие: сравнение характеристик после наблюдения"
+      },
+      {
+        "feature": "improved-combat-superiority",
+        "match": "УЛУЧШЕННОЕ БОЕВОЕ ПРЕВОСХОДСТВО",
+        "textReason": "Действие в бою: кость превосходства к10, с 18-го — к12"
+      },
+      {
+        "feature": "relentless",
+        "match": "НЕОСЛАБЕВАЮЩИЙ",
+        "textReason": "Действие в бою: кость превосходства при инициативе"
+      }
+    ],
+    "subclass:fighter-cavalier": [
+      {
+        "feature": "bonus-proficiency",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ ВЛАДЕНИЯ",
+        "choices": [
+          {
+            "id": "proficiency",
+            "label": "Навык или язык",
+            "kind": "option",
+            "count": 1,
+            "options": ["skill", "language"],
+            "optionGrants": {
+              "skill": {
+                "label": "Навык",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "skill",
+                    "label": "Навык",
+                    "kind": "skill",
+                    "count": 1,
+                    "options": [
+                      "skill:animal-handling",
+                      "skill:history",
+                      "skill:insight",
+                      "skill:performance",
+                      "skill:persuasion"
+                    ]
+                  }
+                ]
+              },
+              "language": {
+                "label": "Язык",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "language",
+                    "label": "Язык",
+                    "kind": "language",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "feature": "unwavering-mark",
+        "match": "НЕПОКОЛЕБИМАЯ МЕТКА",
+        "textReason": "Действие в бою: метка и атака бонусным действием"
+      },
+      {
+        "feature": "born-to-the-saddle",
+        "match": "РОЖДЕННЫЙ В СЕДЛЕ",
+        "textReason": "Ситуативно: посадка в седло и падение с ездового"
+      },
+      {
+        "feature": "warding-maneuver",
+        "match": "ЗАЩИТНЫЙ МАНЕВР",
+        "textReason": "Действие в бою: реакция — бонус к КД союзника"
+      },
+      {
+        "feature": "hold-the-line",
+        "match": "ДЕРЖАТЬ СТРОЙ",
+        "textReason": "Действие в бою: провоцированная атака останавливает"
+      },
+      {
+        "feature": "ferocious-charger",
+        "match": "СВИРЕПЫЙ НАТИСК",
+        "textReason": "Действие в бою: сбивание с ног после разбега"
+      },
+      {
+        "feature": "vigilant-defender",
+        "match": "БДИТЕЛЬНЫЙ ЗАЩИТНИК",
+        "textReason": "Действие в бою: провоцированная атака каждый ход"
+      }
+    ],
+    "subclass:fighter-champion": [
+      {
+        "feature": "improved-critical",
+        "match": "УЛУЧШЕННЫЕ КРИТИЧЕСКИЕ ПОПАДАНИЯ",
+        "textReason": "Действие в бою: критическое попадание на 19–20"
+      },
+      {
+        "feature": "remarkable-athlete",
+        "match": "ВЫДАЮЩИЙСЯ АТЛЕТ",
+        "grants": [
+          {
+            "target": "check.str",
+            "operation": "proficiency",
+            "value": 0.5
+          },
+          {
+            "target": "check.dex",
+            "operation": "proficiency",
+            "value": 0.5
+          },
+          {
+            "target": "check.con",
+            "operation": "proficiency",
+            "value": 0.5
+          }
+        ],
+        "textReason": "Ситуативно: прыжок с разбега дальше на модификатор Силы; половина бонуса мастерства округляется вверх — движок пока вниз (предварительно)"
+      },
+      {
+        "feature": "additional-fighting-style",
+        "match": "ДОПОЛНИТЕЛЬНЫЙ БОЕВОЙ СТИЛЬ",
+        "choices": [
+          {
+            "id": "style",
+            "label": "Боевой стиль",
+            "kind": "option",
+            "count": 1,
+            "options": [
+              "archery",
+              "defense",
+              "dueling",
+              "great_weapon",
+              "protection",
+              "two_weapon",
+              "blind_fighting",
+              "interception",
+              "superior_technique",
+              "thrown_weapon",
+              "unarmed_fighting"
+            ],
+            "optionGrants": {
+              "archery": {
+                "label": "Стрельба",
+                "grants": [
+                  {
+                    "target": "attack.ranged_weapon",
+                    "operation": "add",
+                    "value": 2
+                  }
+                ],
+                "choices": []
+              },
+              "defense": {
+                "label": "Оборона",
+                "grants": [
+                  {
+                    "target": "ac.bonus",
+                    "operation": "add",
+                    "value": 1,
+                    "conditions": [
+                      {
+                        "kind": "armor",
+                        "state": "any"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "dueling": {
+                "label": "Дуэлянт",
+                "grants": [
+                  {
+                    "target": "damage.melee_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "оружие в одной руке, в другой нет оружия"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "great_weapon": {
+                "label": "Сражение большим оружием",
+                "grants": [],
+                "choices": []
+              },
+              "protection": {
+                "label": "Защита",
+                "grants": [],
+                "choices": []
+              },
+              "two_weapon": {
+                "label": "Сражение двумя оружиями",
+                "grants": [],
+                "choices": []
+              },
+              "blind_fighting": {
+                "label": "Слепой бой",
+                "grants": [
+                  {
+                    "target": "sense.blindsight",
+                    "operation": "max",
+                    "value": 10
+                  }
+                ],
+                "choices": []
+              },
+              "interception": {
+                "label": "Перехват",
+                "grants": [],
+                "choices": []
+              },
+              "superior_technique": {
+                "label": "Превосходящая техника",
+                "grants": [],
+                "choices": []
+              },
+              "thrown_weapon": {
+                "label": "Бой метательным оружием",
+                "grants": [
+                  {
+                    "target": "damage.ranged_weapon",
+                    "operation": "add",
+                    "value": 2,
+                    "conditions": [
+                      {
+                        "kind": "text",
+                        "text": "атака метательным оружием"
+                      }
+                    ]
+                  }
+                ],
+                "choices": []
+              },
+              "unarmed_fighting": {
+                "label": "Безоружный бой",
+                "grants": [],
+                "choices": []
+              }
+            }
+          }
+        ],
+        "textReason": "Действие в бою: «Сражение большим оружием», «Защита», «Сражение двумя оружиями», «Перехват», «Превосходящая техника», «Безоружный бой» — правила атаки и реакции"
+      },
+      {
+        "feature": "superior-critical",
+        "match": "ПРЕВОСХОДНЫЕ КРИТИЧЕСКИЕ ПОПАДАНИЯ",
+        "textReason": "Действие в бою: критическое попадание на 18–20"
+      },
+      {
+        "feature": "survivor",
+        "match": "УЦЕЛЕВШИЙ",
+        "textReason": "Действие в бою: лечение в начале хода при половине хитов"
+      }
+    ],
+    "subclass:fighter-echo-knight": [
+      {
+        "feature": "manifest-echo",
+        "match": "МАНИФЕСТ ЭХа",
+        "textReason": "Действие в бою: эхо и атаки с его места"
+      },
+      {
+        "feature": "unleash-incarnation",
+        "match": "РАСКРЫТЬ ПОТЕНЦИАЛ",
+        "textReason": "Действие в бою: дополнительная атака эхом"
+      },
+      {
+        "feature": "echo-avatar",
+        "match": "АВАТАР эха",
+        "textReason": "Действие: видеть и слышать через эхо"
+      },
+      {
+        "feature": "shadow-martyr",
+        "match": "ЭХО-МУЧЕНИК",
+        "textReason": "Действие в бою: эхо принимает атаку"
+      },
+      {
+        "feature": "reclaim-potential",
+        "match": "ПОГЛОТИТЬ ПОТЕНЦИАЛ",
+        "textReason": "Действие в бою: временные хиты при разрушении эха"
+      },
+      {
+        "feature": "legion-of-one",
+        "match": "ЛЕГИОН еДиНОГО",
+        "textReason": "Действие в бою: два эха"
+      }
+    ],
+    "subclass:fighter-eldritch-knight": [
+      {
+        "feature": "spellcasting",
+        "match": "ИСПОЛЬЗОВАНИЕ ЗАКЛИНАНИЙ",
+        "textReason": "Заклинательство подкласса — из subclass-rules (spellcasting, spellTable), считает движок; ограничение школ — выбор этапа 4.2"
+      },
+      {
+        "feature": "weapon-bond",
+        "match": "СВЯЗЬ С ОРУЖИЕМ",
+        "textReason": "Действие: связь с оружием, призыв в руку"
+      },
+      {
+        "feature": "war-magic",
+        "match": "БОЕВАЯ МАГИЯ",
+        "textReason": "Действие в бою: атака бонусным действием после заговора"
+      },
+      {
+        "feature": "eldritch-strike",
+        "match": "МИСТИЧЕСКИЙ УДАР",
+        "textReason": "Действие в бою: помеха спасброску после попадания"
+      },
+      {
+        "feature": "arcane-charge",
+        "match": "ВОЛШЕБНЫЙ РЫВОК",
+        "textReason": "Действие в бою: телепорт при Всплеске действий"
+      },
+      {
+        "feature": "improved-war-magic",
+        "match": "УЛУЧШЕННАЯ БОЕВАЯ МАГИЯ",
+        "textReason": "Действие в бою: атака бонусным действием после заклинания"
+      }
+    ],
+    "subclass:fighter-psi-warrior": [
+      {
+        "feature": "psionic-power",
+        "match": "Псионическая сила",
+        "textReason": "Действие в бою: кости псионической энергии: защита, удар, движение"
+      },
+      {
+        "feature": "telekinetic-adept",
+        "match": "Адепт-телекинетик",
+        "textReason": "Действие в бою: рывок и толчок"
+      },
+      {
+        "feature": "guarded-mind",
+        "match": "Защищённый разум",
+        "grants": [
+          {
+            "target": "resistance.psychic",
+            "operation": "grant",
+            "value": true
+          }
+        ],
+        "textReason": "Действие в бою: снятие очарования и испуга за кость"
+      },
+      {
+        "feature": "bulwark-of-force",
+        "match": "Оплот силы",
+        "textReason": "Действие в бою: укрытие союзникам"
+      },
+      {
+        "feature": "telekinetic-master",
+        "match": "Мастер телекинеза",
+        "grants": [
+          {
+            "target": "spell.spell-telekinesis",
+            "operation": "grant",
+            "value": {
+              "sourceKey": "subclass:fighter-psi-warrior",
+              "mode": "oncePerRest",
+              "ability": "int"
+            }
+          }
+        ],
+        "textReason": "Без ячейки раз в отдых или за кость; атака бонусным действием при концентрации"
+      }
+    ],
+    "subclass:fighter-rune-knight": [
+      {
+        "feature": "bonus-proficiencies",
+        "match": "Бонусные владения",
+        "grants": [
+          {
+            "target": "tool.item-smiths-tools",
+            "operation": "proficiency",
+            "value": 1
+          },
+          {
+            "target": "language.giant",
+            "operation": "grant",
+            "value": true
+          }
+        ]
+      },
+      {
+        "feature": "rune-carver",
+        "match": "Резчик рун",
+        "textReason": "Руны — выбор этапа 4.2; пассивные эффекты зависят от предмета с руной"
+      },
+      {
+        "feature": "giants-might",
+        "match": "Мощь великана",
+        "textReason": "Действие в бою: Большой размер, урон, преимущество на Силу"
+      },
+      {
+        "feature": "runic-shield",
+        "match": "Рунический щит",
+        "textReason": "Действие в бою: реакция — переброс атаки по союзнику"
+      },
+      {
+        "feature": "great-stature",
+        "match": "Великий рост",
+        "textReason": "Ситуативно: рост и больший урон «Мощи великана»"
+      },
+      {
+        "feature": "master-of-runes",
+        "match": "Мастер рун",
+        "textReason": "Действие в бою: каждую руну — дважды за отдых"
+      },
+      {
+        "feature": "runic-juggernaut",
+        "match": "Рунический джаггернаут",
+        "textReason": "Действие в бою: Огромный размер и досягаемость"
+      }
+    ],
+    "subclass:fighter-samurai": [
+      {
+        "feature": "bonus-proficiency",
+        "match": "ДОПОЛНИТЕЛЬНЫЕ ВЛАДЕНИЯ",
+        "choices": [
+          {
+            "id": "proficiency",
+            "label": "Навык или язык",
+            "kind": "option",
+            "count": 1,
+            "options": ["skill", "language"],
+            "optionGrants": {
+              "skill": {
+                "label": "Навык",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "skill",
+                    "label": "Навык",
+                    "kind": "skill",
+                    "count": 1,
+                    "options": [
+                      "skill:history",
+                      "skill:insight",
+                      "skill:performance",
+                      "skill:persuasion"
+                    ]
+                  }
+                ]
+              },
+              "language": {
+                "label": "Язык",
+                "grants": [],
+                "choices": [
+                  {
+                    "id": "language",
+                    "label": "Язык",
+                    "kind": "language",
+                    "count": 1,
+                    "options": null
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "feature": "fighting-spirit",
+        "match": "БОЕВОЙ ДУХ",
+        "textReason": "Действие в бою: преимущество и временные хиты"
+      },
+      {
+        "feature": "elegant-courtier",
+        "match": "ЭЛЕГАНТНЫЙ ПРИДВОРНЫЙ",
+        "grants": [
+          {
+            "target": "save.wis",
+            "operation": "proficiency",
+            "value": 1
+          }
+        ],
+        "textReason": "Ситуативно: модификатор Мудрости к Убеждению; если спасбросок Мудрости уже есть — Инт или Хар (этап 4.2)"
+      },
+      {
+        "feature": "tireless-spirit",
+        "match": "НЕУТОМИМАЯ ДУША",
+        "textReason": "Действие в бою: восстановление при инициативе"
+      },
+      {
+        "feature": "rapid-strike",
+        "match": "СТРЕМИТЕЛЬНЫЙ УДАР",
+        "textReason": "Действие в бою: лишняя атака вместо преимущества"
+      },
+      {
+        "feature": "strength-before-death",
+        "match": "СТОЙКОСТЬ ПЕРЕД СМЕРТЬЮ",
+        "textReason": "Действие в бою: ход при 0 хитов"
+      }
     ]
   }
 }
