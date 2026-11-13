@@ -5,7 +5,16 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/node_modules/', '**/out/', '**/dist/', '**/release/', 'storage/', 'book/'],
+    ignores: [
+      '**/node_modules/',
+      '**/out/',
+      '**/dist/',
+      '**/release/',
+      'storage/',
+      'book/',
+      'design/d1/',
+      'design/d1-revisions/',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
