@@ -59,7 +59,9 @@ export function computeCharacter(build: CharacterBuild, snapshot: CatalogSnapsho
   const out = new Collector();
   const enabled = build.sources ?? snapshot.officialSourceIds ?? null;
   const catalog = new CatalogAccess(snapshot, out, enabled ? new Set(enabled) : null);
-  const level = build.levels.length;
+  // Черновик без класса (конструктор, часть Г2) — тоже персонаж 1-го уровня: выдачи
+  // расы и предыстории 1-го уровня применяются, а `class_required` остаётся ошибкой.
+  const level = Math.max(1, build.levels.length);
 
   // 1. Источники: раса, предыстория, классы.
   const race = build.race ? catalog.resolve(build.race, 'race') : undefined;

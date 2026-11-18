@@ -13,8 +13,9 @@ import {
   characterListQuerySchema,
   characterPreviewBodySchema,
   characterWriteBodySchema,
-  type CharacterComputed,
   type CharacterListResponse,
+  type CharacterPreviewResponse,
+  type CreatorCatalogResponse,
   type CharacterResponse,
 } from '@koster/shared';
 import type { FastifyInstance } from 'fastify';
@@ -31,6 +32,8 @@ import {
   type CharacterDeps,
   type Computed,
 } from '../characters/service';
+import { choiceOptionsOf, creatorCatalogOf } from '../characters/options';
+import { catalogSnapshot } from '../characters/snapshot';
 
 // Маршруты персонажей (раздел 7, этап 4.1). Сервер считает лист тем же движком
 // (`@koster/rules`), что будет у конструктора; в user.db — только сборка (Р85).
@@ -144,13 +147,21 @@ export function registerCharacterRoutes(
     return { deleted: true as const };
   });
 
-  server.post('/api/characters/:id/preview', (request): CharacterComputed => {
+  server.post('/api/characters/:id/preview', (request): CharacterPreviewResponse => {
     const d = deps(options);
     const { id } = parseOr400(characterIdParamsSchema, request.params);
     const row = rowOr404(d, id);
     const body = parseOr400(characterPreviewBodySchema, request.body ?? undefined);
     const build = body?.build === undefined ? storedBuild(row) : parseBuild(body.build);
-    return computeBuild(d.catalog, build);
+    const computed = computeBuild(d.catalog, build);
+    // Варианты выборов — для конструктора (часть Г2): шаблоны движка раскрыты в списки.
+    const choiceOptions = choiceOptionsOf(computed.result.sheet, catalogSnapshot(d.catalog), build);
+    return { ...computed, choiceOptions };
+  });
+
+  server.get('/api/creator/catalog', (): CreatorCatalogResponse => {
+    const d = deps(options);
+    return creatorCatalogOf(catalogSnapshot(d.catalog));
   });
 
   server.post('/api/characters/:id/finalize', (request): CharacterResponse => {

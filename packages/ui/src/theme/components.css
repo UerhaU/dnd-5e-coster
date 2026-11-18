@@ -724,3 +724,137 @@
 .skeleton__line:nth-child(3n) {
   width: 85%;
 }
+
+/* ── Шаги мастера (конструктор, часть Г2) ─────────────── */
+.steps ol {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-bottom: var(--border-hairline);
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--color-ink-secondary);
+  font: inherit;
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.step:hover {
+  background: var(--color-cinnabar-soft);
+}
+
+.step__index {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: var(--border-hairline);
+  background: var(--color-paper-inset);
+  font-family: var(--font-numbers);
+  font-size: var(--font-size-micro);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.step.is-done .step__index {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.step.is-error .step__index {
+  border-color: var(--color-error);
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.step.is-active {
+  border-left-color: var(--color-cinnabar);
+  background: var(--color-cinnabar-soft);
+  color: var(--color-cinnabar);
+  font-weight: 700;
+}
+
+.step.is-active .step__index {
+  border-color: var(--color-cinnabar);
+  background: var(--color-cinnabar);
+  color: var(--color-on-accent);
+}
+
+.step[aria-disabled='true'] {
+  color: var(--color-disabled);
+}
+
+.step-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-caption);
+}
+
+.step-progress__bar {
+  display: block;
+  width: 90px;
+  height: 3px;
+  background: var(--color-border);
+}
+
+.step-progress__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-cinnabar);
+}
+
+/* Число с разбором в подсказке */
+.number-tip {
+  padding: 0 var(--space-1);
+  border: 0;
+  border-bottom: 1px dotted var(--color-border-strong);
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-numbers);
+  font-size: inherit;
+  font-weight: var(--font-number-weight);
+  font-variant-numeric: lining-nums tabular-nums;
+  cursor: help;
+}
+
+.breakdown-tip {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 200px;
+}
+
+.breakdown-tip__parts {
+  display: grid;
+  gap: 2px;
+}
+
+.breakdown-tip__parts > span {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.breakdown-tip b {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+kbd {
+  padding: 0 var(--space-1);
+  border: var(--border-strong);
+  background: var(--color-paper-raised);
+  font-family: var(--font-body);
+  font-size: var(--font-size-micro);
+}

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router';
 import { ApiProvider } from './api/api-context';
 import { About } from './screens/About';
+import { CharacterCreator } from './screens/CharacterCreator';
 import { CharacterList } from './screens/CharacterList';
 import { CharacterSheet } from './screens/CharacterSheet';
 import { ComponentGallery } from './screens/ComponentGallery';
@@ -48,6 +49,7 @@ const router = createHashRouter([
   },
   { path: '/characters', element: <CharacterList /> },
   { path: '/characters/:id', element: <CharacterSheet /> },
+  { path: '/characters/:id/edit', element: <CharacterCreator /> },
   { path: '/about', element: <About /> },
   { path: '/about/components', element: <ComponentGallery /> },
 ]);

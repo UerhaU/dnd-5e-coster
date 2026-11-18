@@ -1,0 +1,826 @@
+import {
+  POINT_BUY_COST,
+  type CatalogRef,
+  type CharacterBuild,
+  type CharacterSheet,
+  type Issue,
+} from '@koster/rules';
+import type { CharacterPreviewResponse, CreatorCatalogResponse } from '@koster/shared';
+import { useId, useState, type ReactNode } from 'react';
+import { Button } from '../components/Button';
+import { Badge, EmptyState } from '../components/Feedback';
+import { NumberStepper, Radio, SearchField, SelectField, TextField } from '../components/Fields';
+import { Icon } from '../components/Icon';
+import {
+  ABILITY_ORDER,
+  CASTING_KIND_TEXT,
+  LOCATION_TEXT,
+  abilityName,
+  nameOf,
+  signed,
+  sizeName,
+} from '../characters/sheet-format';
+import { answerOf, setAnswer, type SheetChoice } from './build-edit';
+import { ChoiceField } from './ChoiceField';
+import { ALIGNMENTS, STEPS, choiceStep, issueStep, type StepKey } from './steps';
+import { NumberTip } from './Summary';
+
+// Содержимое 13 шагов (макет 04-creator.html). Числа — только из ответа движка;
+// здесь — ввод игрока и показ листа.
+
+export interface StepContext {
+  build: CharacterBuild;
+  update: (change: (build: CharacterBuild) => CharacterBuild) => void;
+  preview: CharacterPreviewResponse | undefined;
+  catalog: CreatorCatalogResponse;
+  sheet: CharacterSheet | null;
+  issues: readonly Issue[];
+  names: Record<string, string>;
+  changeRace: (race: CatalogRef | null) => void;
+  changeSubrace: (subrace: CatalogRef | null) => void;
+  changeClass: (cls: CatalogRef | null) => void;
+  changeSubclass: (subclass: CatalogRef | null) => void;
+  changeBackground: (background: CatalogRef | null) => void;
+  goTo: (step: StepKey) => void;
+}
+
+const refOf = (item: { id: string; revision: number }): CatalogRef => ({
+  id: item.id,
+  revision: item.revision,
+});
+
+/** Сообщения движка для поля: ошибки по `path`. */
+function messagesFor(issues: readonly Issue[], path: string): string | undefined {
+  const found = issues.filter((issue) => issue.path === path && issue.severity === 'error');
+  return found.length > 0 ? found.map((issue) => issue.message).join('. ') : undefined;
+}
+
+/** Ошибки и предупреждения шага — списком над полями. */
+export function StepIssues({ issues }: { issues: readonly Issue[] }) {
+  if (issues.length === 0) return null;
+  return (
+    <ul className="step-issues" aria-label="Что исправить на этом шаге">
+      {issues.map((issue, index) => (
+        <li key={`${issue.code}-${index}`} className={`is-${issue.severity}`}>
+          <span aria-hidden="true">{issue.severity === 'error' ? '!' : '?'}</span>
+          {issue.message}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Выборы движка, относящиеся к шагу. */
+function StepChoices({ ctx, step }: { ctx: StepContext; step: StepKey }) {
+  const choices = (ctx.sheet?.choices ?? []).filter((choice) => choiceStep(choice) === step);
+  if (choices.length === 0) return null;
+  return (
+    <div className="step-choices">
+      {choices.map((choice) => (
+        <ChoiceBlock key={choice.id} ctx={ctx} choice={choice} />
+      ))}
+    </div>
+  );
+}
+
+function ChoiceBlock({ ctx, choice }: { ctx: StepContext; choice: SheetChoice }) {
+  const options = ctx.preview?.choiceOptions[choice.id] ?? [];
+  const source = ctx.names[choice.sourceId] ?? choice.sourceId;
+  return (
+    <section className="choice-block">
+      <span className="eyebrow">{source}</span>
+      <ChoiceField
+        choice={choice}
+        options={options}
+        value={answerOf(ctx.build, choice.id)}
+        error={messagesFor(ctx.issues, `choices.${choice.id}`)}
+        onChange={(values) => ctx.update((build) => setAnswer(build, choice.id, values))}
+      />
+    </section>
+  );
+}
+
+/**
+ * Список объектов каталога с поиском: переключатели (стрелки — по списку), справа —
+ * подробности выбранного.
+ */
+function PickList<T extends { id: string; revision: number; name: string; sourceIds: string[] }>({
+  legend,
+  items,
+  selected,
+  onPick,
+  detail,
+  testId,
+}: {
+  legend: string;
+  items: readonly T[];
+  selected: string | null;
+  onPick: (item: T) => void;
+  detail: ReactNode;
+  testId: string;
+}) {
+  const [query, setQuery] = useState('');
+  const name = useId();
+  const needle = query.trim().toLocaleLowerCase('ru');
+  // Одинаковые названия из разных книг (хобгоблин VGM, MPMM, RLW) — с кодом книги.
+  const labelOf = (item: T) =>
+    items.some((other) => other.name === item.name && other.id !== item.id)
+      ? `${item.name} (${item.sourceIds.join(', ').toUpperCase()})`
+      : item.name;
+  const visible = items.filter(
+    (item) =>
+      needle === '' || item.name.toLocaleLowerCase('ru').includes(needle) || item.id === selected,
+  );
+  return (
+    <div className="pick-layout">
+      <fieldset className="pick-list" data-testid={testId}>
+        <legend>
+          {legend} <span className="caption">{items.length} вариантов</span>
+        </legend>
+        {items.length > 12 && (
+          <SearchField
+            label={`Поиск: ${legend}`}
+            placeholder="Название…"
+            value={query}
+            onChange={setQuery}
+          />
+        )}
+        <div className="pick-list__items">
+          {visible.map((item) => (
+            <label key={item.id} className={item.id === selected ? 'pick is-selected' : 'pick'}>
+              <input
+                type="radio"
+                name={name}
+                checked={item.id === selected}
+                onChange={() => onPick(item)}
+              />
+              <span>{labelOf(item)}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="pick-detail">{detail}</div>
+    </div>
+  );
+}
+
+function FeatureList({ ctx, sourceIds }: { ctx: StepContext; sourceIds: string[] }) {
+  const features = (ctx.sheet?.features ?? []).filter((f) => sourceIds.includes(f.sourceId));
+  if (features.length === 0) return null;
+  return (
+    <>
+      <h3>Особенности на 1-м уровне</h3>
+      <ul className="plain-list">
+        {features.map((feature) => (
+          <li key={`${feature.sourceId}-${feature.key}`}>{feature.name}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function BasicsStep({ ctx }: { ctx: StepContext }) {
+  return (
+    <div className="form-grid">
+      <TextField
+        label="Имя персонажа"
+        maxLength={80}
+        value={ctx.build.name}
+        error={messagesFor(ctx.issues, 'name')}
+        onChange={(event) => {
+          const name = event.target.value;
+          ctx.update((build) => ({ ...build, name }));
+        }}
+      />
+      <TextField
+        label="Имя игрока"
+        maxLength={80}
+        value={ctx.build.playerName}
+        error={messagesFor(ctx.issues, 'playerName')}
+        onChange={(event) => {
+          const playerName = event.target.value;
+          ctx.update((build) => ({ ...build, playerName }));
+        }}
+      />
+      <p className="caption form-grid__wide">
+        Источники — все официальные книги D&D 5e 2014. Уровень — 1-й: уровни 2–20 и мультикласс
+        появятся на этапе 4.2.
+      </p>
+    </div>
+  );
+}
+
+function RaceStep({ ctx }: { ctx: StepContext }) {
+  const race = ctx.catalog.races.find((r) => r.id === ctx.build.race?.id) ?? null;
+  const sheet = ctx.sheet;
+  return (
+    <PickList
+      legend="Расы"
+      testId="race-list"
+      items={ctx.catalog.races}
+      selected={race?.id ?? null}
+      onPick={(item) => ctx.changeRace(refOf(item))}
+      detail={
+        race ? (
+          <>
+            <h2>{race.name}</h2>
+            <p className="caption">Книги: {race.sourceIds.join(', ') || '—'}</p>
+            {race.variants.length > 0 && (
+              <SelectField
+                label="Разновидность"
+                value={ctx.build.subrace?.id ?? ''}
+                error={messagesFor(ctx.issues, 'subrace')}
+                onChange={(event) => {
+                  const variant = race.variants.find((v) => v.id === event.target.value);
+                  ctx.changeSubrace(variant ? refOf(variant) : null);
+                }}
+              >
+                <option value="">— без разновидности —</option>
+                {race.variants.map((variant) => (
+                  <option key={variant.id} value={variant.id}>
+                    {variant.name}
+                  </option>
+                ))}
+              </SelectField>
+            )}
+            {sheet && (
+              <dl className="facts">
+                <dt>Размер</dt>
+                <dd>{sizeName(sheet.size)}</dd>
+                {sheet.speed.walk && (
+                  <>
+                    <dt>Скорость</dt>
+                    <dd>
+                      <NumberTip value={sheet.speed.walk} text={`${sheet.speed.walk.total} фт.`} />
+                    </dd>
+                  </>
+                )}
+                {Object.entries(sheet.senses).map(([key, sense]) => (
+                  <span key={key} className="facts__row">
+                    <dt>{sense.label}</dt>
+                    <dd>
+                      <NumberTip value={sense} text={`${sense.total} фт.`} />
+                    </dd>
+                  </span>
+                ))}
+              </dl>
+            )}
+            <FeatureList
+              ctx={ctx}
+              sourceIds={[race.id, ...(ctx.build.subrace ? [ctx.build.subrace.id] : [])]}
+            />
+            <p className="caption">
+              Выборы расы — языки, навыки, увеличение характеристик — на своих шагах.
+            </p>
+          </>
+        ) : (
+          <EmptyState icon="races" title="Раса не выбрана">
+            Выберите расу в списке слева. Разновидность выбирается здесь же.
+          </EmptyState>
+        )
+      }
+    />
+  );
+}
+
+function ClassStep({ ctx }: { ctx: StepContext }) {
+  const row = ctx.build.levels[0];
+  const cls = ctx.catalog.classes.find((c) => c.id === row?.class.id) ?? null;
+  const sheet = ctx.sheet;
+  return (
+    <PickList
+      legend="Классы"
+      testId="class-list"
+      items={ctx.catalog.classes}
+      selected={cls?.id ?? null}
+      onPick={(item) => ctx.changeClass(refOf(item))}
+      detail={
+        cls ? (
+          <>
+            <h2>{cls.name}</h2>
+            <p className="caption">Книги: {cls.sourceIds.join(', ') || '—'}</p>
+            <dl className="facts">
+              <dt>Кость хитов</dt>
+              <dd>к{cls.hitDie}</dd>
+              {sheet && (
+                <>
+                  <dt>Хиты на 1-м уровне</dt>
+                  <dd>
+                    <NumberTip value={sheet.hitPoints.max} testId="class-hp" />
+                  </dd>
+                  <dt>Спасброски</dt>
+                  <dd>
+                    {ABILITY_ORDER.filter((key) => sheet.savingThrows[key].proficient)
+                      .map(abilityName)
+                      .join(', ') || '—'}
+                  </dd>
+                </>
+              )}
+            </dl>
+            <NumberStepper
+              label="Уровень класса"
+              value={1}
+              min={1}
+              max={20}
+              onChange={() => undefined}
+              disabledReason="Уровни 2–20 и мультикласс — этап 4.2"
+            />
+            {cls.subclassLevel > 1 && (
+              <p className="lock-note">
+                <Icon name="lock" size="small" /> {cls.subclassLabel} — на {cls.subclassLevel}-м
+                уровне.
+              </p>
+            )}
+            <FeatureList ctx={ctx} sourceIds={[cls.id]} />
+          </>
+        ) : (
+          <EmptyState icon="classes" title="Класс не выбран">
+            Класс определяет хиты, владения и особенности.
+          </EmptyState>
+        )
+      }
+    />
+  );
+}
+
+function SubclassStep({ ctx }: { ctx: StepContext }) {
+  const row = ctx.build.levels[0];
+  const cls = ctx.catalog.classes.find((c) => c.id === row?.class.id) ?? null;
+  if (!cls) {
+    return (
+      <EmptyState icon="lock" title="Сначала выберите класс">
+        Подкласс зависит от класса.
+        <span className="block-action">
+          <Button onClick={() => ctx.goTo('class')}>Открыть шаг «Класс»</Button>
+        </span>
+      </EmptyState>
+    );
+  }
+  if (cls.subclassLevel > 1) {
+    return (
+      <EmptyState
+        icon="lock"
+        title={`Откроется на ${cls.subclassLevel}-м уровне`}
+        testId="subclass-locked"
+      >
+        {cls.name}: {cls.subclassLabel.toLocaleLowerCase('ru')} выбирается на {cls.subclassLevel}-м
+        уровне. Сейчас этот выбор не нужен.
+      </EmptyState>
+    );
+  }
+  const subclasses = ctx.catalog.subclasses.filter((s) => s.classId === cls.id);
+  const selected = subclasses.find((s) => s.id === row?.subclass?.id) ?? null;
+  return (
+    <>
+      <StepIssueField message={messagesFor(ctx.issues, 'levels.0.subclass')} />
+      <PickList
+        legend={cls.subclassLabel}
+        testId="subclass-list"
+        items={subclasses}
+        selected={selected?.id ?? null}
+        onPick={(item) => ctx.changeSubclass(refOf(item))}
+        detail={
+          selected ? (
+            <>
+              <h2>{selected.name}</h2>
+              <p className="caption">Книги: {selected.sourceIds.join(', ') || '—'}</p>
+              <FeatureList ctx={ctx} sourceIds={[selected.id]} />
+            </>
+          ) : (
+            <EmptyState icon="classes" title={`${cls.subclassLabel}: не выбран`}>
+              {cls.name} выбирает подкласс на 1-м уровне.
+            </EmptyState>
+          )
+        }
+      />
+    </>
+  );
+}
+
+function StepIssueField({ message }: { message: string | undefined }) {
+  if (!message) return null;
+  return <p className="control__note control__note--error">! {message}</p>;
+}
+
+function BackgroundStep({ ctx }: { ctx: StepContext }) {
+  const background = ctx.catalog.backgrounds.find((b) => b.id === ctx.build.background?.id) ?? null;
+  const sheet = ctx.sheet;
+  const skills = sheet
+    ? Object.entries(sheet.skills)
+        .filter(([, skill]) => skill.total.parts.some((part) => part.sourceId === background?.id))
+        .map(([, skill]) => skill.total.label.replace(/^Навык: /, ''))
+    : [];
+  return (
+    <PickList
+      legend="Предыстории"
+      testId="background-list"
+      items={ctx.catalog.backgrounds}
+      selected={background?.id ?? null}
+      onPick={(item) => ctx.changeBackground(refOf(item))}
+      detail={
+        background ? (
+          <>
+            <h2>{background.name}</h2>
+            <p className="caption">Книги: {background.sourceIds.join(', ') || '—'}</p>
+            {skills.length > 0 && (
+              <p>
+                Навыки: <b>{skills.join(', ')}</b>
+              </p>
+            )}
+            <FeatureList ctx={ctx} sourceIds={[background.id]} />
+            <p className="caption">Инструменты и языки на выбор — на шаге «Владения и языки».</p>
+          </>
+        ) : (
+          <EmptyState icon="backgrounds" title="Предыстория не выбрана">
+            Предыстория даёт навыки, инструменты, языки и снаряжение.
+          </EmptyState>
+        )
+      }
+    />
+  );
+}
+
+function AlignmentStep({ ctx }: { ctx: StepContext }) {
+  const name = useId();
+  return (
+    <fieldset className="choice-field">
+      <legend>Любое из девяти мировоззрений (раздел 6: рекомендации расы не ограничивают)</legend>
+      <div className="choice-field__grid choice-field__grid--3">
+        {ALIGNMENTS.map((alignment) => (
+          <Radio
+            key={alignment}
+            name={name}
+            label={alignment}
+            checked={ctx.build.alignment === alignment}
+            onChange={() => ctx.update((build) => ({ ...build, alignment }))}
+          />
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function AbilitiesStep({ ctx }: { ctx: StepContext }) {
+  const sheet = ctx.sheet;
+  const pointBuy = sheet?.pointBuy ?? null;
+  const over = pointBuy !== null && pointBuy.remaining < 0;
+  return (
+    <>
+      <p>Закуп 27 очков. Базовые значения от 8 до 15. Расовые бонусы добавляются после закупа.</p>
+      <table className="point-buy">
+        <thead>
+          <tr>
+            <th scope="col">Характеристика</th>
+            <th scope="col">Закуп</th>
+            <th scope="col">Стоимость</th>
+            <th scope="col">Бонусы</th>
+            <th scope="col">Итог</th>
+            <th scope="col">Мод.</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ABILITY_ORDER.map((key) => {
+            const base = ctx.build.abilities.base[key] ?? 8;
+            const ability = sheet?.abilities[key];
+            return (
+              <tr key={key} data-ability={key}>
+                <th scope="row">{abilityName(key)}</th>
+                <td>
+                  <NumberStepper
+                    label={`${abilityName(key)}: закуп`}
+                    value={base}
+                    min={8}
+                    max={15}
+                    error={messagesFor(ctx.issues, `abilities.base.${key}`)}
+                    onChange={(value) =>
+                      ctx.update((build) => ({
+                        ...build,
+                        abilities: {
+                          ...build.abilities,
+                          base: { ...build.abilities.base, [key]: value },
+                        },
+                      }))
+                    }
+                  />
+                </td>
+                <td className="num">{POINT_BUY_COST[base] ?? '—'}</td>
+                <td className="caption">
+                  {ability?.score.parts
+                    .slice(1)
+                    .map((part) => `${signed(part.value)} ${part.label}`)
+                    .join(', ') || '—'}
+                </td>
+                <td className="num">
+                  {ability ? <NumberTip value={ability.score} testId={`ability-${key}`} /> : '—'}
+                </td>
+                <td className="num">{ability ? signed(ability.modifier) : '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {pointBuy && (
+        <p
+          className={over ? 'point-counter is-error' : 'point-counter'}
+          aria-live="polite"
+          data-testid="point-counter"
+        >
+          {over && <span aria-hidden="true">! </span>}
+          Осталось {pointBuy.remaining} из {pointBuy.budget} очков
+        </p>
+      )}
+      <StepChoices ctx={ctx} step="abilities" />
+    </>
+  );
+}
+
+function ProficienciesStep({ ctx }: { ctx: StepContext }) {
+  const sheet = ctx.sheet;
+  const given = sheet
+    ? [
+        ...sheet.proficiencies.languages.map((p) => p.value),
+        ...sheet.proficiencies.tools.map((p) => p.value),
+        ...sheet.proficiencies.vehicles.map((p) => p.value),
+      ]
+    : [];
+  return (
+    <>
+      {!ctx.build.background && (
+        <p className="lock-note">
+          <Icon name="lock" size="small" /> Сначала выберите предысторию: она тоже даёт навыки и
+          языки, иначе дубликаты не видны.{' '}
+          <Button variant="quiet" onClick={() => ctx.goTo('background')}>
+            Открыть предысторию
+          </Button>
+        </p>
+      )}
+      <StepChoices ctx={ctx} step="proficiencies" />
+      {sheet && (
+        <div className="given">
+          <h3>Дано автоматически</h3>
+          <p>
+            <b>Доспехи:</b> {sheet.proficiencies.armor.map((p) => p.value).join(', ') || '—'}
+            <br />
+            <b>Оружие:</b> {sheet.proficiencies.weapons.map((p) => p.value).join(', ') || '—'}
+            <br />
+            <b>Языки, инструменты, транспорт:</b> {given.join(', ') || '—'}
+          </p>
+        </div>
+      )}
+    </>
+  );
+}
+
+function FeaturesStep({ ctx }: { ctx: StepContext }) {
+  const choices = (ctx.sheet?.choices ?? []).filter((c) => choiceStep(c) === 'features');
+  const features = ctx.sheet?.features ?? [];
+  return (
+    <>
+      {choices.length === 0 && (
+        <p className="muted" data-testid="no-feature-choices">
+          На 1-м уровне у выбранных расы, класса и предыстории нет особенностей с выбором.
+        </p>
+      )}
+      <StepChoices ctx={ctx} step="features" />
+      {features.length > 0 && (
+        <>
+          <h3>Все особенности персонажа</h3>
+          <ul className="plain-list plain-list--columns">
+            {features.map((feature) => (
+              <li key={`${feature.sourceId}-${feature.key}`}>
+                {feature.name}{' '}
+                <span className="caption">· {nameOf(ctx.names, feature.sourceId)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
+function EquipmentStep({ ctx }: { ctx: StepContext }) {
+  const name = useId();
+  const mode = ctx.build.equipment.mode;
+  const sheet = ctx.sheet;
+  const setMode = (next: 'standard' | 'gold') =>
+    ctx.update((build) => ({
+      ...build,
+      equipment: {
+        ...build.equipment,
+        mode: next,
+        goldGp: next === 'gold' ? (build.equipment.goldGp ?? 0) : null,
+      },
+    }));
+  return (
+    <>
+      <fieldset className="choice-field">
+        <legend>Как получить снаряжение</legend>
+        <Radio
+          name={name}
+          label="Снаряжение класса и предыстории"
+          checked={mode === 'standard'}
+          onChange={() => setMode('standard')}
+        />
+        <Radio
+          name={name}
+          label="Стартовое золото вместо снаряжения"
+          hint="Бросок кубиков — за столом; введите выпавшую сумму"
+          checked={mode === 'gold'}
+          onChange={() => setMode('gold')}
+        />
+      </fieldset>
+      {mode === 'gold' && (
+        <label className="field-inline">
+          <span>Брошенное золото, зм</span>
+          <NumberStepper
+            label="Стартовое золото, зм"
+            value={ctx.build.equipment.goldGp ?? 0}
+            min={0}
+            max={999}
+            error={
+              messagesFor(ctx.issues, 'equipment.goldGp') ??
+              messagesFor(ctx.issues, 'equipment.mode')
+            }
+            onChange={(goldGp) =>
+              ctx.update((build) => ({ ...build, equipment: { ...build.equipment, goldGp } }))
+            }
+          />
+        </label>
+      )}
+      <StepChoices ctx={ctx} step="equipment" />
+      {sheet && sheet.inventory.length > 0 && (
+        <>
+          <h3>Получится</h3>
+          <table className="inventory-table">
+            <thead>
+              <tr>
+                <th scope="col">Предмет</th>
+                <th scope="col">Кол-во</th>
+                <th scope="col">Где</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sheet.inventory.map((item, index) => (
+                <tr key={`${item.itemId ?? item.name}-${index}`}>
+                  <td>{item.name}</td>
+                  <td className="num">{item.quantity}</td>
+                  <td className="caption">{LOCATION_TEXT[item.location] ?? item.location}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            КД: <NumberTip value={sheet.armorClass} /> · Деньги: {sheet.coins.gp} зм
+            {sheet.coins.sp ? `, ${sheet.coins.sp} см` : ''}
+            {sheet.coins.cp ? `, ${sheet.coins.cp} мм` : ''}
+          </p>
+        </>
+      )}
+    </>
+  );
+}
+
+function SpellsStep({ ctx }: { ctx: StepContext }) {
+  const sheet = ctx.sheet;
+  const choices = (sheet?.choices ?? []).filter((c) => choiceStep(c) === 'spells');
+  const sources = sheet?.spellcasting ?? [];
+  if (choices.length === 0 && sources.length === 0) {
+    const cls = sheet?.classes[0];
+    return (
+      <EmptyState icon="spells" title="Заклинания не требуются" testId="no-spells">
+        {cls
+          ? `${nameOf(ctx.names, cls.classId)} на 1-м уровне не получает заклинаний.`
+          : 'Сначала выберите класс и расу: заклинания дают они.'}
+        <span className="block-action">
+          <Button variant="primary" onClick={() => ctx.goTo('portrait')}>
+            Продолжить без заклинаний
+          </Button>
+        </span>
+      </EmptyState>
+    );
+  }
+  return (
+    <>
+      {sources.map((source) => (
+        <div key={source.key} className="casting-card">
+          <h3>{source.title}</h3>
+          <p className="caption">
+            {CASTING_KIND_TEXT[source.kind] ?? source.kind}
+            {source.ability ? ` · ${abilityName(source.ability)}` : ''}
+          </p>
+          <dl className="facts facts--row">
+            {source.saveDc && (
+              <>
+                <dt>Сл спасброска</dt>
+                <dd>
+                  <NumberTip value={source.saveDc} testId={`dc-${source.key}`} />
+                </dd>
+              </>
+            )}
+            {source.attackBonus && (
+              <>
+                <dt>Атака</dt>
+                <dd>
+                  <NumberTip value={source.attackBonus} text={signed(source.attackBonus.total)} />
+                </dd>
+              </>
+            )}
+            {source.prepared && (
+              <>
+                <dt>Подготовить</dt>
+                <dd>
+                  <NumberTip value={source.prepared} />
+                </dd>
+              </>
+            )}
+          </dl>
+        </div>
+      ))}
+      {sheet && sheet.spellSlots.some((n) => n > 0) && (
+        <p>
+          Ячейки:{' '}
+          {sheet.spellSlots
+            .map((count, index) => (count > 0 ? `${index + 1}-й круг — ${count}` : null))
+            .filter(Boolean)
+            .join(', ')}
+        </p>
+      )}
+      <StepChoices ctx={ctx} step="spells" />
+    </>
+  );
+}
+
+function PortraitStep() {
+  return (
+    <EmptyState icon="person" title="Портрет и описание — в части Г3" testId="portrait-later">
+      Загрузка PNG с пикселизацией 128×128 и повествовательные поля появятся в следующей части. Шаг
+      можно пропустить: портрет необязателен.
+    </EmptyState>
+  );
+}
+
+function ReviewStep({ ctx }: { ctx: StepContext }) {
+  const issues = ctx.preview ? (ctx.preview.result as { issues: Issue[] }).issues : [];
+  const choices = ctx.sheet?.choices ?? [];
+  const errors = issues.filter((issue) => issue.severity === 'error');
+  const warnings = issues.filter((issue) => issue.severity === 'warning');
+  return (
+    <>
+      <p>
+        Полный экран проверки и кнопка «Завершить» — в части Г3. Здесь — что осталось исправить.
+      </p>
+      <p>
+        <Badge tone={errors.length > 0 ? 'error' : 'success'}>Ошибок: {errors.length}</Badge>{' '}
+        <Badge tone="warning">Предупреждений: {warnings.length}</Badge>
+      </p>
+      <ul className="review-list" data-testid="review-list">
+        {[...errors, ...warnings].map((issue, index) => {
+          const step = issueStep(issue, choices);
+          const title = STEPS.find((s) => s.key === step)?.title ?? '';
+          return (
+            <li key={`${issue.code}-${index}`} className={`is-${issue.severity}`}>
+              <span>{issue.message}</span>
+              {step !== 'review' && (
+                <Button variant="quiet" onClick={() => ctx.goTo(step)}>
+                  К шагу «{title}»
+                </Button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+export function StepView({ step, ctx }: { step: StepKey; ctx: StepContext }) {
+  switch (step) {
+    case 'basics':
+      return <BasicsStep ctx={ctx} />;
+    case 'race':
+      return <RaceStep ctx={ctx} />;
+    case 'class':
+      return <ClassStep ctx={ctx} />;
+    case 'subclass':
+      return <SubclassStep ctx={ctx} />;
+    case 'background':
+      return <BackgroundStep ctx={ctx} />;
+    case 'alignment':
+      return <AlignmentStep ctx={ctx} />;
+    case 'abilities':
+      return <AbilitiesStep ctx={ctx} />;
+    case 'proficiencies':
+      return <ProficienciesStep ctx={ctx} />;
+    case 'features':
+      return <FeaturesStep ctx={ctx} />;
+    case 'equipment':
+      return <EquipmentStep ctx={ctx} />;
+    case 'spells':
+      return <SpellsStep ctx={ctx} />;
+    case 'portrait':
+      return <PortraitStep />;
+    case 'review':
+      return <ReviewStep ctx={ctx} />;
+  }
+}

@@ -1,19 +1,20 @@
 import type { CharacterStatus } from '@koster/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useApi } from '../api/api-context';
 import { STATUS_TEXT, summaryLine, updatedText } from '../characters/sheet-format';
-import { Button } from '../components/Button';
+import { Button, buttonClass } from '../components/Button';
 import { EmptyState, Skeleton } from '../components/Feedback';
 import { SearchField } from '../components/Fields';
 import { Icon } from '../components/Icon';
 import { ConfirmDialog } from '../components/Overlays';
 import { QueryError } from '../components/QueryError';
 import { Screen, Toolbar } from '../components/Screen';
+import { emptyBuild } from '../creator/build-edit';
 
 // «Мои персонажи» (этап 4.1, макет design/d1/03-characters.html): список, открыть лист,
-// удалить черновик. Конструктор — часть Г2: пока черновики создаются через API.
+// удалить черновик, создать персонажа и продолжить черновик в конструкторе (часть Г2).
 
 type Filter = 'all' | CharacterStatus;
 
@@ -34,6 +35,14 @@ export function CharacterList() {
   const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
   const [confirming, setConfirming] = useState<{ id: string; name: string } | null>(null);
+  const navigate = useNavigate();
+  const create = useMutation({
+    mutationFn: () => api.createCharacter(emptyBuild()),
+    onSuccess: async (created) => {
+      await queryClient.invalidateQueries({ queryKey: ['characters'] });
+      void navigate(`/characters/${encodeURIComponent(created.character.id)}/edit?step=1`);
+    },
+  });
   const remove = useMutation({
     mutationFn: (id: string) => api.deleteCharacter(id),
     onSuccess: async () => {
@@ -58,7 +67,12 @@ export function CharacterList() {
           back={{ to: '/', label: 'Главное меню' }}
           path={['Личная библиотека', 'Мои персонажи']}
           actions={
-            <Button variant="primary" disabledReason="Конструктор появится в части Г2">
+            <Button
+              variant="primary"
+              loading={create.isPending}
+              error={create.isError ? 'Не удалось создать черновик' : undefined}
+              onClick={() => create.mutate()}
+            >
               + Создать персонажа
             </Button>
           }
@@ -110,8 +124,7 @@ export function CharacterList() {
           {list.isPending && <Skeleton lines={4} label="Загрузка персонажей" />}
           {list.data && list.data.items.length === 0 && (
             <EmptyState icon="person" title="Персонажей пока нет" testId="characters-empty">
-              Конструктор появится в следующей части этапа; пока лист можно открыть у черновика,
-              созданного через API.
+              Нажмите «+ Создать персонажа»: черновик сохраняется сам, его можно продолжить позже.
             </EmptyState>
           )}
           {list.data && list.data.items.length > 0 && items.length === 0 && (
@@ -150,6 +163,15 @@ export function CharacterList() {
                         </span>
                       </Link>
                       <span className="character-record__actions">
+                        {character.status === 'draft' && (
+                          <Link
+                            className={buttonClass('secondary')}
+                            to={`/characters/${encodeURIComponent(character.id)}/edit`}
+                            aria-label={`Продолжить черновик ${name}`}
+                          >
+                            Продолжить
+                          </Link>
+                        )}
                         {character.status === 'draft' && (
                           <Button
                             variant="danger"

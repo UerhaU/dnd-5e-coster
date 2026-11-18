@@ -98,10 +98,12 @@ test('мои персонажи и лист для чтения', async () => {
   await createDraft(window, 'Арания');
   await window.evaluate("location.hash = '#/characters'");
   await expect(window.getByRole('heading', { level: 1, name: 'Мои персонажи' })).toBeVisible();
-  await expect(window.getByRole('list', { name: 'Персонажи' }).getByRole('link')).toHaveCount(1);
+  await expect(window.getByRole('list', { name: 'Персонажи' }).getByRole('listitem')).toHaveCount(
+    1,
+  );
   await snapshot(window, '03-characters');
 
-  await window.getByRole('list', { name: 'Персонажи' }).getByRole('link').click();
+  await window.getByRole('list', { name: 'Персонажи' }).locator('.character-record__link').click();
   await expect(window.getByRole('heading', { level: 1, name: 'Арания' })).toBeVisible();
   await snapshot(window, '04-sheet');
   await window.getByTestId('armor-class-value').locator('summary').click();

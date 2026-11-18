@@ -20,3 +20,5 @@ export { abilityModifier } from './compute/aggregate.ts';
 export { SKILL_ABILITY } from './compute/proficiency.ts';
 export { diceRange, formatDice, parseDice } from './compute/dice.ts';
 export { SEED_EFFECTS } from './seed-effects.ts';
+/** Шаблоны вариантов выбора: конструктор раскрывает их в списки (сервер, часть Г2). */
+export { isAllowed, matchesPattern, patternsOf } from './resolve/options.ts';

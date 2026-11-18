@@ -143,6 +143,14 @@ describe('суммирование (раздел 19)', () => {
 });
 
 describe('валидация (раздел 20)', () => {
+  it('черновик без класса: выдачи расы применяются, класс — ошибка (Г2)', () => {
+    const build = { ...makeBuild(TIEFLING_WIZARD), levels: [] };
+    const result = computeCharacter(build, catalog);
+    expect(result.issues.map((i) => i.code)).toContain('class_required');
+    const cha = result.sheet.abilities.cha.score;
+    expect(cha.parts.some((part) => part.sourceId === 'race:tiefling')).toBe(true);
+    expect(result.sheet.level).toBe(1);
+  });
   it('пустые имя, игрок, мировоззрение — ошибки', () => {
     const build = { ...makeBuild(TIEFLING_WIZARD), name: ' ', playerName: '', alignment: null };
     const codes = computeCharacter(build, catalog).issues.map((i) => i.code);

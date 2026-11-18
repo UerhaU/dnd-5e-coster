@@ -31,11 +31,13 @@ import {
   type SpellListResponse,
 } from './catalog.ts';
 import {
-  characterComputedSchema,
   characterDeleteResponseSchema,
   characterListResponseSchema,
+  characterPreviewResponseSchema,
   characterResponseSchema,
-  type CharacterComputed,
+  creatorCatalogResponseSchema,
+  type CharacterPreviewResponse,
+  type CreatorCatalogResponse,
   type CharacterListParams,
   type CharacterListResponse,
   type CharacterResponse,
@@ -85,8 +87,10 @@ export interface ApiClient {
   updateCharacter(id: string, build: unknown): Promise<CharacterResponse>;
   deleteCharacter(id: string): Promise<void>;
   /** Расчёт листа без сохранения: без `build` — сохранённой сборки. */
-  previewCharacter(id: string, build?: unknown): Promise<CharacterComputed>;
+  previewCharacter(id: string, build?: unknown): Promise<CharacterPreviewResponse>;
   finalizeCharacter(id: string): Promise<CharacterResponse>;
+  /** Расы, классы, подклассы и предыстории для конструктора (часть Г2). */
+  creatorCatalog(): Promise<CreatorCatalogResponse>;
 }
 
 /** Строка запроса без пустых значений: `{ q: '', level: 3 }` → `?level=3`. */
@@ -179,10 +183,11 @@ export function createApiClient(
       send(
         'POST',
         `${characterPath(id)}/preview`,
-        characterComputedSchema,
+        characterPreviewResponseSchema,
         build === undefined ? undefined : { build },
       ),
     finalizeCharacter: (id) =>
       send('POST', `${characterPath(id)}/finalize`, characterResponseSchema),
+    creatorCatalog: () => get('/api/creator/catalog', creatorCatalogResponseSchema),
   };
 }

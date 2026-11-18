@@ -27,14 +27,14 @@ test('мои персонажи: черновик из API открываетс�
   await window.getByRole('link', { name: 'Мои персонажи' }).click();
   await expect(window.getByRole('heading', { level: 1, name: 'Мои персонажи' })).toBeVisible();
   const list = window.getByRole('list', { name: 'Персонажи' });
-  await expect(list.getByRole('link')).toHaveCount(2);
+  await expect(list.getByRole('listitem')).toHaveCount(2);
 
   // Удалить черновик — с подтверждением.
   await window.getByRole('button', { name: 'Удалить черновик Лишний черновик' }).click();
   await window.getByRole('button', { name: 'Да, удалить' }).click();
-  await expect(list.getByRole('link')).toHaveCount(1);
+  await expect(list.getByRole('listitem')).toHaveCount(1);
 
-  const row = list.getByRole('link', { name: /Арания/ });
+  const row = list.getByRole('link', { name: /^Арания/ });
   await expect(row).toContainText('Высший эльф, Следопыт 1, Народный герой');
   await expect(row).toContainText('Черновик');
   await row.click();
@@ -60,5 +60,5 @@ test('мои персонажи: черновик из API открываетс�
   await expect(window.getByTestId('proficiencies')).toContainText('Инструменты сапожника');
 
   await window.getByRole('link', { name: '← Мои персонажи' }).click();
-  await expect(list.getByRole('link')).toHaveCount(1);
+  await expect(list.getByRole('listitem')).toHaveCount(1);
 });

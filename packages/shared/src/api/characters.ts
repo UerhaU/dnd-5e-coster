@@ -79,3 +79,52 @@ export const characterResponseSchema = characterComputedSchema.extend({
 export type CharacterResponse = z.infer<typeof characterResponseSchema>;
 
 export const characterDeleteResponseSchema = z.object({ deleted: z.literal(true) });
+
+/**
+ * Вариант выбора для конструктора (часть Г2): шаблоны выбора движка (`any:skill`,
+ * `category:martial`, `spells:class:wizard:0`) сервер раскрывает в список. Недоступный
+ * вариант виден с причиной (`disabledReason`): «Уже дано предысторией».
+ */
+export const choiceOptionSchema = z.object({
+  value: z.string(),
+  label: z.string(),
+  /** Пояснение мелким текстом: уровень и школа заклинания, состав варианта снаряжения. */
+  hint: z.string().optional(),
+  disabledReason: z.string().optional(),
+});
+export type ChoiceOption = z.infer<typeof choiceOptionSchema>;
+
+/** Ответ `POST /api/characters/:id/preview`: расчёт и варианты всех выборов листа. */
+export const characterPreviewResponseSchema = characterComputedSchema.extend({
+  /** `id` выбора (`sheet.choices[].id`) → варианты. */
+  choiceOptions: z.record(z.string(), z.array(choiceOptionSchema)),
+});
+export type CharacterPreviewResponse = z.infer<typeof characterPreviewResponseSchema>;
+
+const creatorRef = z.object({
+  id: z.string(),
+  revision: z.number().int(),
+  name: z.string(),
+  /** Коды книг (`ph14`). */
+  sourceIds: z.array(z.string()),
+});
+
+/**
+ * `GET /api/creator/catalog`: расы, классы, подклассы и предыстории для конструктора —
+ * ссылки «ID + ревизия» и названия; только редакция 2014, не снятые, из официальных книг
+ * (Р84). Числа листа сюда не входят — их считает движок (`/preview`).
+ */
+export const creatorCatalogResponseSchema = z.object({
+  races: z.array(creatorRef.extend({ variants: z.array(creatorRef) })),
+  classes: z.array(
+    creatorRef.extend({
+      hitDie: z.number().int(),
+      /** На каком уровне выбирается подкласс и как он называется у класса. */
+      subclassLevel: z.number().int(),
+      subclassLabel: z.string(),
+    }),
+  ),
+  subclasses: z.array(creatorRef.extend({ classId: z.string() })),
+  backgrounds: z.array(creatorRef),
+});
+export type CreatorCatalogResponse = z.infer<typeof creatorCatalogResponseSchema>;
