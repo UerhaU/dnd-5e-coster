@@ -392,6 +392,12 @@ test('волшебник выбирает заговоры и заклинани
   await expect(prepared).toContainText('Выбрано 3 из 3');
   await expect(window.getByRole('list', { name: 'Что исправить на этом шаге' })).toHaveCount(0);
   await snapshot(window, 'creator-wizard-spells');
+  // Проверка: на шаге «Заклинания» ошибок не осталось.
+  await window.getByRole('button', { name: /Шаг 13: Проверка/ }).click();
+  await expect(window.getByTestId('step-heading')).toHaveText('Проверка персонажа');
+  await settled(window);
+  await expect(window.getByTestId('review')).toBeVisible();
+  await expect(window.getByTestId('review-group-spells')).toHaveCount(0);
 });
 
 test('клавиатура: все шаги проходятся без мыши, фокус виден', async () => {
