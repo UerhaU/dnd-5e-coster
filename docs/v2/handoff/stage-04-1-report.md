@@ -1190,7 +1190,7 @@ API (раздел 7):
 - [x] 13 шагов работают на полном каталоге v20 (97 рас, 13 классов, 118 подклассов, 89 предысторий).
 - [x] Черновик — в `user.db` через API части В: «+ Создать персонажа» → `POST`, правки → `PATCH` (сам, через 0,5 с после правки и при уходе с экрана), живой расчёт → `/preview`. `localStorage` не используется.
 - [x] Все числа — из движка (`/preview`); интерфейс ничего не считает.
-- [x] Playwright: 24 сценария зелёные (16 справочника, 1 персонажей, 4 темы, 3 конструктора) на `storage/build-g2`.
+- [x] Playwright: 25 сценариев (16 справочника, 1 персонажей, 4 темы, 4 конструктора) — на полном каталоге 25 из 25, на тестовом, как в CI, 24 и 1 пропуск с причиной (волшебника там нет).
 - [x] Клавиатура: все шаги проходятся Tab/Enter, фокус виден (проверено сценарием).
 - [x] `npm run check` зелёный: lint, prettier, типы, 611 тестов vitest.
 
@@ -1209,9 +1209,9 @@ API (раздел 7):
 | `packages/server/src/characters/options.ts` | варианты выборов: шаблоны движка (`any:language`, `category:martial`, `group:gaming_set`, `spells:class:wizard:0`) раскрываются по снимку каталога тем же `matchesPattern`; только 5e 2014, не снятые, включённые книги; недоступность — «Уже дано: Солдат», «Язык уже известен: Человек» (по листу движка); списки рас (с разновидностями), классов, подклассов, предысторий |
 | `packages/server/src/routes/characters.ts` | `/preview` дополнительно отдаёт `choiceOptions` (id выбора → варианты); новый `GET /api/creator/catalog` |
 | `packages/shared/src/api/characters.ts`, `client.ts` | контракт `choiceOptionSchema`, `characterPreviewResponseSchema`, `creatorCatalogResponseSchema`; метод клиента `creatorCatalog()` |
-| `apps/desktop/e2e/creator.e2e.ts` | воин — все 13 шагов (Сила 16, хиты 12, КД 19 = кольчуга 16 + щит 2 + «Оборона» 1), черновик в «Моих персонажах», «Продолжить», лист; смена класса воин → волшебник: подтверждение со списком, навыки воина сброшены; волшебник: Сл 13, 3 заговора, 6 в книгу, 4 подготовленных только из книги; клавиатура: 12 переходов Tab/Enter с видимым фокусом |
+| `apps/desktop/e2e/creator.e2e.ts` | данные, что есть в обоих каталогах. Воин — горный дварф, народный герой — все 13 шагов (Сила 17, хиты 13, КД 19 = кольчуга 16 + щит 2 + «Оборона» 1; навыки предыстории недоступны с причиной), черновик в «Моих персонажах», «Продолжить», лист; смена класса воин → варвар: подтверждение со списком, «Отмена» оставляет воина, после смены навыки воина сброшены; волшебник: Сл 12, 3 заговора, 6 в книгу, 3 подготовленных только из книги (на тестовом каталоге — пропуск: волшебника там нет); клавиатура: 12 переходов Tab/Enter с видимым фокусом |
 
-Снимки — `docs/v2/handoff/stage-04-1-g2/` (webp, `-1366` и `-1920`): `creator-step-01-empty`, `creator-step-01`…`creator-step-13`, `creator-step-07-tooltip` (закреплённый разбор хитов), `creator-class-change` (подтверждение), `creator-wizard-spells`, `creator-characters`. Снять заново: `KOSTER_SNAPSHOT_DIR=<папка> KOSTER_APP_DIR=storage/build-g2/win-unpacked npx playwright test creator`.
+Снимки — `docs/v2/handoff/stage-04-1-g2/` (webp, `-1366` и `-1920`): `creator-step-01-empty`, `creator-step-01`…`creator-step-13`, `creator-step-07-tooltip` (закреплённый разбор хитов), `creator-class-change` (подтверждение), `creator-wizard-spells`, `creator-characters` (сняты на полном каталоге). Снять заново: `KOSTER_SNAPSHOT_DIR=<папка> KOSTER_APP_DIR=storage/build-g2/win-unpacked npx playwright test creator`.
 
 ### Отличия от макетов и почему
 
@@ -1240,12 +1240,14 @@ API (раздел 7):
 ### Как проверено
 
 - vitest: `packages/server/src/routes/creator.test.ts` (5), `packages/ui/src/creator/build-edit.test.ts` (4), движок (+1); `npm run check` — 611 тестов.
-- Playwright на полном каталоге: сборка `electron-builder --win dir --x64 -c.directories.output=../../storage/build-g2`, запуск `KOSTER_APP_DIR=storage/build-g2/win-unpacked npx playwright test` — 24 из 24. Два старых сценария (`characters`, `theme`) считали ссылки в строке списка; у черновика теперь есть «Продолжить», подсчёт переведён на строки.
+- Playwright на полном каталоге: сборка `electron-builder --win dir --x64 -c.directories.output=../../storage/build-g2`, запуск `KOSTER_APP_DIR=storage/build-g2/win-unpacked npx playwright test` — 25 из 25.
+- Playwright на тестовом каталоге, как в CI (2026-11-18, по просьбе главного чата): `npm run catalog:build -- --fixtures --strict --out storage/tmp/g2/fx/catalog.db` (0 ошибок; журнал тестовая сборка не трогает), копия программы `storage/build-g2-fx` с этим `catalog.db` в `resources/`, `KOSTER_APP_DIR=storage/build-g2-fx npx playwright test` — 24 прошло, 1 пропущен («В тестовом каталоге (data/fixtures) нет волшебника»). Сначала сценарии конструктора падали: в тестовом каталоге нет человека, солдата и волшебника — воин переведён на горного дварфа и народного героя, смена класса — воин → варвар, волшебник вынесен в отдельный сценарий с пропуском. Остальные выборы шага сценарий отвечает первым доступным вариантом (`answerRest`), чтобы не зависеть от состава каталога.
+- Полный каталог не заменялся: тестовый собран в отдельный файл через `--out`, хеш `apps/desktop/resources/catalog.db` до и после совпадает, поэтому повторная полная сборка не понадобилась. `npm run check` — зелёный, 611 тестов. Два старых сценария (`characters`, `theme`) считали ссылки в строке списка; у черновика теперь есть «Продолжить», подсчёт переведён на строки.
 - Сверка снимков с `design/d1/previews/creator-step-*` — глазами.
 
 ### Не сделано или не проверено
 
-- Сценарии конструктора на тестовом каталоге (`data/fixtures`) не запускались.
+- Волшебник на тестовом каталоге не проверяется: его там нет (пропуск с причиной).
 - Портрет, повествовательные поля, экран проверки, «Завершить» — Г3.
 - Заклинаний волшебника много (около 60 на круг): поиск есть, фильтра по школе нет.
 

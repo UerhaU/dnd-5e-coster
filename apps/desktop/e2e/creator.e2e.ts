@@ -3,6 +3,9 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { launchBuiltApp, type RunningApp } from './app';
 
+// Данные — те, что есть и в полном, и в тестовом каталоге (data/fixtures, CI): горный
+// дварф, воин, варвар, народный герой. Волшебника в тестовом каталоге нет — его сценарий
+// там пропускается с причиной.
 // Конструктор персонажа (этап 4.1, часть Г2): воин проходит все 13 шагов, черновик
 // сохраняется в user.db и открывается в «Моих персонажах»; волшебник выбирает заговоры
 // и заклинания; смена класса сбрасывает выборы с подтверждением; все шаги — с клавиатуры.
@@ -86,6 +89,32 @@ async function checkFirst(window: Page, choiceId: string, count: number) {
   }
 }
 
+/**
+ * Остальные выборы шага — первым доступным вариантом: в полном и тестовом каталоге
+ * (data/fixtures) у рас и предысторий разные списки; проверяется путь, а не варианты.
+ */
+async function answerRest(window: Page) {
+  for (let pass = 0; pass < 3; pass += 1) {
+    const blocks = window.locator('.creator-main [data-choice]');
+    const count = await blocks.count();
+    for (let i = 0; i < count; i += 1) {
+      const block = blocks.nth(i);
+      for (const select of await block.locator('select').all()) {
+        if ((await select.inputValue()) === '') {
+          await select.selectOption({ index: 1 });
+          await settled(window);
+        }
+      }
+      const radios = block.locator('input[type=radio]');
+      const checked = block.locator('input[type=radio]:checked');
+      if ((await radios.count()) > 0 && (await checked.count()) === 0) {
+        await block.locator('input[type=radio]:not(:disabled)').first().check();
+        await settled(window);
+      }
+    }
+  }
+}
+
 async function setAbilities(window: Page, values: Record<string, number>) {
   for (const [label, value] of Object.entries(values)) {
     await window.getByRole('spinbutton', { name: `${label}: закуп` }).fill(String(value));
@@ -106,13 +135,18 @@ test('воин: все 13 шагов, черновик сохраняется и
   await snapshot(window, 'creator-step-01');
 
   await next(window, 'Выберите расу');
-  await pick(window, 'race-list', 'Человек');
-  await expect(window.getByTestId('summary-str')).toHaveText('9');
+  await pick(window, 'race-list', 'Дварф');
+  // Телосложение 8 + дварф 2 = 10; разновидность — горный дварф (Сила +2).
+  await expect(window.getByTestId('summary-con')).toHaveText('10');
+  await window.getByLabel('Разновидность').selectOption('race:mountain-dwarf');
+  await settled(window);
+  await expect(window.getByTestId('summary-str')).toHaveText('10');
   await snapshot(window, 'creator-step-02');
 
   await next(window, 'Выберите класс');
   await pick(window, 'class-list', 'Воин');
-  await expect(window.getByTestId('class-hp')).toHaveText('9');
+  // Хиты воина: 10 + Тел 10 (+0).
+  await expect(window.getByTestId('class-hp')).toHaveText('10');
   await snapshot(window, 'creator-step-03');
 
   await next(window, 'Подкласс');
@@ -120,7 +154,7 @@ test('воин: все 13 шагов, черновик сохраняется и
   await snapshot(window, 'creator-step-04');
 
   await next(window, 'Выберите предысторию');
-  await pick(window, 'background-list', 'Солдат');
+  await pick(window, 'background-list', 'Народный герой');
   await snapshot(window, 'creator-step-05');
 
   await next(window, 'Мировоззрение');
@@ -138,9 +172,9 @@ test('воин: все 13 шагов, черновик сохраняется и
     Харизма: 10,
   });
   await expect(window.getByTestId('point-counter')).toHaveText('Осталось 0 из 27 очков');
-  // Сила 15 + человек 1 = 16; хиты воина 10 + Тел (14 + 1 → +2) = 12.
-  await expect(window.getByTestId('summary-str')).toHaveText('16');
-  await expect(window.getByTestId('summary-hp')).toHaveText('12');
+  // Сила 15 + горный дварф 2 = 17; хиты воина 10 + Тел (14 + 2 → +3) = 13.
+  await expect(window.getByTestId('summary-str')).toHaveText('17');
+  await expect(window.getByTestId('summary-hp')).toHaveText('13');
   // Подсказка с разбором: фокус, T закрепляет, Esc закрывает.
   await window.getByTestId('summary-hp').focus();
   await window.keyboard.press('t');
@@ -152,34 +186,25 @@ test('воин: все 13 шагов, черновик сохраняется и
 
   await next(window, 'Владения и языки');
   const skills = window.locator('[data-choice="class:fighter#skills.0"]');
-  await expect(skills.getByText('Уже дано: Солдат')).toHaveCount(2);
+  // Навыки народного героя (Уход за животными, Выживание) недоступны с причиной.
+  await expect(skills.getByText('Уже дано: Народный герой').first()).toBeVisible();
   await skills.getByRole('checkbox', { name: 'Восприятие', exact: true }).check();
   await settled(window);
-  await skills.getByRole('checkbox', { name: 'Выживание', exact: true }).check();
+  await skills.getByRole('checkbox', { name: 'Атлетика', exact: true }).check();
   await settled(window);
   await expect(skills).toContainText('Выбрано 2 из 2');
-  await window.locator('[data-choice="race:human#languages"] select').selectOption({ index: 1 });
-  await settled(window);
-  await window.locator('[data-choice="background:soldier#tools.0"] input').first().check();
-  await settled(window);
+  await answerRest(window);
   await snapshot(window, 'creator-step-08');
 
   await next(window, 'Особенности с выбором');
   await window.getByRole('radio', { name: 'Оборона', exact: true }).check();
   await settled(window);
+  await answerRest(window);
   await snapshot(window, 'creator-step-09');
 
   await next(window, 'Стартовое снаряжение');
-  for (const row of [0, 1, 2, 3]) {
-    await window.locator(`[data-choice="class:fighter#equipment.${row}"] input`).first().check();
-    await settled(window);
-  }
-  // «Воинское оружие и щит» — оружие на выбор.
-  await window
-    .locator('[data-choice="class:fighter#equipment.1.0.0"] select')
-    .first()
-    .selectOption({ index: 1 });
-  await settled(window);
+  // Первые варианты строк: кольчуга; воинское оружие (на выбор) и щит; …
+  await answerRest(window);
   // Кольчуга 16 + щит 2 + «Оборона» 1 = 19.
   await expect(window.getByTestId('summary-ac')).toHaveText('19');
   await snapshot(window, 'creator-step-10');
@@ -201,7 +226,7 @@ test('воин: все 13 шагов, черновик сохраняется и
   await window.getByRole('link', { name: 'Мои персонажи' }).click();
   const list = window.getByRole('list', { name: 'Персонажи' });
   const row = list.getByRole('link', { name: /^Рэль/ });
-  await expect(row).toContainText('Человек, Воин 1, Солдат');
+  await expect(row).toContainText('Горный дварф, Воин 1, Народный герой');
   await expect(row).toContainText('Черновик');
   await snapshot(window, 'creator-characters');
   await window.getByRole('link', { name: 'Продолжить черновик Рэль' }).click();
@@ -214,40 +239,58 @@ test('воин: все 13 шагов, черновик сохраняется и
   await expect(window.getByTestId('armor-class-value-total')).toHaveText('19');
 });
 
-test('смена класса сбрасывает выборы; волшебник выбирает заговоры и заклинания', async () => {
+test('смена класса сбрасывает выборы с подтверждением', async () => {
   const { window } = running;
   await startCreator(window);
   await window.getByLabel('Имя персонажа').fill('Мирра');
   await next(window, 'Выберите расу');
-  await pick(window, 'race-list', 'Человек');
+  await pick(window, 'race-list', 'Дварф');
   await next(window, 'Выберите класс');
   await pick(window, 'class-list', 'Воин');
   await window.getByRole('button', { name: /Шаг 8: Владения и языки/ }).click();
   await checkFirst(window, 'class:fighter#skills.0', 2);
 
-  // Смена класса: подтверждение со списком сбрасываемых выборов.
+  // Смена класса: подтверждение со списком сбрасываемых выборов; «Отмена» оставляет воина.
   await window.getByRole('button', { name: /Шаг 3: Класс/ }).click();
-  await window.getByTestId('class-list').getByRole('radio', { name: 'Волшебник' }).click();
+  const list = window.getByTestId('class-list');
+  await list.getByRole('radio', { name: 'Варвар' }).click();
   await expect(window.getByTestId('reset-list')).toContainText('Навыки класса');
   await snapshot(window, 'creator-class-change');
+  await window.getByRole('button', { name: 'Отмена', exact: true }).click();
+  await expect(list.getByRole('radio', { name: 'Воин' })).toBeChecked();
+  await list.getByRole('radio', { name: 'Варвар' }).click();
   await window.getByRole('button', { name: 'Да, сменить класс' }).click();
   await settled(window);
-  await expect(
-    window.getByTestId('class-list').getByRole('radio', { name: 'Волшебник' }),
-  ).toBeChecked();
+  await expect(list.getByRole('radio', { name: 'Варвар' })).toBeChecked();
 
   await window.getByRole('button', { name: /Шаг 8: Владения и языки/ }).click();
   await expect(window.locator('[data-choice="class:fighter#skills.0"]')).toHaveCount(0);
-  await expect(window.locator('[data-choice="class:wizard#skills.0"]')).toContainText(
+  await expect(window.locator('[data-choice="class:barbarian#skills.0"]')).toContainText(
     'Выбрано 0 из 2',
   );
+});
+
+test('волшебник выбирает заговоры и заклинания', async () => {
+  const { window } = running;
+  await startCreator(window);
+  await window.getByLabel('Имя персонажа').fill('Ирвин');
+  await next(window, 'Выберите расу');
+  await pick(window, 'race-list', 'Дварф');
+  await next(window, 'Выберите класс');
+  const wizard = window.getByTestId('class-list').getByRole('radio', { name: 'Волшебник' });
+  test.skip(
+    (await wizard.count()) === 0,
+    'В тестовом каталоге (data/fixtures) нет волшебника: сценарий — на полном каталоге',
+  );
+  await wizard.check();
+  await settled(window);
 
   await window.getByRole('button', { name: /Шаг 7: Характеристики/ }).click();
   await setAbilities(window, { Интеллект: 15, Телосложение: 14, Ловкость: 14 });
 
   await window.getByRole('button', { name: /Шаг 11: Заклинания/ }).click();
-  // Сл = 8 + мастерство 2 + Инт (15 + 1 → +3) = 13.
-  await expect(window.getByTestId('dc-class:wizard')).toHaveText('13');
+  // Сл = 8 + мастерство 2 + Инт 15 (+2) = 12.
+  await expect(window.getByTestId('dc-class:wizard')).toHaveText('12');
   await checkFirst(window, 'class:wizard#cantrips', 3);
   await expect(window.locator('[data-choice="class:wizard#cantrips"]')).toContainText(
     'Выбрано 3 из 3',
@@ -256,11 +299,11 @@ test('смена класса сбрасывает выборы; волшебн�
   await expect(window.locator('[data-choice="class:wizard#spellbook"]')).toContainText(
     'Выбрано 6 из 6',
   );
-  // Подготовленные — только из книги: Инт +3 + уровень 1 = 4.
+  // Подготовленные — только из книги: Инт +2 + уровень 1 = 3.
   const prepared = window.locator('[data-choice="class:wizard#prepared"]');
   await expect(prepared.locator('input[type=checkbox]')).toHaveCount(6);
-  await checkFirst(window, 'class:wizard#prepared', 4);
-  await expect(prepared).toContainText('Выбрано 4 из 4');
+  await checkFirst(window, 'class:wizard#prepared', 3);
+  await expect(prepared).toContainText('Выбрано 3 из 3');
   await expect(window.getByRole('list', { name: 'Что исправить на этом шаге' })).toHaveCount(0);
   await snapshot(window, 'creator-wizard-spells');
 });
