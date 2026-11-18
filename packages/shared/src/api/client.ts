@@ -36,7 +36,11 @@ import {
   characterPreviewResponseSchema,
   characterResponseSchema,
   creatorCatalogResponseSchema,
+  portraitResponseSchema,
+  type CharacterDetails,
   type CharacterPreviewResponse,
+  type PortraitBorder,
+  type PortraitResponse,
   type CreatorCatalogResponse,
   type CharacterListParams,
   type CharacterListResponse,
@@ -84,11 +88,21 @@ export interface ApiClient {
   character(id: string): Promise<CharacterResponse>;
   /** Новый черновик; `build` — сборка `character-build/v1`. */
   createCharacter(build: unknown): Promise<CharacterResponse>;
-  updateCharacter(id: string, build: unknown): Promise<CharacterResponse>;
+  /** Сборка целиком; `details` — описание (без него — прежнее). */
+  updateCharacter(
+    id: string,
+    build: unknown,
+    details?: CharacterDetails,
+  ): Promise<CharacterResponse>;
   deleteCharacter(id: string): Promise<void>;
   /** Расчёт листа без сохранения: без `build` — сохранённой сборки. */
   previewCharacter(id: string, build?: unknown): Promise<CharacterPreviewResponse>;
   finalizeCharacter(id: string): Promise<CharacterResponse>;
+  /** Портрет (Р38): `null` — портрета нет. */
+  portrait(id: string): Promise<PortraitResponse | null>;
+  /** Записать итоговый PNG 128×128 (base64). */
+  savePortrait(id: string, png: string, border: PortraitBorder): Promise<PortraitResponse>;
+  deletePortrait(id: string): Promise<void>;
   /** Расы, классы, подклассы и предыстории для конструктора (часть Г2). */
   creatorCatalog(): Promise<CreatorCatalogResponse>;
 }
@@ -110,7 +124,7 @@ export function createApiClient(
   fetchImpl: typeof fetch = (input, init) => fetch(input, init),
 ): ApiClient {
   async function send<T extends z.ZodType>(
-    method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
+    method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE',
     path: string,
     schema: T,
     body?: unknown,
@@ -174,8 +188,13 @@ export function createApiClient(
       get(`/api/characters${toQueryString(params)}`, characterListResponseSchema),
     character: (id) => get(characterPath(id), characterResponseSchema),
     createCharacter: (build) => send('POST', '/api/characters', characterResponseSchema, { build }),
-    updateCharacter: (id, build) =>
-      send('PATCH', characterPath(id), characterResponseSchema, { build }),
+    updateCharacter: (id, build, details) =>
+      send(
+        'PATCH',
+        characterPath(id),
+        characterResponseSchema,
+        details === undefined ? { build } : { build, details },
+      ),
     deleteCharacter: async (id) => {
       await send('DELETE', characterPath(id), characterDeleteResponseSchema);
     },
@@ -188,6 +207,19 @@ export function createApiClient(
       ),
     finalizeCharacter: (id) =>
       send('POST', `${characterPath(id)}/finalize`, characterResponseSchema),
+    portrait: async (id) => {
+      try {
+        return await get(`${characterPath(id)}/portrait`, portraitResponseSchema);
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 404) return null;
+        throw error;
+      }
+    },
+    savePortrait: (id, png, border) =>
+      send('PUT', `${characterPath(id)}/portrait`, portraitResponseSchema, { png, border }),
+    deletePortrait: async (id) => {
+      await send('DELETE', `${characterPath(id)}/portrait`, characterDeleteResponseSchema);
+    },
     creatorCatalog: () => get('/api/creator/catalog', creatorCatalogResponseSchema),
   };
 }

@@ -1,3 +1,4 @@
+import type { CharacterDetails } from '@koster/shared';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router';
 import { useApi } from '../api/api-context';
@@ -14,7 +15,7 @@ import {
 } from '../characters/SheetSections';
 import { engineResult, sortedIssues, STATUS_TEXT, summaryLine } from '../characters/sheet-format';
 import { Badge, Skeleton } from '../components/Feedback';
-import { Icon } from '../components/Icon';
+import { Portrait } from '../components/Portrait';
 import { QueryError } from '../components/QueryError';
 import { Screen, Toolbar } from '../components/Screen';
 
@@ -67,9 +68,11 @@ export function CharacterSheet() {
       <div className="sheet-layout">
         <aside className="sheet-aside" aria-label="Характеристики и навыки">
           <header className="sheet-identity">
-            <span className="portrait-placeholder" aria-hidden="true">
-              <Icon name="person" size="large" />
-            </span>
+            <Portrait
+              characterId={character.id}
+              updatedAt={character.portraitUpdatedAt}
+              size="large"
+            />
             <div>
               <h1>{name}</h1>
               <p className="muted" data-testid="sheet-summary">
@@ -103,9 +106,11 @@ export function CharacterSheet() {
           >
             <h2>Проверка сборки</h2>
             <p data-testid="sheet-validity">
-              {canFinalize
-                ? 'Ошибок нет: персонажа можно сделать готовым.'
-                : `Ошибок: ${errors}. Персонаж остаётся черновиком.`}
+              {character.status === 'final'
+                ? 'Персонаж готов: ошибок нет.'
+                : canFinalize
+                  ? 'Ошибок нет: персонажа можно сделать готовым.'
+                  : `Ошибок: ${errors}. Персонаж остаётся черновиком.`}
             </p>
             {issues.length > 0 && (
               <ul className="issue-list" data-testid="issues">
@@ -129,8 +134,44 @@ export function CharacterSheet() {
           <FeaturesSection sheet={sheet} names={names} />
           <EquipmentSection sheet={sheet} />
           <ReviewSection sheet={sheet} names={names} />
+          <DetailsSection details={character.details} />
         </main>
       </div>
     </Screen>
+  );
+}
+
+const DETAIL_LABELS = [
+  ['Возраст', 'age'],
+  ['Рост', 'height'],
+  ['Вес', 'weight'],
+  ['Внешность', 'appearance'],
+  ['Черты характера', 'traits'],
+  ['Идеалы', 'ideals'],
+  ['Привязанности', 'bonds'],
+  ['Слабости', 'flaws'],
+  ['История', 'backstory'],
+] as const;
+
+/** Описание персонажа (часть Г3): только заполненные поля. */
+function DetailsSection({ details }: { details: CharacterDetails }) {
+  const filled = DETAIL_LABELS.filter(([, key]) => details[key].trim() !== '');
+  if (filled.length === 0) return null;
+  return (
+    <section
+      className="sheet-section sheet-details"
+      aria-label="Описание"
+      data-testid="sheet-details"
+    >
+      <h2>Описание</h2>
+      <dl>
+        {filled.map(([label, key]) => (
+          <div key={key}>
+            <dt>{label}</dt>
+            <dd>{details[key]}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

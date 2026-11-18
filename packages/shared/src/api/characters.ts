@@ -18,13 +18,59 @@ export type CharacterListParams = {
   pageSize?: number;
 };
 
-/** Тело `POST /api/characters` и `PATCH /api/characters/:id`: сборка целиком. */
-export const characterWriteBodySchema = z.strictObject({ build: z.unknown() });
+const text = (max: number) => z.string().max(max).default('');
+
+/**
+ * Описание персонажа (`character-details/v1`, часть Г3): повествовательные поля, которые
+ * движку не нужны. Хранится в строке `characters` рядом со сборкой (предварительно).
+ */
+export const characterDetailsSchema = z.strictObject({
+  schemaVersion: z.literal('character-details/v1').default('character-details/v1'),
+  age: text(40),
+  height: text(40),
+  weight: text(40),
+  appearance: text(4000),
+  traits: text(4000),
+  ideals: text(4000),
+  bonds: text(4000),
+  flaws: text(4000),
+  backstory: text(20000),
+});
+export type CharacterDetails = z.infer<typeof characterDetailsSchema>;
+export const emptyCharacterDetails = (): CharacterDetails => characterDetailsSchema.parse({});
+
+/**
+ * Тело `POST /api/characters` и `PATCH /api/characters/:id`: сборка целиком; описание —
+ * если передано (иначе прежнее).
+ */
+export const characterWriteBodySchema = z.strictObject({
+  build: z.unknown(),
+  details: characterDetailsSchema.optional(),
+});
 
 /** Тело `POST /api/characters/:id/preview`: без сборки — расчёт сохранённой. */
 export const characterPreviewBodySchema = z
   .strictObject({ build: z.unknown().optional() })
   .optional();
+
+/** Цвета обводки портрета (Р38, Р86): основной и второй. */
+export const PORTRAIT_BORDERS = ['#263751', '#8C3528'] as const;
+export type PortraitBorder = (typeof PORTRAIT_BORDERS)[number];
+/** Размер портрета, обводка внутри и место персонажа (Р38). */
+export const PORTRAIT_SIZE = 128;
+export const PORTRAIT_FRAME = 5;
+
+/** Тело `PUT /api/characters/:id/portrait`: итоговый PNG 128×128 в base64. */
+export const portraitWriteBodySchema = z.strictObject({
+  png: z.base64().max(400_000),
+  border: z.enum(PORTRAIT_BORDERS),
+});
+export const portraitResponseSchema = z.object({
+  png: z.string(),
+  border: z.enum(PORTRAIT_BORDERS),
+  updatedAt: z.string(),
+});
+export type PortraitResponse = z.infer<typeof portraitResponseSchema>;
 
 const ref = z.object({ id: z.string(), revision: z.number().int() });
 
@@ -41,6 +87,8 @@ export const characterSummarySchema = z.object({
   createdAt: z.string(),
   updatedAt: z.string(),
   finalizedAt: z.string().nullable(),
+  /** Время изменения портрета; `null` — портрета нет (пиктограмма). */
+  portraitUpdatedAt: z.string().nullable(),
 });
 export type CharacterSummary = z.infer<typeof characterSummarySchema>;
 
@@ -74,6 +122,7 @@ export const characterResponseSchema = characterComputedSchema.extend({
     build: z.unknown(),
     /** Версия каталога при последней записи. */
     catalogVersion: z.string().nullable(),
+    details: characterDetailsSchema,
   }),
 });
 export type CharacterResponse = z.infer<typeof characterResponseSchema>;

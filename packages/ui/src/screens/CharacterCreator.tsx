@@ -1,5 +1,5 @@
 import type { CatalogRef, CharacterBuild, CharacterSheet, EngineResult } from '@koster/rules';
-import type { CharacterResponse, CreatorCatalogResponse } from '@koster/shared';
+import type { CharacterDetails, CharacterResponse, CreatorCatalogResponse } from '@koster/shared';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
@@ -84,6 +84,11 @@ function CreatorEditor({
   const queryClient = useQueryClient();
   const [params, setParams] = useSearchParams();
   const [build, setBuild] = useState(() => loaded.character.build as CharacterBuild);
+  const [details, setDetails] = useState<CharacterDetails>(() => loaded.character.details);
+  const [portraitUpdatedAt, setPortraitUpdatedAt] = useState(
+    () => loaded.character.portraitUpdatedAt,
+  );
+  const [finalizeError, setFinalizeError] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -109,15 +114,19 @@ function CreatorEditor({
   const names = preview.data?.names ?? loaded.names;
   const byStep = useMemo(() => issuesByStep(issues, sheet?.choices ?? []), [issues, sheet]);
 
-  // Сохранение черновика: после паузы в правках — PATCH; при уходе с экрана — сразу,
-  // и список «Моих персонажей» обновляется, когда запись дошла.
-  const [savedJson, setSavedJson] = useState(() => JSON.stringify(loaded.character.build));
-  const latest = useRef({ build, buildJson, savedJson });
+  // Сохранение черновика (сборка и описание): после паузы в правках — PATCH; при уходе
+  // с экрана — сразу, и список «Моих персонажей» обновляется, когда запись дошла.
+  type Draft = { build: CharacterBuild; details: CharacterDetails };
+  const draftJson = JSON.stringify({ build, details });
+  const [savedJson, setSavedJson] = useState(() =>
+    JSON.stringify({ build: loaded.character.build, details: loaded.character.details }),
+  );
+  const latest = useRef({ build, details, draftJson, savedJson });
   useEffect(() => {
-    latest.current = { build, buildJson, savedJson };
-  }, [build, buildJson, savedJson]);
+    latest.current = { build, details, draftJson, savedJson };
+  }, [build, details, draftJson, savedJson]);
   const save = useMutation({
-    mutationFn: (next: CharacterBuild) => api.updateCharacter(id, next),
+    mutationFn: (next: Draft) => api.updateCharacter(id, next.build, next.details),
     onSuccess: async (_data, next) => {
       setSavedJson(JSON.stringify(next));
       await queryClient.invalidateQueries({ queryKey: ['characters'] });
@@ -125,16 +134,16 @@ function CreatorEditor({
   });
   const saveNow = save.mutate;
   useEffect(() => {
-    if (buildJson === savedJson) return;
-    const timer = window.setTimeout(() => saveNow(build), SAVE_DELAY);
+    if (draftJson === savedJson) return;
+    const timer = window.setTimeout(() => saveNow({ build, details }), SAVE_DELAY);
     return () => window.clearTimeout(timer);
-  }, [build, buildJson, savedJson, saveNow]);
+  }, [build, details, draftJson, savedJson, saveNow]);
   useEffect(
     () => () => {
-      const { build: last, buildJson: lastJson, savedJson: lastSaved } = latest.current;
-      if (lastJson !== lastSaved) {
+      const { build: last, details: lastDetails, draftJson: lastJson } = latest.current;
+      if (lastJson !== latest.current.savedJson) {
         void api
-          .updateCharacter(id, last)
+          .updateCharacter(id, last, lastDetails)
           .then(() => queryClient.invalidateQueries({ queryKey: ['characters'] }));
       }
     },
@@ -143,9 +152,29 @@ function CreatorEditor({
   const saveState =
     save.isError && !save.isPending
       ? 'error'
-      : buildJson !== savedJson || save.isPending
+      : draftJson !== savedJson || save.isPending
         ? 'saving'
         : 'saved';
+
+  // «Завершить» (часть Г3): дописать черновик, если есть несохранённое, затем `/finalize`;
+  // дальше — лист персонажа.
+  const finalize = useMutation({
+    mutationFn: async () => {
+      const { build: last, details: lastDetails, draftJson: lastJson } = latest.current;
+      if (lastJson !== latest.current.savedJson || save.isPending) {
+        await api.updateCharacter(id, last, lastDetails);
+        latest.current.savedJson = lastJson;
+        setSavedJson(lastJson);
+      }
+      return api.finalizeCharacter(id);
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['characters'] });
+      await queryClient.invalidateQueries({ queryKey: ['character', id] });
+      void navigate(`/characters/${encodeURIComponent(id)}`);
+    },
+    onError: (error) => setFinalizeError(error.message),
+  });
 
   const heading = useRef<HTMLHeadingElement>(null);
   const goToIndex = useCallback(
@@ -163,6 +192,18 @@ function CreatorEditor({
   const update = useCallback((change: (build: CharacterBuild) => CharacterBuild) => {
     setBuild((prev) => change(prev));
   }, []);
+  const updateDetails = useCallback((change: Partial<CharacterDetails>) => {
+    setDetails((prev) => ({ ...prev, ...change }));
+  }, []);
+  const portraitChanged = useCallback(
+    async (updatedAt: string | null) => {
+      setPortraitUpdatedAt(updatedAt);
+      // Предупреждение «нет портрета» добавляет сервер — пересчитать проверку.
+      await queryClient.invalidateQueries({ queryKey: ['creator-preview', id] });
+      await queryClient.invalidateQueries({ queryKey: ['characters'] });
+    },
+    [id, queryClient],
+  );
 
   /** Смена с подтверждением: что пропадёт — списком (Решения Д1). */
   const withConfirm = (title: string, items: string[], label: string, apply: () => void) => {
@@ -178,6 +219,11 @@ function CreatorEditor({
     sheet,
     issues,
     names,
+    characterId: id,
+    details,
+    updateDetails,
+    portraitUpdatedAt,
+    portraitChanged,
     goTo: (key) => goToIndex(stepIndex(key)),
     changeRace: (race: CatalogRef | null) => {
       if (race?.id === build.race?.id) return;
@@ -224,6 +270,14 @@ function CreatorEditor({
   });
   const done = items.filter((item) => item.state === 'done').length;
   const errorCount = issues.filter((issue) => issue.severity === 'error').length;
+  const isLast = current === STEPS.length - 1;
+  const finalizeReason = !result
+    ? 'Проверка ещё считается'
+    : errorCount > 0
+      ? `Сначала исправьте ошибки: ${errorCount}`
+      : !result.canFinalize
+        ? 'Ручной режим каталога: завершить нельзя'
+        : undefined;
 
   return (
     <Screen
@@ -237,9 +291,12 @@ function CreatorEditor({
               icon="check"
               loading={save.isPending}
               onClick={() =>
-                save.mutate(build, {
-                  onSuccess: () => setToast('Черновик сохранён в «Моих персонажах».'),
-                })
+                save.mutate(
+                  { build, details },
+                  {
+                    onSuccess: () => setToast('Черновик сохранён в «Моих персонажах».'),
+                  },
+                )
               }
             >
               Сохранить черновик
@@ -272,7 +329,13 @@ function CreatorEditor({
           {step.key !== 'review' && <StepIssues issues={byStep.get(step.key) ?? []} />}
           <StepView step={step.key} ctx={ctx} />
         </main>
-        <Summary sheet={sheet} names={names} errors={errorCount} />
+        <Summary
+          characterId={id}
+          portraitUpdatedAt={portraitUpdatedAt}
+          sheet={sheet}
+          names={names}
+          errors={errorCount}
+        />
       </div>
       <footer className="creator-footer">
         <Button disabled={current === 0} onClick={() => goToIndex(current - 1)}>
@@ -286,7 +349,22 @@ function CreatorEditor({
               ? 'Не сохранено — повторите'
               : 'Черновик сохранён'}
         </span>
-        {current < STEPS.length - 1 && (
+        {isLast ? (
+          <Button
+            variant="primary"
+            icon="check"
+            data-testid="finalize"
+            loading={finalize.isPending}
+            disabledReason={finalizeReason}
+            error={finalizeError ?? undefined}
+            onClick={() => {
+              setFinalizeError(null);
+              finalize.mutate();
+            }}
+          >
+            Завершить
+          </Button>
+        ) : (
           <Button variant="primary" onClick={() => goToIndex(current + 1)}>
             Дальше →
           </Button>
@@ -315,7 +393,7 @@ function CreatorEditor({
         confirmLabel="Да, удалить черновик"
         onCancel={() => setDeleting(false)}
         onConfirm={() => {
-          latest.current.savedJson = latest.current.buildJson;
+          latest.current.savedJson = latest.current.draftJson;
           void api.deleteCharacter(id).then(async () => {
             await queryClient.invalidateQueries({ queryKey: ['characters'] });
             void navigate('/characters');

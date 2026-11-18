@@ -22,7 +22,7 @@ export { listReference, referenceFacets } from './catalog/reference-queries.ts';
 export { searchCatalog } from './catalog/search-queries.ts';
 export { levelLabel, listSpells, spellFacets } from './catalog/spell-queries.ts';
 export * as userSchema from './user/schema.ts';
-export type { CharacterRow, NewCharacterRow } from './user/schema.ts';
+export type { CharacterRow, NewCharacterRow, PortraitRow } from './user/schema.ts';
 export {
   openUserDb,
   userMigrationsFolder,
@@ -33,9 +33,13 @@ export {
 } from './user/open.ts';
 export {
   deleteCharacterRow,
+  deletePortraitRow,
   insertCharacterRow,
   listCharacterRows,
+  portraitTimes,
   readCharacterRow,
+  readPortraitRow,
   updateCharacterRow,
+  upsertPortraitRow,
   type CharacterStatus,
 } from './user/characters.ts';

@@ -6,8 +6,11 @@ import {
   deleteCharacterRow,
   insertCharacterRow,
   listCharacterRows,
+  portraitTimes,
   readCharacterRow,
+  readPortraitRow,
   updateCharacterRow,
+  upsertPortraitRow,
 } from './characters.ts';
 import { openUserDb, userMigrationsFolder } from './open.ts';
 import type { NewCharacterRow } from './schema.ts';
@@ -121,6 +124,32 @@ describe('user.db', () => {
 
     deleteCharacterRow(connection, 'a');
     expect(readCharacterRow(connection, 'a')).toBeNull();
+    connection.close();
+  });
+
+  it('портреты: запись, замена, CHECK цвета, удаление вместе с персонажем', () => {
+    const { connection } = openUserDb(path.join(folder, 'user.db'), {
+      backupDir: path.join(folder, 'backups'),
+    });
+    insertCharacterRow(connection, row('a', '2026-11-07T10:00:00.000Z'));
+    expect(readCharacterRow(connection, 'a')?.detailsJson).toBe('{}');
+    const png = Buffer.from([1, 2, 3]);
+    upsertPortraitRow(connection, { characterId: 'a', png, border: '#263751', updatedAt: 't1' });
+    upsertPortraitRow(connection, {
+      characterId: 'a',
+      png: Buffer.from([4]),
+      border: '#8C3528',
+      updatedAt: 't2',
+    });
+    const stored = readPortraitRow(connection, 'a');
+    expect(stored?.border).toBe('#8C3528');
+    expect([...(stored?.png ?? [])]).toEqual([4]);
+    expect(portraitTimes(connection, ['a', 'b'])).toEqual(new Map([['a', 't2']]));
+    expect(() =>
+      upsertPortraitRow(connection, { characterId: 'a', png, border: '#000000', updatedAt: 't' }),
+    ).toThrow(/CHECK/);
+    deleteCharacterRow(connection, 'a');
+    expect(readPortraitRow(connection, 'a')).toBeNull();
     connection.close();
   });
 });

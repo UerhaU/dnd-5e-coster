@@ -5,6 +5,8 @@ import {
   characterComputedSchema,
   characterListResponseSchema,
   characterResponseSchema,
+  emptyCharacterDetails,
+  portraitResponseSchema,
 } from '@koster/shared';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -358,6 +360,7 @@ describe('CORS для записи', () => {
     expect(response.statusCode).toBe(204);
     expect(response.headers['access-control-allow-origin']).toBe('app://koster');
     expect(response.headers['access-control-allow-methods']).toContain('PATCH');
+    expect(response.headers['access-control-allow-methods']).toContain('PUT');
     expect(response.headers['access-control-allow-headers']).toBe('Content-Type');
   });
 
@@ -369,5 +372,140 @@ describe('CORS для записи', () => {
     });
     expect(response.headers['access-control-allow-origin']).toBeUndefined();
     expect(response.headers['access-control-allow-methods']).toBeUndefined();
+  });
+});
+
+/** Заголовок PNG нужного размера: сервер проверяет подпись и IHDR. */
+function pngHeader(width: number, height: number): string {
+  const png = Buffer.alloc(33);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png, 0);
+  png.writeUInt32BE(13, 8);
+  png.write('IHDR', 12, 'latin1');
+  png.writeUInt32BE(width, 16);
+  png.writeUInt32BE(height, 20);
+  return png.toString('base64');
+}
+
+describe('портрет и описание (часть Г3)', () => {
+  it('описание пишется через POST и PATCH, без него — прежнее', async () => {
+    const details = { ...emptyCharacterDetails(), appearance: 'Высокая, в зелёном плаще' };
+    const created = await server.inject({
+      method: 'POST',
+      url: '/api/characters',
+      body: { build: rangerBuild(), details },
+    });
+    const id = characterResponseSchema.parse(created.json()).character.id;
+    expect(characterResponseSchema.parse(created.json()).character.details.appearance).toBe(
+      'Высокая, в зелёном плаще',
+    );
+    await server.inject({
+      method: 'PATCH',
+      url: `/api/characters/${id}`,
+      body: { build: rangerBuild() },
+    });
+    const kept = await server.inject({ method: 'GET', url: `/api/characters/${id}` });
+    expect(characterResponseSchema.parse(kept.json()).character.details.appearance).toBe(
+      'Высокая, в зелёном плаще',
+    );
+    const patched = await server.inject({
+      method: 'PATCH',
+      url: `/api/characters/${id}`,
+      body: { build: rangerBuild(), details: { ...details, backstory: 'Выросла в лесу' } },
+    });
+    expect(characterResponseSchema.parse(patched.json()).character.details).toMatchObject({
+      appearance: 'Высокая, в зелёном плаще',
+      backstory: 'Выросла в лесу',
+    });
+    const tooLong = await server.inject({
+      method: 'PATCH',
+      url: `/api/characters/${id}`,
+      body: { build: rangerBuild(), details: { ...details, age: 'x'.repeat(41) } },
+    });
+    expect(tooLong.statusCode).toBe(400);
+  });
+
+  it('без портрета — предупреждение, не ошибка; с портретом — предупреждения нет', async () => {
+    const { body } = await create();
+    const id = body.character.id;
+    expect(body.character.portraitUpdatedAt).toBeNull();
+    const warning = result(body).issues.find((i) => i.code === 'portrait_missing');
+    expect(warning).toMatchObject({ severity: 'warning', path: 'portrait' });
+    expect(result(body).canFinalize).toBe(true);
+    expect(
+      (await server.inject({ method: 'GET', url: `/api/characters/${id}/portrait` })).statusCode,
+    ).toBe(404);
+
+    const put = await server.inject({
+      method: 'PUT',
+      url: `/api/characters/${id}/portrait`,
+      body: { png: pngHeader(128, 128), border: '#8C3528' },
+    });
+    expect(put.statusCode).toBe(200);
+    const saved = portraitResponseSchema.parse(put.json());
+    expect(saved.border).toBe('#8C3528');
+
+    const got = portraitResponseSchema.parse(
+      (await server.inject({ method: 'GET', url: `/api/characters/${id}/portrait` })).json(),
+    );
+    expect(got.png).toBe(pngHeader(128, 128));
+    const opened = characterResponseSchema.parse(
+      (await server.inject({ method: 'GET', url: `/api/characters/${id}` })).json(),
+    );
+    expect(opened.character.portraitUpdatedAt).toBe(saved.updatedAt);
+    expect(result(opened).issues.some((i) => i.code === 'portrait_missing')).toBe(false);
+    const preview = await server.inject({ method: 'POST', url: `/api/characters/${id}/preview` });
+    expect(
+      result(characterComputedSchema.parse(preview.json())).issues.some(
+        (i) => i.code === 'portrait_missing',
+      ),
+    ).toBe(false);
+    const list = characterListResponseSchema.parse(
+      (await server.inject({ method: 'GET', url: '/api/characters' })).json(),
+    );
+    expect(list.items[0]?.portraitUpdatedAt).toBe(saved.updatedAt);
+
+    const removed = await server.inject({
+      method: 'DELETE',
+      url: `/api/characters/${id}/portrait`,
+    });
+    expect(removed.statusCode).toBe(200);
+    expect(
+      (await server.inject({ method: 'GET', url: `/api/characters/${id}/portrait` })).statusCode,
+    ).toBe(404);
+  });
+
+  it('портрет не PNG, не 128×128 или чужого цвета — 400; у несуществующего — 404', async () => {
+    const { body } = await create();
+    const url = `/api/characters/${body.character.id}/portrait`;
+    const put = (png: string, border = '#263751') =>
+      server.inject({ method: 'PUT', url, body: { png, border } });
+    expect((await put(Buffer.from('not a png at all, really').toString('base64'))).statusCode).toBe(
+      400,
+    );
+    const wrongSize = await put(pngHeader(64, 64));
+    expect(wrongSize.statusCode).toBe(400);
+    expect(errorOf(wrongSize).message).toContain('64×64');
+    expect((await put(pngHeader(128, 128), '#000000')).statusCode).toBe(400);
+    const missing = await server.inject({
+      method: 'PUT',
+      url: '/api/characters/nope/portrait',
+      body: { png: pngHeader(128, 128), border: '#263751' },
+    });
+    expect(missing.statusCode).toBe(404);
+  });
+
+  it('портрет удаляется вместе с черновиком', async () => {
+    const { body } = await create();
+    const id = body.character.id;
+    await server.inject({
+      method: 'PUT',
+      url: `/api/characters/${id}/portrait`,
+      body: { png: pngHeader(128, 128), border: '#263751' },
+    });
+    await server.inject({ method: 'DELETE', url: `/api/characters/${id}` });
+    const count = userDb.sqlite.prepare('select count(*) as n from portraits').get() as {
+      n: number;
+    };
+    expect(count.n).toBe(0);
   });
 });

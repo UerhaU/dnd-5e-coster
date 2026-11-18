@@ -858,3 +858,30 @@ kbd {
   font-family: var(--font-body);
   font-size: var(--font-size-micro);
 }
+
+/* ── Многострочное поле ───────────────────────────────── */
+.input--area {
+  min-height: calc(var(--layout-control-height) * 2.5);
+  resize: vertical;
+  font-family: inherit;
+  line-height: var(--line-height-body, 1.45);
+}
+
+/* ── Портрет (Р38): 128×128 или ровно вдвое меньше — ближайшим соседом ── */
+.portrait-image {
+  display: block;
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.portrait-placeholder.portrait--small,
+.portrait-image.portrait--small {
+  width: 64px;
+  height: 64px;
+}
+
+.portrait-placeholder.portrait--large,
+.portrait-image.portrait--large {
+  width: var(--portrait-canvas);
+  height: var(--portrait-canvas);
+}

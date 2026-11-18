@@ -1,4 +1,5 @@
 import {
+  portraitTimes,
   readCatalogInfo,
   type CatalogConnection,
   type CharacterRow,
@@ -11,7 +12,14 @@ import {
   type CharacterBuild,
   type EngineResult,
 } from '@koster/rules';
-import type { CharacterComputed, CharacterResponse, CharacterSummary } from '@koster/shared';
+import {
+  characterDetailsSchema,
+  emptyCharacterDetails,
+  type CharacterComputed,
+  type CharacterDetails,
+  type CharacterResponse,
+  type CharacterSummary,
+} from '@koster/shared';
 import { z } from 'zod';
 import { HttpError } from '../errors';
 import { catalogSnapshot, revisionExists } from './snapshot';
@@ -64,9 +72,14 @@ function catalogVersion(catalog: CatalogConnection): string | null {
  * Расчёт листа. Ссылка на ревизию, которой нет в каталоге, — ручной режим
  * (раздел 5.3): лист по текущим ревизиям, предупреждение, финализировать нельзя.
  */
-export function computeBuild(catalog: CatalogConnection, build: CharacterBuild): Computed {
+export function computeBuild(
+  catalog: CatalogConnection,
+  build: CharacterBuild,
+  extra: { hasPortrait: boolean } | null = null,
+): Computed {
   const snapshot = catalogSnapshot(catalog);
   const result: EngineResult = computeCharacter(build, snapshot);
+  if (extra) result.issues.push(...portraitIssues(extra.hasPortrait));
   const missing = missingRefs(catalog, build);
   if (missing.length > 0) {
     result.issues.push({
@@ -91,6 +104,34 @@ export function computeBuild(catalog: CatalogConnection, build: CharacterBuild):
     ),
     catalogVersion: catalogVersion(catalog),
   };
+}
+
+/**
+ * Предупреждения вне движка (часть Г3): портрет необязателен (Р38), без него — пиктограмма.
+ * `path` — шаг «Портрет и описание» конструктора.
+ */
+export function portraitIssues(hasPortrait: boolean): EngineResult['issues'] {
+  return hasPortrait
+    ? []
+    : [
+        {
+          code: 'portrait_missing',
+          severity: 'warning',
+          message:
+            'Портрет не загружен — в списке и листе будет пиктограмма. Можно оставить на потом',
+          path: 'portrait',
+        },
+      ];
+}
+
+/** Описание из строки; повреждённое или пустое — пустые поля. */
+export function storedDetails(row: CharacterRow): CharacterDetails {
+  try {
+    const parsed = characterDetailsSchema.safeParse(JSON.parse(row.detailsJson));
+    return parsed.success ? parsed.data : emptyCharacterDetails();
+  } catch {
+    return emptyCharacterDetails();
+  }
 }
 
 /** Запись: каждая ссылка сборки должна существовать в каталоге (раздел 5.3). */
@@ -128,7 +169,11 @@ export function storedBuild(row: CharacterRow): CharacterBuild {
   return result.data;
 }
 
-export function summaryOf(catalog: CatalogConnection, row: CharacterRow): CharacterSummary {
+export function summaryOf(
+  catalog: CatalogConnection,
+  row: CharacterRow,
+  portraitUpdatedAt: string | null,
+): CharacterSummary {
   const { entries } = catalogSnapshot(catalog);
   const name = (id: string | null) => (id === null ? null : (entries.get(id)?.nameRu ?? id));
   return {
@@ -143,14 +188,30 @@ export function summaryOf(catalog: CatalogConnection, row: CharacterRow): Charac
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
     finalizedAt: row.finalizedAt,
+    portraitUpdatedAt,
   };
 }
 
-export function responseOf(catalog: CatalogConnection, row: CharacterRow): CharacterResponse {
+/** Время изменения портрета персонажа или `null`. */
+export function portraitTimeOf(users: UserDbConnection, id: string): string | null {
+  return portraitTimes(users, [id]).get(id) ?? null;
+}
+
+export function responseOf(
+  catalog: CatalogConnection,
+  users: UserDbConnection,
+  row: CharacterRow,
+): CharacterResponse {
   const build = storedBuild(row);
+  const portraitAt = portraitTimeOf(users, row.id);
   return {
-    character: { ...summaryOf(catalog, row), build, catalogVersion: row.catalogVersion },
-    ...computeBuild(catalog, build),
+    character: {
+      ...summaryOf(catalog, row, portraitAt),
+      build,
+      catalogVersion: row.catalogVersion,
+      details: storedDetails(row),
+    },
+    ...computeBuild(catalog, build, { hasPortrait: portraitAt !== null }),
   };
 }
 

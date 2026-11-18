@@ -1,5 +1,6 @@
 import type { Breakdown, CharacterSheet } from '@koster/rules';
 import { Icon } from '../components/Icon';
+import { Portrait } from '../components/Portrait';
 import { Tooltip } from '../components/Overlays';
 import {
   ABILITY_ORDER,
@@ -75,10 +76,14 @@ export function NumberTip({
 }
 
 export function Summary({
+  characterId,
+  portraitUpdatedAt,
   sheet,
   names,
   errors,
 }: {
+  characterId: string;
+  portraitUpdatedAt: string | null;
   sheet: CharacterSheet | null;
   names: Record<string, string>;
   errors: number;
@@ -99,9 +104,7 @@ export function Summary({
     <aside className="creator-summary" aria-label="Ваш персонаж" data-testid="creator-summary">
       <span className="eyebrow">Ваш персонаж</span>
       <div className="creator-summary__head">
-        <span className="portrait-stub" aria-hidden="true">
-          <Icon name="person" />
-        </span>
+        <Portrait characterId={characterId} updatedAt={portraitUpdatedAt} />
         <div>
           <h2>{sheet?.name || 'Без имени'}</h2>
           <p className="caption">{identity || 'Раса и класс не выбраны'}</p>

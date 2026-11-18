@@ -1,4 +1,10 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
+import {
+  useId,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from 'react';
 import { Icon } from './Icon';
 
 // Поля ввода «Гравюры» (components.html): подпись сверху, состояние — рамкой, знаком и текстом.
@@ -69,6 +75,37 @@ export function TextField({
       <input
         {...rest}
         className="input"
+        disabled={Boolean(disabled || disabledReason || loading)}
+        {...stateAttributes(noteId, { disabledReason, error, loading })}
+      />
+      <FieldNote id={noteId} error={error} reason={disabledReason} />
+    </label>
+  );
+}
+
+export interface TextAreaFieldProps
+  extends StateProps, Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'children'> {
+  label: ReactNode;
+}
+
+/** Многострочное поле с подписью: описание персонажа (часть Г3). */
+export function TextAreaField({
+  label,
+  disabledReason,
+  error,
+  loading,
+  disabled,
+  className,
+  ...rest
+}: TextAreaFieldProps) {
+  const noteId = useId();
+  return (
+    <label className={['field', loading && 'is-loading', className].filter(Boolean).join(' ')}>
+      <span className="field__label">{label}</span>
+      <textarea
+        rows={4}
+        {...rest}
+        className="input input--area"
         disabled={Boolean(disabled || disabledReason || loading)}
         {...stateAttributes(noteId, { disabledReason, error, loading })}
       />

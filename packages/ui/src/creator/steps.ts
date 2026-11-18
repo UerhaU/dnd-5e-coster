@@ -54,6 +54,7 @@ export function issueStep(issue: Issue, choices: readonly SheetChoice[]): StepKe
     return choice ? choiceStep(choice) : 'review';
   }
   if (path === 'name' || path === 'playerName') return 'basics';
+  if (path === 'portrait' || path.startsWith('details')) return 'portrait';
   if (path === 'race' || path === 'subrace') return 'race';
   if (path === 'background') return 'background';
   if (path === 'alignment') return 'alignment';

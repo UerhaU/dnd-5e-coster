@@ -5,11 +5,22 @@ import {
   type CharacterSheet,
   type Issue,
 } from '@koster/rules';
-import type { CharacterPreviewResponse, CreatorCatalogResponse } from '@koster/shared';
+import type {
+  CharacterDetails,
+  CharacterPreviewResponse,
+  CreatorCatalogResponse,
+} from '@koster/shared';
 import { useId, useState, type ReactNode } from 'react';
 import { Button } from '../components/Button';
 import { Badge, EmptyState } from '../components/Feedback';
-import { NumberStepper, Radio, SearchField, SelectField, TextField } from '../components/Fields';
+import {
+  NumberStepper,
+  Radio,
+  SearchField,
+  SelectField,
+  TextAreaField,
+  TextField,
+} from '../components/Fields';
 import { Icon } from '../components/Icon';
 import {
   ABILITY_ORDER,
@@ -24,6 +35,7 @@ import { answerOf, setAnswer, type SheetChoice } from './build-edit';
 import { ChoiceField } from './ChoiceField';
 import { ALIGNMENTS, STEPS, choiceStep, issueStep, type StepKey } from './steps';
 import { NumberTip } from './Summary';
+import { PortraitPicker } from './PortraitPicker';
 
 // Содержимое 13 шагов (макет 04-creator.html). Числа — только из ответа движка;
 // здесь — ввод игрока и показ листа.
@@ -42,6 +54,13 @@ export interface StepContext {
   changeSubclass: (subclass: CatalogRef | null) => void;
   changeBackground: (background: CatalogRef | null) => void;
   goTo: (step: StepKey) => void;
+  characterId: string;
+  /** Описание персонажа (часть Г3): сохраняется вместе со сборкой. */
+  details: CharacterDetails;
+  updateDetails: (change: Partial<CharacterDetails>) => void;
+  /** Время изменения портрета; `null` — портрета нет. */
+  portraitUpdatedAt: string | null;
+  portraitChanged: (updatedAt: string | null) => Promise<void>;
 }
 
 const refOf = (item: { id: string; revision: number }): CatalogRef => ({
@@ -751,46 +770,165 @@ function SpellsStep({ ctx }: { ctx: StepContext }) {
   );
 }
 
-function PortraitStep() {
+/** Поля описания: подпись, ключ, длина (как в `characterDetailsSchema`). */
+const DETAIL_SHORT = [
+  ['Возраст', 'age'],
+  ['Рост', 'height'],
+  ['Вес', 'weight'],
+] as const;
+const DETAIL_LONG = [
+  ['Черты характера', 'traits'],
+  ['Идеалы', 'ideals'],
+  ['Привязанности', 'bonds'],
+  ['Слабости', 'flaws'],
+] as const;
+
+function PortraitStep({ ctx }: { ctx: StepContext }) {
+  const { details, updateDetails } = ctx;
   return (
-    <EmptyState icon="person" title="Портрет и описание — в части Г3" testId="portrait-later">
-      Загрузка PNG с пикселизацией 128×128 и повествовательные поля появятся в следующей части. Шаг
-      можно пропустить: портрет необязателен.
-    </EmptyState>
+    <div className="portrait-step">
+      <PortraitPicker
+        characterId={ctx.characterId}
+        updatedAt={ctx.portraitUpdatedAt}
+        onChanged={ctx.portraitChanged}
+      />
+      <div className="portrait-step__look">
+        <TextAreaField
+          label="Внешность"
+          placeholder="Своими словами"
+          maxLength={4000}
+          value={details.appearance}
+          onChange={(event) => updateDetails({ appearance: event.target.value })}
+        />
+        <div className="portrait-step__sizes">
+          {DETAIL_SHORT.map(([label, key]) => (
+            <TextField
+              key={key}
+              label={label}
+              maxLength={40}
+              value={details[key]}
+              onChange={(event) => updateDetails({ [key]: event.target.value })}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="portrait-step__traits">
+        {DETAIL_LONG.map(([label, key]) => (
+          <TextAreaField
+            key={key}
+            label={label}
+            rows={3}
+            maxLength={4000}
+            value={details[key]}
+            onChange={(event) => updateDetails({ [key]: event.target.value })}
+          />
+        ))}
+      </div>
+      <TextAreaField
+        className="portrait-step__wide"
+        label="История"
+        placeholder="История вашего персонажа"
+        rows={6}
+        maxLength={20000}
+        value={details.backstory}
+        onChange={(event) => updateDetails({ backstory: event.target.value })}
+      />
+      <p className="caption portrait-step__wide">
+        Описание и портрет необязательны и сохраняются вместе с черновиком.
+      </p>
+    </div>
   );
 }
 
+/**
+ * Проверка (раздел 20 документа движка): ошибки движка блокируют «Завершить»,
+ * предупреждения — нет. Группы — по шагам, у каждой — переход к шагу.
+ */
 function ReviewStep({ ctx }: { ctx: StepContext }) {
-  const issues = ctx.preview ? (ctx.preview.result as { issues: Issue[] }).issues : [];
+  const issues = ctx.issues;
   const choices = ctx.sheet?.choices ?? [];
   const errors = issues.filter((issue) => issue.severity === 'error');
   const warnings = issues.filter((issue) => issue.severity === 'warning');
+  const groups = STEPS.map((step) => ({
+    step,
+    items: [...errors, ...warnings].filter((issue) => issueStep(issue, choices) === step.key),
+  })).filter((group) => group.items.length > 0);
+  const sheet = ctx.sheet;
+  const ready = ctx.preview !== undefined && errors.length === 0;
   return (
-    <>
-      <p>
-        Полный экран проверки и кнопка «Завершить» — в части Г3. Здесь — что осталось исправить.
-      </p>
-      <p>
-        <Badge tone={errors.length > 0 ? 'error' : 'success'}>Ошибок: {errors.length}</Badge>{' '}
-        <Badge tone="warning">Предупреждений: {warnings.length}</Badge>
-      </p>
-      <ul className="review-list" data-testid="review-list">
-        {[...errors, ...warnings].map((issue, index) => {
-          const step = issueStep(issue, choices);
-          const title = STEPS.find((s) => s.key === step)?.title ?? '';
-          return (
-            <li key={`${issue.code}-${index}`} className={`is-${issue.severity}`}>
-              <span>{issue.message}</span>
-              {step !== 'review' && (
-                <Button variant="quiet" onClick={() => ctx.goTo(step)}>
-                  К шагу «{title}»
+    <div className="review" data-testid="review">
+      <p>Красные строки требуют исправления. Предупреждения можно оставить.</p>
+      <div
+        className={`review__verdict ${ready ? 'is-ready' : 'is-blocked'}`}
+        role="status"
+        data-testid="review-verdict"
+      >
+        <Icon name={ready ? 'check' : 'lock'} />
+        <div>
+          <strong>
+            {ctx.preview === undefined
+              ? 'Проверка считается…'
+              : ready
+                ? 'Персонаж готов'
+                : `Нельзя завершить: ошибок — ${errors.length}`}
+          </strong>
+          <p className="caption">
+            {ready
+              ? `Нажмите «Завершить» внизу экрана. Предупреждений: ${warnings.length}.`
+              : `Исправьте ошибки на шагах ниже. Предупреждений: ${warnings.length}.`}
+          </p>
+        </div>
+        <span className="review__badges">
+          <Badge tone={errors.length > 0 ? 'error' : 'success'}>Ошибок: {errors.length}</Badge>{' '}
+          <Badge tone="warning">Предупреждений: {warnings.length}</Badge>
+        </span>
+      </div>
+      {sheet && (
+        <ul className="review-list review-list--auto">
+          <li className="is-ok">
+            <span aria-hidden="true">✓</span> Автоматически: общий уровень {sheet.level}, бонус
+            мастерства {signed(sheet.proficiencyBonus.total)}.
+          </li>
+        </ul>
+      )}
+      {groups.map(({ step, items }) => {
+        const blocking = items.some((issue) => issue.severity === 'error');
+        return (
+          <section
+            key={step.key}
+            className={`review-group ${blocking ? 'is-error' : 'is-warning'}`}
+            aria-label={`Шаг «${step.title}»`}
+            data-testid={`review-group-${step.key}`}
+          >
+            <header className="review-group__head">
+              <h3>
+                <span aria-hidden="true">{blocking ? '!' : '△'}</span>{' '}
+                {step.key === 'review'
+                  ? 'Общее'
+                  : blocking
+                    ? `Не завершён шаг «${step.title}»`
+                    : `Шаг «${step.title}»`}
+              </h3>
+              {step.key !== 'review' && (
+                <Button variant="quiet" onClick={() => ctx.goTo(step.key)}>
+                  К шагу «{step.title}» →
                 </Button>
               )}
-            </li>
-          );
-        })}
-      </ul>
-    </>
+            </header>
+            <ul className="review-list">
+              {items.map((issue, index) => (
+                <li key={`${issue.code}-${index}`} className={`is-${issue.severity}`}>
+                  <span className="visually-hidden">
+                    {issue.severity === 'error' ? 'Ошибка: ' : 'Предупреждение: '}
+                  </span>
+                  {issue.message}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
@@ -819,7 +957,7 @@ export function StepView({ step, ctx }: { step: StepKey; ctx: StepContext }) {
     case 'spells':
       return <SpellsStep ctx={ctx} />;
     case 'portrait':
-      return <PortraitStep />;
+      return <PortraitStep ctx={ctx} />;
     case 'review':
       return <ReviewStep ctx={ctx} />;
   }

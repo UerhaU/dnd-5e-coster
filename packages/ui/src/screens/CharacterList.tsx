@@ -7,7 +7,7 @@ import { STATUS_TEXT, summaryLine, updatedText } from '../characters/sheet-forma
 import { Button, buttonClass } from '../components/Button';
 import { EmptyState, Skeleton } from '../components/Feedback';
 import { SearchField } from '../components/Fields';
-import { Icon } from '../components/Icon';
+import { Portrait } from '../components/Portrait';
 import { ConfirmDialog } from '../components/Overlays';
 import { QueryError } from '../components/QueryError';
 import { Screen, Toolbar } from '../components/Screen';
@@ -148,9 +148,10 @@ export function CharacterList() {
                         className="character-record__link"
                         to={`/characters/${encodeURIComponent(character.id)}`}
                       >
-                        <span className="portrait-placeholder" aria-hidden="true">
-                          <Icon name="person" size="large" />
-                        </span>
+                        <Portrait
+                          characterId={character.id}
+                          updatedAt={character.portraitUpdatedAt}
+                        />
                         <span className="character-record__main">
                           <span className="character-record__name">{name}</span>
                           <span className="muted">{summaryLine(character)}</span>

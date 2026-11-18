@@ -15,6 +15,7 @@ const summary: CharacterSummary = {
   createdAt: '2026-11-07T10:00:00.000Z',
   updatedAt: '2026-11-07T10:00:00.000Z',
   finalizedAt: null,
+  portraitUpdatedAt: null,
 };
 
 describe('подписи листа', () => {

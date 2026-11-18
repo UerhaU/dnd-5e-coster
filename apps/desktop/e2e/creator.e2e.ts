@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { launchBuiltApp, type RunningApp } from './app';
+import { stripesPng } from './png';
 
 // Данные — те, что есть и в полном, и в тестовом каталоге (data/fixtures, CI): горный
 // дварф, воин, варвар, народный герой. Волшебника в тестовом каталоге нет — его сценарий
@@ -9,6 +10,8 @@ import { launchBuiltApp, type RunningApp } from './app';
 // Конструктор персонажа (этап 4.1, часть Г2): воин проходит все 13 шагов, черновик
 // сохраняется в user.db и открывается в «Моих персонажах»; волшебник выбирает заговоры
 // и заклинания; смена класса сбрасывает выборы с подтверждением; все шаги — с клавиатуры.
+// Часть Г3: портрет и описание, экран проверки, «Завершить» → лист и статус «Готов»;
+// черновик с ошибкой завершить нельзя, переход к шагу ошибки работает.
 // С KOSTER_SNAPSHOT_DIR=<папка> сохраняет снимки шагов 1366×768 и 1920×1080.
 
 const SNAPSHOT_DIR = process.env['KOSTER_SNAPSHOT_DIR'];
@@ -122,7 +125,7 @@ async function setAbilities(window: Page, values: Record<string, number>) {
   }
 }
 
-test('воин: все 13 шагов, черновик сохраняется и открывается в «Моих персонажах»', async () => {
+test('воин: все 13 шагов с портретом, черновик в «Моих персонажах», «Завершить» → готов', async () => {
   const { window } = running;
   await expect(window.getByTestId('health-status')).toContainText('Сервер работает');
   await startCreator(window);
@@ -214,11 +217,55 @@ test('воин: все 13 шагов, черновик сохраняется и
   await snapshot(window, 'creator-step-11');
 
   await next(window, 'Портрет и описание');
-  await expect(window.getByTestId('portrait-later')).toBeVisible();
+  const picker = window.getByTestId('portrait-picker');
+  await expect(picker.locator('.portrait-placeholder')).toBeVisible();
+  // Картинка 300×200 → вписана в 118×118 ближайшим соседом, обводка 5 px → PNG 128×128.
+  await window.getByTestId('portrait-file').setInputFiles({
+    name: 'rael.png',
+    mimeType: 'image/png',
+    buffer: stripesPng(300, 200),
+  });
+  const image = picker.getByTestId('portrait-image');
+  await expect(image).toBeVisible();
+  expect(
+    await image.evaluate((img) => (img as unknown as { naturalWidth: number }).naturalWidth),
+  ).toBe(128);
+  // Второй цвет обводки (#8C3528): угловой пиксель портрета перекрашен.
+  await picker.getByRole('radio', { name: 'Киноварь' }).check();
+  await expect(picker.getByText('Портрет сохраняется…')).toHaveCount(0);
+  await expect
+    .poll(() =>
+      image.evaluate((img) => {
+        const doc = (globalThis as unknown as { document: { createElement(t: string): unknown } })
+          .document;
+        const canvas = doc.createElement('canvas') as {
+          width: number;
+          height: number;
+          getContext(t: string): {
+            drawImage(i: unknown, x: number, y: number): void;
+            getImageData(x: number, y: number, w: number, h: number): { data: number[] };
+          };
+        };
+        canvas.width = 128;
+        canvas.height = 128;
+        const context = canvas.getContext('2d');
+        context.drawImage(img, 0, 0);
+        return [...context.getImageData(0, 0, 1, 1).data].join();
+      }),
+    )
+    .toBe('140,53,40,255');
+  await expect(window.getByTestId('creator-summary').getByTestId('portrait-image')).toBeVisible();
+  await window.getByLabel('Внешность').fill('Коренастый, рыжая борода в косах');
+  await window.getByLabel('Идеалы').fill('Слово крепче камня');
+  await window.getByLabel('История').fill('Кузнец из горной заставы.');
+  await expect(window.getByTestId('save-state')).toHaveText('Черновик сохранён');
   await snapshot(window, 'creator-step-12');
 
   await next(window, 'Проверка персонажа');
-  await expect(window.getByText('Ошибок: 0')).toBeVisible();
+  await expect(window.getByTestId('review-verdict')).toContainText('Персонаж готов');
+  await expect(window.getByTestId('review').getByText('Ошибок: 0')).toBeVisible();
+  await expect(window.getByTestId('review-group-portrait')).toHaveCount(0);
+  await expect(window.getByTestId('finalize')).toBeEnabled();
   await snapshot(window, 'creator-step-13');
   await expect(window.getByTestId('save-state')).toHaveText('Черновик сохранён');
 
@@ -233,10 +280,49 @@ test('воин: все 13 шагов, черновик сохраняется и
   await expect(window.getByTestId('step-heading')).toHaveText('Основное');
   await expect(window.getByLabel('Имя персонажа')).toHaveValue('Рэль');
   await expect(window.getByTestId('summary-ac')).toHaveText('19');
-  await window.getByRole('link', { name: 'Мои персонажи' }).click();
-  await list.getByRole('link', { name: /^Рэль/ }).click();
+  await expect(window.getByLabel('Имя персонажа')).toHaveValue('Рэль');
+
+  // «Завершить» на последнем шаге → лист готового персонажа с портретом и описанием.
+  await window.getByRole('button', { name: /Шаг 13: Проверка/ }).click();
+  await expect(window.getByTestId('step-heading')).toHaveText('Проверка персонажа');
+  await expect(window.getByRole('button', { name: 'Дальше →' })).toHaveCount(0);
+  await window.getByTestId('finalize').click();
   await expect(window.getByRole('heading', { level: 1, name: 'Рэль' })).toBeVisible();
+  await expect(window.getByTestId('sheet-status')).toHaveText('Готов');
   await expect(window.getByTestId('armor-class-value-total')).toHaveText('19');
+  await expect(window.getByTestId('portrait-image')).toBeVisible();
+  await expect(window.getByTestId('sheet-details')).toContainText('Слово крепче камня');
+  await snapshot(window, 'sheet-final');
+
+  await window.getByRole('link', { name: 'Мои персонажи' }).click();
+  const finalRow = list.getByRole('link', { name: /^Рэль/ });
+  await expect(finalRow).toContainText('Готов');
+  await expect(finalRow.getByTestId('portrait-image')).toBeVisible();
+  await expect(window.getByRole('link', { name: 'Продолжить черновик Рэль' })).toHaveCount(0);
+  await snapshot(window, 'characters-final');
+});
+
+test('черновик с ошибкой: «Завершить» недоступно, переход к шагу ошибки', async () => {
+  const { window } = running;
+  await startCreator(window);
+  await window.getByLabel('Имя персонажа').fill('Незавершённый');
+  await settled(window);
+  await window.getByRole('button', { name: /Шаг 13: Проверка/ }).click();
+  await expect(window.getByTestId('step-heading')).toHaveText('Проверка персонажа');
+  await settled(window);
+  await expect(window.getByTestId('review-verdict')).toContainText('Нельзя завершить');
+  const finalize = window.getByTestId('finalize');
+  await expect(finalize).toBeDisabled();
+  await expect(window.getByText(/Сначала исправьте ошибки: \d+/)).toBeVisible();
+  // Портрет необязателен — предупреждение, а не ошибка.
+  await expect(window.getByTestId('review-group-portrait')).toHaveClass(/is-warning/);
+  await expect(window.getByTestId('review-group-race')).toHaveClass(/is-error/);
+  await snapshot(window, 'creator-step-13-errors');
+  await window
+    .getByTestId('review-group-race')
+    .getByRole('button', { name: 'К шагу «Раса» →' })
+    .click();
+  await expect(window.getByTestId('step-heading')).toHaveText('Выберите расу');
 });
 
 test('смена класса сбрасывает выборы с подтверждением', async () => {

@@ -1,9 +1,13 @@
 import {
   deleteCharacterRow,
+  deletePortraitRow,
   insertCharacterRow,
   listCharacterRows,
+  portraitTimes,
   readCharacterRow,
+  readPortraitRow,
   updateCharacterRow,
+  upsertPortraitRow,
   type CatalogConnection,
   type CharacterRow,
   type UserDbConnection,
@@ -13,7 +17,10 @@ import {
   characterListQuerySchema,
   characterPreviewBodySchema,
   characterWriteBodySchema,
+  portraitWriteBodySchema,
   type CharacterListResponse,
+  type PortraitBorder,
+  type PortraitResponse,
   type CharacterPreviewResponse,
   type CreatorCatalogResponse,
   type CharacterResponse,
@@ -25,6 +32,7 @@ import {
   catalogVersion,
   computeBuild,
   parseBuild,
+  portraitTimeOf,
   responseOf,
   rowFieldsOf,
   storedBuild,
@@ -33,6 +41,7 @@ import {
   type Computed,
 } from '../characters/service';
 import { choiceOptionsOf, creatorCatalogOf } from '../characters/options';
+import { parsePortraitPng } from '../characters/portrait';
 import { catalogSnapshot } from '../characters/snapshot';
 
 // Маршруты персонажей (раздел 7, этап 4.1). Сервер считает лист тем же движком
@@ -82,7 +91,16 @@ export function registerCharacterRoutes(
     const d = deps(options);
     const { page, pageSize } = parseOr400(characterListQuerySchema, request.query);
     const { rows, total } = listCharacterRows(d.users, page, pageSize);
-    return { items: rows.map((row) => summaryOf(d.catalog, row)), total, page, pageSize };
+    const portraits = portraitTimes(
+      d.users,
+      rows.map((row) => row.id),
+    );
+    return {
+      items: rows.map((row) => summaryOf(d.catalog, row, portraits.get(row.id) ?? null)),
+      total,
+      page,
+      pageSize,
+    };
   });
 
   server.post('/api/characters', (request, reply): CharacterResponse => {
@@ -100,15 +118,16 @@ export function registerCharacterRoutes(
       createdAt: at,
       updatedAt: at,
       finalizedAt: null,
+      ...(body.details ? { detailsJson: JSON.stringify(body.details) } : {}),
     });
     void reply.status(201);
-    return responseOf(d.catalog, rowOr404(d, id));
+    return responseOf(d.catalog, d.users, rowOr404(d, id));
   });
 
   server.get('/api/characters/:id', (request): CharacterResponse => {
     const d = deps(options);
     const { id } = parseOr400(characterIdParamsSchema, request.params);
-    return responseOf(d.catalog, rowOr404(d, id));
+    return responseOf(d.catalog, d.users, rowOr404(d, id));
   });
 
   server.patch('/api/characters/:id', (request): CharacterResponse => {
@@ -130,10 +149,11 @@ export function registerCharacterRoutes(
     }
     updateCharacterRow(d.users, id, {
       ...rowFieldsOf(build),
+      ...(body.details ? { detailsJson: JSON.stringify(body.details) } : {}),
       catalogVersion: catalogVersion(d.catalog),
       updatedAt: d.now().toISOString(),
     });
-    return responseOf(d.catalog, rowOr404(d, id));
+    return responseOf(d.catalog, d.users, rowOr404(d, id));
   });
 
   server.delete('/api/characters/:id', (request) => {
@@ -153,7 +173,9 @@ export function registerCharacterRoutes(
     const row = rowOr404(d, id);
     const body = parseOr400(characterPreviewBodySchema, request.body ?? undefined);
     const build = body?.build === undefined ? storedBuild(row) : parseBuild(body.build);
-    const computed = computeBuild(d.catalog, build);
+    const computed = computeBuild(d.catalog, build, {
+      hasPortrait: portraitTimeOf(d.users, id) !== null,
+    });
     // Варианты выборов — для конструктора (часть Г2): шаблоны движка раскрыты в списки.
     const choiceOptions = choiceOptionsOf(computed.result.sheet, catalogSnapshot(d.catalog), build);
     return { ...computed, choiceOptions };
@@ -180,6 +202,42 @@ export function registerCharacterRoutes(
       const at = d.now().toISOString();
       updateCharacterRow(d.users, id, { status: 'final', finalizedAt: at, updatedAt: at });
     }
-    return responseOf(d.catalog, rowOr404(d, id));
+    return responseOf(d.catalog, d.users, rowOr404(d, id));
+  });
+
+  // Простой портрет (Р38): итоговый PNG 128×128; JSON с base64, чтобы окно показывало
+  // его адресом `data:` (CSP `img-src 'self' data:`).
+  server.get('/api/characters/:id/portrait', (request): PortraitResponse => {
+    const d = deps(options);
+    const { id } = parseOr400(characterIdParamsSchema, request.params);
+    rowOr404(d, id);
+    const portrait = readPortraitRow(d.users, id);
+    if (!portrait) throw new HttpError('not_found', 'У персонажа нет портрета');
+    return {
+      png: portrait.png.toString('base64'),
+      border: portrait.border as PortraitBorder,
+      updatedAt: portrait.updatedAt,
+    };
+  });
+
+  server.put('/api/characters/:id/portrait', (request): PortraitResponse => {
+    const d = deps(options);
+    const { id } = parseOr400(characterIdParamsSchema, request.params);
+    rowOr404(d, id);
+    const body = parseOr400(portraitWriteBodySchema, request.body);
+    const png = parsePortraitPng(body.png);
+    const at = d.now().toISOString();
+    upsertPortraitRow(d.users, { characterId: id, png, border: body.border, updatedAt: at });
+    updateCharacterRow(d.users, id, { updatedAt: at });
+    return { png: png.toString('base64'), border: body.border, updatedAt: at };
+  });
+
+  server.delete('/api/characters/:id/portrait', (request) => {
+    const d = deps(options);
+    const { id } = parseOr400(characterIdParamsSchema, request.params);
+    rowOr404(d, id);
+    deletePortraitRow(d.users, id);
+    updateCharacterRow(d.users, id, { updatedAt: d.now().toISOString() });
+    return { deleted: true as const };
   });
 }

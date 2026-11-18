@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { blob, check, index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 // Схема user.db (раздел 5.3): данные пользователя. Меняется только миграциями
 // (drizzle/user), перед миграцией делается бэкап (раздел 5.6).
@@ -31,6 +31,11 @@ export const characters = sqliteTable(
     createdAt: text('created_at').notNull(),
     updatedAt: text('updated_at').notNull(),
     finalizedAt: text('finalized_at'),
+    /**
+     * Описание персонажа (`character-details/v1`): возраст, рост, вес, внешность, черты, идеалы,
+     * привязанности, слабости, история. Движку не нужно, поэтому не в сборке (Г3, предварительно).
+     */
+    detailsJson: text('details_json').notNull().default('{}'),
   },
   (t) => [
     check('characters_status_check', sql`${t.status} in ('draft', 'final')`),
@@ -40,3 +45,23 @@ export const characters = sqliteTable(
 
 export type CharacterRow = typeof characters.$inferSelect;
 export type NewCharacterRow = typeof characters.$inferInsert;
+
+/**
+ * Простой портрет (Р38): итоговый PNG 128×128 с обводкой 5 px внутри. Один на персонажа;
+ * удаляется вместе с ним. Исходник и раскладку снаряжения добавит редактор (этап 4.4).
+ */
+export const portraits = sqliteTable(
+  'portraits',
+  {
+    characterId: text('character_id')
+      .primaryKey()
+      .references(() => characters.id, { onDelete: 'cascade' }),
+    png: blob('png', { mode: 'buffer' }).notNull(),
+    /** Цвет обводки (Р86): `#263751` или `#8C3528`. */
+    border: text('border').notNull(),
+    updatedAt: text('updated_at').notNull(),
+  },
+  (t) => [check('portraits_border_check', sql`${t.border} in ('#263751', '#8C3528')`)],
+);
+
+export type PortraitRow = typeof portraits.$inferSelect;

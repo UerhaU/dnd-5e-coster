@@ -1,12 +1,12 @@
 import type { FastifyInstance } from 'fastify';
 
-const ALLOWED_METHODS = 'GET, POST, PATCH, DELETE';
+const ALLOWED_METHODS = 'GET, POST, PATCH, PUT, DELETE';
 
 /**
  * Разрешает чтение ответов только окну самой программы.
  * Остальные источники (например, страницы в браузере) ответ не прочитают.
  * Окно (`app://koster`) и сервер (`http://127.0.0.1`) — разные источники, поэтому
- * запросы с телом JSON, PATCH и DELETE браузер сначала проверяет запросом OPTIONS.
+ * запросы с телом JSON, PATCH, PUT и DELETE браузер сначала проверяет запросом OPTIONS.
  */
 export function registerCors(server: FastifyInstance, allowedOrigins: readonly string[]): void {
   server.addHook('onSend', async (request, reply) => {
