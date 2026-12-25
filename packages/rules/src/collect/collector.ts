@@ -15,6 +15,8 @@ export interface GrantSource {
   level: number;
   /** Ключ выбора, для которого источник — результат выбора. */
   choiceId?: string;
+  /** Уровень персонажа, на котором получен каждый уровень класса. */
+  classLevels?: number[];
 }
 
 export interface DeclaredChoice extends ChoiceDef {
@@ -56,6 +58,9 @@ export class Collector {
       );
       return;
     }
+    const at = options.unlockLevel ?? source.level;
+    const unlockLevel = source.classLevels ? source.classLevels[at - 1] : at;
+    if (unlockLevel === undefined) return;
     this.counter += 1;
     const grant: RuleGrant = {
       id: `${source.entityId}#${this.counter}`,
@@ -64,7 +69,7 @@ export class Collector {
       sourceTitle: source.title,
       sourceUrl: source.url,
       edition: '5e_2014',
-      unlockLevel: options.unlockLevel ?? source.level,
+      unlockLevel,
       target,
       operation,
       value,

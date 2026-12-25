@@ -294,6 +294,44 @@ test('воин: все 13 шагов с портретом, черновик в 
   await expect(window.getByTestId('sheet-details')).toContainText('Слово крепче камня');
   await snapshot(window, 'sheet-final');
 
+  // Проект повышения не пишет в user.db до подтверждения.
+  await window.getByRole('link', { name: 'Повысить уровень' }).click();
+  await expect(window.getByTestId('promotion-hp')).toHaveText('13 → 22');
+  await window.getByRole('link', { name: /Лист персонажа/ }).click();
+  await expect(window.getByTestId('sheet-summary')).toContainText('Воин 1');
+  await window.getByRole('link', { name: 'Повысить уровень' }).click();
+  await window.getByRole('button', { name: 'Подтвердить повышение' }).click();
+  await expect(window.getByTestId('sheet-summary')).toContainText('Воин 2');
+  await expect(window.getByTestId('portrait-image')).toBeVisible();
+  await expect(window.getByTestId('sheet-details')).toContainText('Слово крепче камня');
+  await window.getByRole('link', { name: 'Повысить уровень' }).click();
+  await expect(window.getByTestId('promotion-hp')).toHaveText('22 → 31');
+  const promote = window.getByRole('button', { name: 'Подтвердить повышение' });
+  await expect(promote).toBeDisabled();
+  const champion = window.locator('option[value="subclass:fighter-champion"]');
+  const full = (await window.locator('option[value="class:wizard"]').count()) > 0;
+  if (full) {
+    await expect(champion).toHaveCount(1);
+    await window
+      .getByRole('combobox')
+      .filter({ has: champion })
+      .selectOption('subclass:fighter-champion');
+    await promote.click({ timeout: 5000 });
+    await expect(window.getByTestId('sheet-summary')).toContainText('Воин 3');
+    await window.getByRole('link', { name: 'Повысить уровень' }).click();
+    await window.getByRole('radio', { name: 'Увеличение характеристик' }).check({ timeout: 5000 });
+    const abilities = window.locator('[data-choice="class:fighter#asi-4.abilities"] select');
+    await abilities.nth(0).selectOption('str', { timeout: 5000 });
+    await abilities.nth(1).selectOption('str', { timeout: 5000 });
+    await promote.click({ timeout: 5000 });
+    await expect(window.getByTestId('sheet-summary')).toContainText('Воин 4');
+    await window.getByRole('link', { name: 'Повысить уровень' }).click();
+  }
+  await window.getByLabel('Класс нового уровня').selectOption('class:barbarian');
+  await expect(window.getByTestId('promotion-hp')).toHaveText(full ? '40 → 50' : '22 → 32');
+  await promote.click({ timeout: 5000 });
+  await expect(window.getByTestId('sheet-summary')).toContainText(/Воин [24] \/ Варвар 1/);
+
   await window.getByRole('link', { name: 'Мои персонажи' }).click();
   const finalRow = list.getByRole('link', { name: /^Рэль/ });
   await expect(finalRow).toContainText('Готов');

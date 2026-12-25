@@ -18,7 +18,8 @@ import { modifierPart } from './proficiency.ts';
 // Заклинания (раздел 15): источники магии, Сл и атака, число заговоров и заклинаний,
 // ячейки, выборы заклинаний и урон заговоров из `rules.scaling` (Р82).
 
-interface CastingGrant {
+export interface CastingGrant {
+  maxLevel: number;
   ability: AbilityKey;
   progression: 'full' | 'half' | 'artificer' | 'third' | 'pact';
   kind: 'known' | 'prepared';
@@ -39,16 +40,6 @@ export interface SpellPlan {
   buildLevel: number;
   maxLevel: number;
   options: (levels: number[]) => string[];
-}
-
-/** Наибольший уровень доступной ячейки источника. */
-function maxSlotLevel(index: GrantIndex): number {
-  let max = 0;
-  for (let level = 1; level <= 9; level += 1) {
-    if (index.of(`spell_slots.${level}`).length > 0) max = level;
-  }
-  const pact = index.of('pact_slots')[0]?.value as { level: number } | undefined;
-  return Math.max(max, pact?.level ?? 0);
 }
 
 function countOf(index: GrantIndex, target: string, state: ConditionState): number | null {
@@ -96,12 +87,13 @@ export function planSpells(
   buildLevelOf: (classId: string) => number,
 ): SpellPlan[] {
   const plans: SpellPlan[] = [];
-  const maxLevel = maxSlotLevel(index);
+
   for (const [target, grants] of index.withPrefix('spellcasting.')) {
     const grant = grants[0];
     if (!grant) continue;
     const key = target.slice('spellcasting.'.length);
     const casting = grant.value as CastingGrant;
+    const maxLevel = casting.maxLevel;
     const source: GrantSource = {
       entityId: grant.sourceEntityId,
       type: grant.sourceType,
@@ -110,7 +102,7 @@ export function planSpells(
       level: 1,
     };
     const extra = expandedList(catalog, subclassOf(casting.classId));
-    const buildLevel = buildLevelOf(casting.classId);
+    const buildLevel = buildLevelOf(key);
     const options = (levels: number[]) =>
       classListSpells(catalog, build, casting.classId, extra, levels);
     const cantrips = countOf(index, `spells.cantrips.${key}`, state);
@@ -382,4 +374,63 @@ function spellDamage(entry: CatalogEntry, level: number): SheetSpell['damage'] {
       };
     })
     .filter((damage) => damage.dice !== '');
+}
+
+/** При создании героя сразу высокого уровня проверяем, что книгу можно было заполнить
+ * последовательно. Купленные и скопированные в кампании заклинания сюда не входят. */
+export function checkSpellLearning(
+  out: Collector,
+  catalog: CatalogAccess,
+  plans: SpellPlan[],
+  answers: Map<string, string[]>,
+) {
+  for (const { key, casting, maxLevel } of plans) {
+    if (key === 'class:wizard') {
+      const book = answers.get(key + '#spellbook') ?? [];
+      for (let tier = 2; tier <= maxLevel; tier++) {
+        const available = 2 * (casting.classLevel - 2 * tier + 2);
+        const picked = book.filter((id) => (catalog.get(id)?.spell?.level ?? 0) >= tier);
+        if (picked.length > available)
+          out.issue(
+            'spellbook_progression',
+            'error',
+            `В книгу можно добавить не более ${available} заклинаний от ${tier}-го круга и выше. Выбрано ${picked.length}`,
+            { path: `choices.${key}#spellbook` },
+          );
+      }
+    }
+    if (key === 'class:bard') {
+      const seen = new Set(answers.get(key + '#known'));
+      for (const [id, spells] of answers) {
+        if (!id.startsWith('class:bard#magical-secrets')) continue;
+        for (const spell of spells) {
+          if (seen.has(spell))
+            out.issue('secret_duplicate', 'error', 'Тайны магии должны давать новые заклинания', {
+              path: `choices.${id}`,
+            });
+          seen.add(spell);
+        }
+      }
+    }
+    if (casting.progression !== 'third') continue;
+    const trickster = key === 'subclass:rogue-arcane-trickster';
+    const cantrips = answers.get(key + '#cantrips') ?? [];
+    if (trickster && cantrips.length && !cantrips.includes('spell:mage-hand'))
+      out.issue('mage_hand_required', 'error', 'Мистическому ловкачу нужна «Волшебная рука»', {
+        path: `choices.${key}#cantrips`,
+      });
+    const schools = trickster ? ['illusion', 'enchantment'] : ['abjuration', 'evocation'];
+    const unrestricted = [3, 8, 14, 20].filter((n) => n <= casting.classLevel).length;
+    const other = (answers.get(key + '#known') ?? []).filter(
+      (id) => !schools.includes(catalog.get(id)?.spell?.school ?? ''),
+    );
+    const label = trickster ? 'Иллюзия и Очарование' : 'Ограждение и Воплощение';
+    if (other.length > unrestricted)
+      out.issue(
+        'spell_school',
+        'error',
+        `Основные школы — ${label}. Из других школ можно выбрать ${unrestricted}, выбрано ${other.length}`,
+        { path: `choices.${key}#known` },
+      );
+  }
 }

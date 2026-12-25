@@ -166,7 +166,7 @@ export interface CharacterSheet {
   pactSlots: { count: number; level: number } | null;
   spells: SheetSpell[];
   /** Выборы, которые объявили источники: по ним конструктор строит шаги. */
-  choices: (ChoiceDef & { sourceId: string; answered: string[] })[];
+  choices: (ChoiceDef & { sourceId: string; buildLevel?: number | null; answered: string[] })[];
   /** Механика, которую движок не применил: нужна проверка или запись данными (часть Б). */
   review: ReviewItem[];
   /** Все объекты каталога, на которые опирается расчёт, с ревизиями. */

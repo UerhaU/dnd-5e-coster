@@ -41,6 +41,7 @@ import {
   type Computed,
 } from '../characters/service';
 import { choiceOptionsOf, creatorCatalogOf } from '../characters/options';
+import { checkLevelUp } from '../characters/level-up';
 import { parsePortraitPng } from '../characters/portrait';
 import { catalogSnapshot } from '../characters/snapshot';
 
@@ -138,6 +139,8 @@ export function registerCharacterRoutes(
     const build = parseBuild(body.build);
     assertRefsExist(d.catalog, build);
     if (row.status === 'final') {
+      if (build.levels.length !== row.level)
+        throw new HttpError('conflict', 'Для изменения уровня используйте повышение уровня');
       const computed = computeBuild(d.catalog, build);
       if (!computed.result.canFinalize) {
         throw new HttpError(
@@ -184,6 +187,28 @@ export function registerCharacterRoutes(
   server.get('/api/creator/catalog', (): CreatorCatalogResponse => {
     const d = deps(options);
     return creatorCatalogOf(catalogSnapshot(d.catalog));
+  });
+
+  server.post('/api/characters/:id/level-up', (request): CharacterResponse => {
+    const d = deps(options);
+    const { id } = parseOr400(characterIdParamsSchema, request.params);
+    const row = rowOr404(d, id);
+    if (row.status !== 'final')
+      throw new HttpError('conflict', 'Сначала завершите создание персонажа');
+    const build = parseBuild(parseOr400(characterWriteBodySchema, request.body).build);
+    assertRefsExist(d.catalog, build);
+    const previous = storedBuild(row);
+    const old = computeBuild(d.catalog, previous);
+    const next = computeBuild(d.catalog, build);
+    if (!old.result.canFinalize || !next.result.canFinalize)
+      throw new HttpError('conflict', 'Сначала исправьте ошибки персонажа', issuesDetails(next));
+    checkLevelUp(previous, build, old.result.sheet, next.result.sheet);
+    updateCharacterRow(d.users, id, {
+      ...rowFieldsOf(build),
+      catalogVersion: catalogVersion(d.catalog),
+      updatedAt: d.now().toISOString(),
+    });
+    return responseOf(d.catalog, d.users, rowOr404(d, id));
   });
 
   server.post('/api/characters/:id/finalize', (request): CharacterResponse => {

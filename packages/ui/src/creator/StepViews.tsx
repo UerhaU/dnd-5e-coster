@@ -31,7 +31,14 @@ import {
   signed,
   sizeName,
 } from '../characters/sheet-format';
-import { answerOf, setAnswer, type SheetChoice } from './build-edit';
+import {
+  addLevel,
+  undoLevel,
+  setSubclass,
+  answerOf,
+  setAnswer,
+  type SheetChoice,
+} from './build-edit';
 import { ChoiceField } from './ChoiceField';
 import { ALIGNMENTS, STEPS, choiceStep, issueStep, type StepKey } from './steps';
 import { NumberTip } from './Summary';
@@ -51,7 +58,6 @@ export interface StepContext {
   changeRace: (race: CatalogRef | null) => void;
   changeSubrace: (subrace: CatalogRef | null) => void;
   changeClass: (cls: CatalogRef | null) => void;
-  changeSubclass: (subclass: CatalogRef | null) => void;
   changeBackground: (background: CatalogRef | null) => void;
   goTo: (step: StepKey) => void;
   characterId: string;
@@ -107,13 +113,18 @@ function ChoiceBlock({ ctx, choice }: { ctx: StepContext; choice: SheetChoice })
   const source = ctx.names[choice.sourceId] ?? choice.sourceId;
   return (
     <section className="choice-block">
-      <span className="eyebrow">{source}</span>
+      <span className="eyebrow">
+        {source}
+        {choice.buildLevel && choice.buildLevel > 1 ? ` · уровень ${choice.buildLevel}` : ''}
+      </span>
       <ChoiceField
         choice={choice}
         options={options}
         value={answerOf(ctx.build, choice.id)}
         error={messagesFor(ctx.issues, `choices.${choice.id}`)}
-        onChange={(values) => ctx.update((build) => setAnswer(build, choice.id, values))}
+        onChange={(values) =>
+          ctx.update((build) => setAnswer(build, choice.id, values, choice.buildLevel))
+        }
       />
     </section>
   );
@@ -188,7 +199,7 @@ function FeatureList({ ctx, sourceIds }: { ctx: StepContext; sourceIds: string[]
   if (features.length === 0) return null;
   return (
     <>
-      <h3>Особенности на 1-м уровне</h3>
+      <h3>Полученные особенности</h3>
       <ul className="plain-list">
         {features.map((feature) => (
           <li key={`${feature.sourceId}-${feature.key}`}>{feature.name}</li>
@@ -222,8 +233,8 @@ function BasicsStep({ ctx }: { ctx: StepContext }) {
         }}
       />
       <p className="caption form-grid__wide">
-        Источники — все официальные книги D&D 5e 2014. Уровень — 1-й: уровни 2–20 и мультикласс
-        появятся на этапе 4.2.
+        Источники — все официальные книги D&D 5e 2014. На шаге «Класс» можно добавить до 20 уровней
+        и совмещать классы.
       </p>
     </div>
   );
@@ -302,6 +313,69 @@ function RaceStep({ ctx }: { ctx: StepContext }) {
   );
 }
 
+function Progression({ ctx }: { ctx: StepContext }) {
+  const { levels } = ctx.build;
+  const last = levels.at(-1);
+  const [picked, pick] = useState('');
+  if (!last) return null;
+  const find = (id: string) => ctx.catalog.classes.find((c) => c.id === id);
+  const cls = find(picked || last.class.id);
+  const counts = [...new Set(levels.map((row) => row.class.id))];
+  return (
+    <section className="progression">
+      <h3>Уровень персонажа · {levels.length} из 20</h3>
+      <p>
+        {counts
+          .map((id) => `${find(id)?.name} ${levels.filter((row) => row.class.id === id).length}`)
+          .join(' / ')}
+      </p>
+      {levels.length < 20 && (
+        <>
+          <SelectField
+            label="Класс следующего уровня"
+            value={cls?.id ?? ''}
+            onChange={(event) => pick(event.target.value)}
+          >
+            {ctx.catalog.classes.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+                {counts.includes(c.id) ? '' : ' · новый класс'}
+              </option>
+            ))}
+          </SelectField>
+          {cls && (
+            <Button onClick={() => ctx.update((b) => addLevel(b, refOf(cls)))}>
+              Добавить уровень
+            </Button>
+          )}
+        </>
+      )}
+      {levels.length > 1 && (
+        <>
+          <Button
+            variant="quiet"
+            onClick={() => ctx.update((b) => undoLevel(b, find(last.class.id)?.subclassLevel ?? 1))}
+          >
+            Убрать последний уровень
+          </Button>
+          <details>
+            <summary>Порядок уровней</summary>
+            <ol>
+              {levels.map((row) => (
+                <li key={row.level}>{find(row.class.id)?.name}</li>
+              ))}
+            </ol>
+          </details>
+        </>
+      )}
+      <p className="caption">
+        После первого уровня хиты прибавляются по среднему значению кости класса с учётом
+        Телосложения.
+      </p>
+    </section>
+  );
+}
+
 function ClassStep({ ctx }: { ctx: StepContext }) {
   const row = ctx.build.levels[0];
   const cls = ctx.catalog.classes.find((c) => c.id === row?.class.id) ?? null;
@@ -323,7 +397,7 @@ function ClassStep({ ctx }: { ctx: StepContext }) {
               <dd>к{cls.hitDie}</dd>
               {sheet && (
                 <>
-                  <dt>Хиты на 1-м уровне</dt>
+                  <dt>Максимум хитов</dt>
                   <dd>
                     <NumberTip value={sheet.hitPoints.max} testId="class-hp" />
                   </dd>
@@ -336,15 +410,8 @@ function ClassStep({ ctx }: { ctx: StepContext }) {
                 </>
               )}
             </dl>
-            <NumberStepper
-              label="Уровень класса"
-              value={1}
-              min={1}
-              max={20}
-              onChange={() => undefined}
-              disabledReason="Уровни 2–20 и мультикласс — этап 4.2"
-            />
-            {cls.subclassLevel > 1 && (
+            <Progression key={cls.id} ctx={ctx} />
+            {cls.subclassLevel > ctx.build.levels.filter((l) => l.class.id === cls.id).length && (
               <p className="lock-note">
                 <Icon name="lock" size="small" /> {cls.subclassLabel} — на {cls.subclassLevel}-м
                 уровне.
@@ -363,7 +430,22 @@ function ClassStep({ ctx }: { ctx: StepContext }) {
 }
 
 function SubclassStep({ ctx }: { ctx: StepContext }) {
-  const row = ctx.build.levels[0];
+  const ids = [...new Set(ctx.build.levels.map((row) => row.class.id))];
+  if (!ids.length) return <ClassSubclass ctx={ctx} classId="" />;
+  return (
+    <>
+      {ids.map((id) => (
+        <section key={id}>
+          {ids.length > 1 && <h3>{ctx.catalog.classes.find((c) => c.id === id)?.name}</h3>}
+          <ClassSubclass ctx={ctx} classId={id} />
+        </section>
+      ))}
+    </>
+  );
+}
+function ClassSubclass({ ctx, classId }: { ctx: StepContext; classId: string }) {
+  const rows = ctx.build.levels.filter((r) => r.class.id === classId);
+  const row = rows[0];
   const cls = ctx.catalog.classes.find((c) => c.id === row?.class.id) ?? null;
   if (!cls) {
     return (
@@ -375,7 +457,7 @@ function SubclassStep({ ctx }: { ctx: StepContext }) {
       </EmptyState>
     );
   }
-  if (cls.subclassLevel > 1) {
+  if (cls.subclassLevel > rows.length) {
     return (
       <EmptyState
         icon="lock"
@@ -391,13 +473,15 @@ function SubclassStep({ ctx }: { ctx: StepContext }) {
   const selected = subclasses.find((s) => s.id === row?.subclass?.id) ?? null;
   return (
     <>
-      <StepIssueField message={messagesFor(ctx.issues, 'levels.0.subclass')} />
+      <StepIssueField
+        message={messagesFor(ctx.issues, `levels.${(row?.level ?? 1) - 1}.subclass`)}
+      />
       <PickList
         legend={cls.subclassLabel}
         testId="subclass-list"
         items={subclasses}
         selected={selected?.id ?? null}
-        onPick={(item) => ctx.changeSubclass(refOf(item))}
+        onPick={(item) => ctx.update((b) => setSubclass(b, refOf(item), cls.id))}
         detail={
           selected ? (
             <>
@@ -407,7 +491,7 @@ function SubclassStep({ ctx }: { ctx: StepContext }) {
             </>
           ) : (
             <EmptyState icon="classes" title={`${cls.subclassLabel}: не выбран`}>
-              {cls.name} выбирает подкласс на 1-м уровне.
+              {cls.name} выбирает подкласс на уровне {cls.subclassLevel}.
             </EmptyState>
           )
         }
@@ -597,7 +681,7 @@ function FeaturesStep({ ctx }: { ctx: StepContext }) {
     <>
       {choices.length === 0 && (
         <p className="muted" data-testid="no-feature-choices">
-          На 1-м уровне у выбранных расы, класса и предыстории нет особенностей с выбором.
+          У выбранных расы, класса и предыстории нет особенностей с выбором.
         </p>
       )}
       <StepChoices ctx={ctx} step="features" />
@@ -709,7 +793,7 @@ function SpellsStep({ ctx }: { ctx: StepContext }) {
     return (
       <EmptyState icon="spells" title="Заклинания не требуются" testId="no-spells">
         {cls
-          ? `${nameOf(ctx.names, cls.classId)} на 1-м уровне не получает заклинаний.`
+          ? `${nameOf(ctx.names, cls.classId)} на этом уровне не получает заклинаний.`
           : 'Сначала выберите класс и расу: заклинания дают они.'}
         <span className="block-action">
           <Button variant="primary" onClick={() => ctx.goTo('portrait')}>

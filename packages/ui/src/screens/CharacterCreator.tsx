@@ -17,7 +17,6 @@ import {
   setBackground,
   setClass,
   setRace,
-  setSubclass,
   setSubrace,
 } from '../creator/build-edit';
 import { StepIssues, StepView, type StepContext } from '../creator/StepViews';
@@ -60,7 +59,7 @@ export function CharacterCreator() {
     return (
       <Screen toolbar={<Toolbar back={{ to: '/characters', label: 'Мои персонажи' }} />}>
         <ErrorBlock title="Персонаж уже готов">
-          Конструктор открывает только черновики. Повышение уровня — этап 4.2.
+          Для повышения уровня откройте лист персонажа.
         </ErrorBlock>
       </Screen>
     );
@@ -241,7 +240,6 @@ function CreatorEditor({
         () => update((b) => setClass(b, cls)),
       );
     },
-    changeSubclass: (subclass) => update((b) => setSubclass(b, subclass)),
     changeBackground: (background) => {
       if (background?.id === build.background?.id) return;
       withConfirm(
@@ -271,13 +269,14 @@ function CreatorEditor({
   const done = items.filter((item) => item.state === 'done').length;
   const errorCount = issues.filter((issue) => issue.severity === 'error').length;
   const isLast = current === STEPS.length - 1;
-  const finalizeReason = !result
-    ? 'Проверка ещё считается'
-    : errorCount > 0
-      ? `Сначала исправьте ошибки: ${errorCount}`
-      : !result.canFinalize
-        ? 'Ручной режим каталога: завершить нельзя'
-        : undefined;
+  const finalizeReason =
+    !result || preview.isPlaceholderData
+      ? 'Проверка ещё считается'
+      : errorCount > 0
+        ? `Сначала исправьте ошибки: ${errorCount}`
+        : !result.canFinalize
+          ? 'Ручной режим каталога: завершить нельзя'
+          : undefined;
 
   return (
     <Screen

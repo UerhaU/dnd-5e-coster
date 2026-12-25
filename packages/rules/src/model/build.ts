@@ -62,7 +62,7 @@ export const characterBuildSchema = z.strictObject({
     method: z.enum(['point_buy', 'standard_array', 'manual']),
     base: z.record(ability, score),
   }),
-  levels: z.array(buildLevelSchema),
+  levels: z.array(buildLevelSchema).max(20),
   /** Выборы вне уровней: раса, разновидность, предыстория, их черты. */
   choices: choiceAnswersSchema,
   equipment: z.strictObject({

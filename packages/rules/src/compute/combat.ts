@@ -43,6 +43,9 @@ export function computeHitPoints(
       label = `${level.title}, уровень ${i + 1}: среднее к${level.hitDie}`;
     }
     parts.push({ label, value, sourceId: level.classId });
+    if (value + con < 1) {
+      parts.push({ label: `Минимум 1 хит на уровне ${i + 1}`, value: 1 - value - con });
+    }
   });
   if (levels.length > 0) {
     parts.push({

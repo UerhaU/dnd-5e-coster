@@ -229,15 +229,19 @@ describe('валидация (раздел 20)', () => {
     });
     expect(errors(result).some((e) => e.includes('Снаряжение'))).toBe(true);
   });
-  it('мультикласс — этап 4.2', () => {
+  it('мультикласс проверяет требования к характеристикам', () => {
     const build = makeBuild(TIEFLING_WIZARD);
+    build.abilities.base.cha = 8;
     const bard = makeBuild(control('Бард (человек, артист)')).levels[0];
     if (!bard) throw new Error('bard');
     const result = computeCharacter(
-      { ...build, levels: [...build.levels, { ...bard, level: 2 }] },
+      {
+        ...build,
+        levels: [...build.levels, { ...bard, level: 2, hitPoints: { method: 'average' } }],
+      },
       catalog,
     );
-    expect(errors(result).some((e) => e.startsWith('multiclass_unsupported'))).toBe(true);
+    expect(errors(result).some((e) => e.startsWith('multiclass_requirement'))).toBe(true);
   });
 });
 

@@ -1786,3 +1786,29 @@ article section > h2 {
   margin: 0;
   white-space: pre-wrap;
 }
+
+.progression {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-frame);
+  background: var(--color-paper-inset);
+}
+.progression > * {
+  margin: 0;
+}
+.level-up {
+  max-width: 860px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-4);
+}
+.level-up > * {
+  margin-block: 0;
+}
+.level-up > .button {
+  justify-self: start;
+}
+.creator-summary__head {
+  overflow-wrap: anywhere;
+}

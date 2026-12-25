@@ -102,7 +102,9 @@ export const STATUS_TEXT: Record<CharacterSummary['status'], string> = {
 /** «Эльф (высший эльф), Следопыт 1, Народный герой». */
 export function summaryLine(c: CharacterSummary): string {
   const race = c.raceName ? (c.subraceName ? `${c.subraceName}` : c.raceName) : null;
-  const cls = c.className ? `${c.className} ${c.level}` : `${c.level} уровень`;
+  const cls =
+    c.classLevels?.map((c) => `${c.name} ${c.level}`).join(' / ') ??
+    (c.className ? `${c.className} ${c.level}` : `${c.level} уровень`);
   return [race, cls, c.backgroundName].filter((x) => x !== null).join(', ');
 }
 

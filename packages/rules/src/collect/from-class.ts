@@ -13,8 +13,7 @@ import { applyFeature } from './features.ts';
 import { mixedChoice, toolChoice } from './from-race.ts';
 
 // class-rules/v1 и subclass-rules/v1 → выдачи. Таблица класса — по уровню класса;
-// спасброски и полные владения — только у первого класса (мультикласс — этап 4.2,
-// там будут `multiclass.proficiencies`).
+// спасброски и полные владения — только у первого класса.
 
 export interface ClassContext {
   entry: CatalogEntry;
@@ -22,6 +21,7 @@ export interface ClassContext {
   subclass: CatalogEntry | null;
   subclassRules: SubclassRules | null;
   classLevel: number;
+  classLevels: number[];
   /** Номер строки сборки (`levels[i].level`), где лежат ответы выборов класса. */
   buildLevel: number;
   isFirstClass: boolean;
@@ -46,20 +46,23 @@ export function collectClass(out: Collector, catalog: CatalogAccess, ctx: ClassC
     title: entry.nameRu,
     url: entry.url,
     level: 1,
+    classLevels: ctx.classLevels,
   };
   const row = rules.table[classLevel - 1];
   if (!row) return;
 
   out.grant(source, `hit_dice.d${rules.hitDie}`, 'add', classLevel);
-  out.grant(source, 'proficiency_bonus', 'setBase', row.proficiencyBonus, {
-    unlockLevel: classLevel,
-  });
+  if (entry.id === 'class:wizard' && classLevel > 1) {
+    out.grant(source, 'spells.spellbook.class:wizard', 'add', 2 * (classLevel - 1));
+  }
 
   if (ctx.isFirstClass) {
     for (const ability of rules.savingThrows) {
       out.grant(source, `save.${ability}`, 'proficiency', 1);
     }
     classProficiencies(out, source, rules.proficiencies, ctx.buildLevel);
+  } else {
+    classProficiencies(out, source, rules.multiclass.proficiencies, ctx.buildLevel);
   }
 
   // Столбцы таблицы — ресурсы класса («Ярость: 2»).
@@ -90,13 +93,32 @@ export function collectClass(out: Collector, catalog: CatalogAccess, ctx: ClassC
       { name: feature.nameRu, level },
       { unlockLevel: level },
     );
+    if (
+      ['asi', 'expertise', 'favored-enemy', 'magical-secrets', 'mystic-arcanum'].includes(
+        feature.key,
+      )
+    ) {
+      for (const at of feature.levels.filter((n) => n <= classLevel)) {
+        applyFeature(
+          out,
+          catalog,
+          { ...source, title: `${entry.nameRu}, уровень ${at}` },
+          feature.key,
+          at,
+          ctx.classLevels[at - 1] ?? ctx.buildLevel,
+          true,
+          feature.key !== 'asi' && at === level ? feature.key : `${feature.key}-${at}`,
+        );
+      }
+      continue;
+    }
     applyFeature(
       out,
       catalog,
       { ...source, title: `${entry.nameRu}: ${feature.nameRu}` },
       feature.key,
       level,
-      ctx.buildLevel,
+      ctx.classLevels[level - 1] ?? ctx.buildLevel,
       !handled.has(feature.key),
     );
   }
@@ -116,6 +138,7 @@ function collectSubclass(out: Collector, catalog: CatalogAccess, ctx: ClassConte
     title: subclass.nameRu,
     url: subclass.url,
     level: 1,
+    classLevels: ctx.classLevels,
   };
   if (subclassRules.subclassOf !== ctx.entry.id) {
     out.issue(
@@ -145,12 +168,12 @@ function collectSubclass(out: Collector, catalog: CatalogAccess, ctx: ClassConte
       { ...source, title: `${subclass.nameRu}: ${feature.nameRu}` },
       key,
       level,
-      ctx.buildLevel,
+      ctx.classLevels[level - 1] ?? ctx.buildLevel,
       true,
     );
   }
   // Магия подкласса (мистический рыцарь, мистический ловкач) — своя таблица, список
-  // волшебника (предварительно: ограничение школ — этап 4.2).
+  // волшебника. Школы и обязательный заговор проверяются в checkSpellLearning.
   const subclassRow = subclassRules.spellTable?.find((value) => value.level === classLevel);
   if (subclassRules.spellcasting && subclassRow) {
     grantCasting(
@@ -253,6 +276,10 @@ function grantCasting(
   out.grant(source, `spellcasting.${key}`, 'grant', {
     ability: casting.ability,
     progression: casting.progression,
+    maxLevel:
+      typeof row.values['pactSlotLevel'] === 'number'
+        ? row.values['pactSlotLevel']
+        : (row.spellSlots?.filter((n) => n > 0).length ?? 0),
     kind: row.values['spellsKnown'] !== undefined ? 'known' : 'prepared',
     classId,
     classLevel,
@@ -261,7 +288,12 @@ function grantCasting(
   if (typeof cantrips === 'number')
     out.grant(source, `spells.cantrips.${key}`, 'setBase', cantrips);
   const known = row.values['spellsKnown'];
-  if (typeof known === 'number') out.grant(source, `spells.known.${key}`, 'setBase', known);
+  if (typeof known === 'number') {
+    // Тайны магии входят в число известных барду и выбираются отдельно.
+    const secrets =
+      key === 'class:bard' ? 2 * [10, 14, 18].filter((n) => n <= classLevel).length : 0;
+    out.grant(source, `spells.known.${key}`, 'setBase', known - secrets);
+  }
   row.spellSlots?.forEach((count, index) => {
     if (count > 0) out.grant(source, `spell_slots.${index + 1}`, 'setBase', count);
   });

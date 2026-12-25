@@ -1,6 +1,7 @@
 import type { CharacterDetails } from '@koster/shared';
 import { useQuery } from '@tanstack/react-query';
-import { useParams } from 'react-router';
+import { buttonClass } from '../components/Button';
+import { Link, useParams } from 'react-router';
 import { useApi } from '../api/api-context';
 import {
   AbilitiesSection,
@@ -35,6 +36,15 @@ export function CharacterSheet() {
   const toolbar = (title?: string) => (
     <Toolbar
       back={{ to: '/characters', label: 'Мои персонажи' }}
+      actions={
+        query.data?.character.status === 'final' &&
+        query.data.character.level < 20 &&
+        !query.data.manualMode ? (
+          <Link className={buttonClass('primary')} to={`/characters/${id}/level-up`}>
+            Повысить уровень
+          </Link>
+        ) : null
+      }
       path={title ? ['Лист персонажа', title] : ['Лист персонажа']}
     />
   );

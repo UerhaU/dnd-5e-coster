@@ -1,3 +1,4 @@
+import type { CastingGrant } from './spells.ts';
 import type { CatalogAccess } from '../collect/catalog-access.ts';
 import type { Collector, GrantSource } from '../collect/collector.ts';
 import type { CharacterSheet, Sourced } from '../model/sheet.ts';
@@ -101,13 +102,49 @@ export function listResources(index: GrantIndex): CharacterSheet['resources'] {
   return result;
 }
 
+// Общие ячейки мультикласса, PHB 2014. Магия договора хранится отдельно.
+const MULTICLASS_SLOTS = [
+  [2],
+  [3],
+  [4, 2],
+  [4, 3],
+  [4, 3, 2],
+  [4, 3, 3],
+  [4, 3, 3, 1],
+  [4, 3, 3, 2],
+  [4, 3, 3, 3, 1],
+  [4, 3, 3, 3, 2],
+  [4, 3, 3, 3, 2, 1],
+  [4, 3, 3, 3, 2, 1],
+  [4, 3, 3, 3, 2, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1, 1, 1],
+  [4, 3, 3, 3, 3, 1, 1, 1, 1],
+  [4, 3, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 3, 2, 2, 1, 1],
+];
 export function spellSlots(
   index: GrantIndex,
   state: ConditionState,
 ): Pick<CharacterSheet, 'spellSlots' | 'pactSlots'> {
-  const slots = Array.from(
-    { length: 9 },
-    (_, i) => aggregateNumber(index.of(`spell_slots.${i + 1}`), '', state)?.total ?? 0,
+  const casters = index
+    .withPrefix('spellcasting.')
+    .flatMap(([, grants]) => grants.map((g) => g.value as CastingGrant))
+    .filter((c) => c.progression !== 'pact' && c.maxLevel > 0);
+  const sum = (kind: CastingGrant['progression']) =>
+    casters.reduce((n, c) => n + (c.progression === kind ? c.classLevel : 0), 0);
+  const effective =
+    sum('full') +
+    Math.floor(sum('half') / 2) +
+    Math.floor(sum('third') / 3) +
+    Math.ceil(sum('artificer') / 2);
+  const combined = casters.length > 1 ? MULTICLASS_SLOTS[effective - 1] : undefined;
+  const slots = Array.from({ length: 9 }, (_, i) =>
+    combined
+      ? (combined[i] ?? 0)
+      : (aggregateNumber(index.of(`spell_slots.${i + 1}`), '', state)?.total ?? 0),
   );
   const pact = index.of('pact_slots').at(-1)?.value as { count: number; level: number } | undefined;
   return { spellSlots: slots, pactSlots: pact ?? null };
@@ -165,10 +202,19 @@ export function checkExpertise(
   index: GrantIndex,
   answers: Map<string, string[]>,
 ): void {
+  const trained = new Set<string>();
   for (const choice of out.choices) {
     if (choice.kind !== 'expertise') continue;
     for (const value of answers.get(choice.id) ?? []) {
       const target = value.startsWith('skill:') ? skillTarget(value) : `tool.${idKey(value)}`;
+      if (trained.has(target))
+        out.issue(
+          'expertise_duplicate',
+          'error',
+          'Компетентность уже выбрана. Выберите другое владение',
+          { path: `choices.${choice.id}` },
+        );
+      trained.add(target);
       const proficient = index
         .of(target)
         .some((grant) => grant.operation === 'proficiency' && Number(grant.value) >= 1);

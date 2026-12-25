@@ -23,6 +23,9 @@ export function answersFor(build: CharacterBuild, choice: DeclaredChoice): strin
     const level = build.levels.find((row) => row.level === choice.buildLevel);
     const answer = level?.choices[choice.id];
     if (answer) return answer;
+    // Старые сборки записывали все выборы класса в его первую строку.
+    const first = build.levels.find((row) => row.class.id === level?.class.id);
+    if (first?.choices[choice.id]) return first.choices[choice.id];
   }
   return build.choices[choice.id];
 }
@@ -130,7 +133,15 @@ function expandChoice(
         break;
       case 'feat': {
         const entry = catalog.get(value);
-        if (entry) collectFeat(out, catalog, entry, choice.id, source.level, choice.buildLevel);
+        if (entry)
+          collectFeat(
+            out,
+            catalog,
+            entry,
+            choice.id,
+            choice.buildLevel ?? source.level,
+            choice.buildLevel,
+          );
         break;
       }
       case 'option':

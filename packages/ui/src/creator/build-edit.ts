@@ -33,38 +33,69 @@ export function emptyBuild(): CharacterBuild {
   };
 }
 
-/** Чьи выборы хранятся в строке 1-го уровня (Р36): класса и подкласса. */
-function levelOwners(build: CharacterBuild): string[] {
-  const row = build.levels[0];
-  if (!row) return [];
-  return [row.class.id, ...(row.subclass ? [row.subclass.id] : [])];
-}
-
 const ownedBy = (id: string, owners: readonly string[]) =>
   owners.some((owner) => id.startsWith(`${owner}#`));
 
-/** Ответ на выбор: из строки уровня или из общих выборов (как читает движок). */
-export function answerOf(build: CharacterBuild, choiceId: string): string[] {
-  return build.levels[0]?.choices[choiceId] ?? build.choices[choiceId] ?? [];
+function levelOwners(build: CharacterBuild): string[] {
+  return build.levels.flatMap((row) => [row.class.id, ...(row.subclass ? [row.subclass.id] : [])]);
 }
 
-/** Записать ответ: выборы класса и подкласса — в строку уровня, остальные — в общие. */
+export function answerOf(build: CharacterBuild, choiceId: string): string[] {
+  return (
+    build.levels.find((row) => row.choices[choiceId])?.choices[choiceId] ??
+    build.choices[choiceId] ??
+    []
+  );
+}
+
 export function setAnswer(
   build: CharacterBuild,
   choiceId: string,
   values: string[],
+  at?: number | null,
 ): CharacterBuild {
-  const row = build.levels[0];
-  if (row && ownedBy(choiceId, levelOwners(build))) {
-    return {
-      ...build,
-      levels: [
-        { ...row, choices: { ...row.choices, [choiceId]: values } },
-        ...build.levels.slice(1),
-      ],
-    };
-  }
-  return { ...build, choices: { ...build.choices, [choiceId]: values } };
+  const owner = build.levels.find(
+    (row) =>
+      choiceId.startsWith(row.class.id + '#') ||
+      (row.subclass && choiceId.startsWith(row.subclass.id + '#')),
+  );
+  const level = at === undefined ? owner?.level : at;
+  const levels = build.levels.map((row) => {
+    if (row.level === level) return { ...row, choices: { ...row.choices, [choiceId]: values } };
+    if (row.choices[choiceId]) return { ...row, choices: withoutKeys(row.choices, [choiceId]) };
+    return row;
+  });
+  return {
+    ...build,
+    levels,
+    choices: level
+      ? withoutKeys(build.choices, [choiceId])
+      : { ...build.choices, [choiceId]: values },
+  };
+}
+
+/** Вне кампании после первого уровня берём среднее (Р37). */
+export function addLevel(build: CharacterBuild, cls: CatalogRef): CharacterBuild {
+  const level = build.levels.length + 1;
+  if (level > 20) return build;
+  if (level === 1) return setClass(build, cls);
+  return {
+    ...build,
+    levels: [
+      ...build.levels,
+      { level, class: cls, subclass: null, hitPoints: { method: 'average' }, choices: {} },
+    ],
+  };
+}
+
+export function undoLevel(build: CharacterBuild, subclassLevel: number): CharacterBuild {
+  const last = build.levels.at(-1);
+  if (!last || last.level === 1) return build;
+  const next = { ...build, levels: build.levels.slice(0, -1) };
+  const kept = next.levels.filter((row) => row.class.id === last.class.id);
+  if (kept.length < subclassLevel && kept.some((row) => row.subclass))
+    return setSubclass(next, null, last.class.id);
+  return next;
 }
 
 /**
@@ -101,7 +132,7 @@ export function answeredOf(
 ): SheetChoice[] {
   const keys = new Set([
     ...keysOwnedBy(build.choices, owners),
-    ...keysOwnedBy(build.levels[0]?.choices ?? {}, owners),
+    ...build.levels.flatMap((row) => keysOwnedBy(row.choices, owners)),
   ]);
   return choices.filter((choice) => keys.has(choice.id) && choice.answered.length > 0);
 }
@@ -153,16 +184,26 @@ export function setClass(build: CharacterBuild, cls: CatalogRef | null): Charact
   };
 }
 
-export function setSubclass(build: CharacterBuild, subclass: CatalogRef | null): CharacterBuild {
-  const row = build.levels[0];
-  if (!row) return build;
-  const owners = row.subclass ? [row.subclass.id] : [];
+export function setSubclass(
+  build: CharacterBuild,
+  subclass: CatalogRef | null,
+  classId = build.levels[0]?.class.id,
+): CharacterBuild {
+  const first = build.levels.find((row) => row.class.id === classId);
+  if (!first) return build;
+  const owners = build.levels.flatMap((row) =>
+    row.class.id === classId && row.subclass ? [row.subclass.id] : [],
+  );
+  const clear = (answers: Record<string, string[]>) =>
+    withoutKeys(answers, keysOwnedBy(answers, owners));
   return {
     ...build,
-    levels: [
-      { ...row, subclass, choices: withoutKeys(row.choices, keysOwnedBy(row.choices, owners)) },
-      ...build.levels.slice(1),
-    ],
+    choices: clear(build.choices),
+    levels: build.levels.map((row) =>
+      row.class.id === classId
+        ? { ...row, subclass: row === first ? subclass : null, choices: clear(row.choices) }
+        : row,
+    ),
   };
 }
 
@@ -175,6 +216,7 @@ export function classResetList(
   const row = build.levels[0];
   if (!row) return [];
   const items = answeredOf(choices, build, levelOwners(build)).map((choice) => choice.label);
+  if (build.levels.length > 1) items.unshift(`Все уровни персонажа (${build.levels.length})`);
   if (row.subclass) items.unshift(`Подкласс: ${names[row.subclass.id] ?? row.subclass.id}`);
   return items;
 }

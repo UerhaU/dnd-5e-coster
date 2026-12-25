@@ -11,6 +11,7 @@ import { ComponentGallery } from './screens/ComponentGallery';
 import { EntityCard } from './screens/EntityCard';
 import { ItemList } from './screens/ItemList';
 import { RaceList } from './screens/RaceList';
+import { LevelUp } from './screens/LevelUp';
 import { MainMenu } from './screens/MainMenu';
 import { ReferenceHome } from './screens/ReferenceHome';
 import { ReferenceLayout } from './screens/ReferenceLayout';
@@ -49,6 +50,7 @@ const router = createHashRouter([
   },
   { path: '/characters', element: <CharacterList /> },
   { path: '/characters/:id', element: <CharacterSheet /> },
+  { path: '/characters/:id/level-up', element: <LevelUp /> },
   { path: '/characters/:id/edit', element: <CharacterCreator /> },
   { path: '/about', element: <About /> },
   { path: '/about/components', element: <ComponentGallery /> },

@@ -89,10 +89,10 @@ export function Summary({
   errors: number;
 }) {
   const raceId = sheet?.subraceId ?? sheet?.raceId ?? null;
-  const cls = sheet?.classes[0];
+
   const identity = [
     raceId ? nameOf(names, raceId) : null,
-    cls ? `${nameOf(names, cls.classId)} ${sheet?.level ?? 1} ур.` : null,
+    sheet?.classes.map((cls) => `${nameOf(names, cls.classId)} ${cls.level} ур.`).join(' / '),
   ]
     .filter(Boolean)
     .join(' · ');

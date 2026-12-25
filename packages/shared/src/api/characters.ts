@@ -83,6 +83,7 @@ export const characterSummarySchema = z.object({
   raceName: z.string().nullable(),
   subraceName: z.string().nullable(),
   className: z.string().nullable(),
+  classLevels: z.array(z.object({ name: z.string(), level: z.number().int() })).optional(),
   backgroundName: z.string().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),

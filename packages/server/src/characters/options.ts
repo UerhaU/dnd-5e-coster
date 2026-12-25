@@ -6,7 +6,12 @@ import {
   type CharacterBuild,
   type CharacterSheet,
 } from '@koster/rules';
-import { classRulesSchema, type ChoiceOption, type CreatorCatalogResponse } from '@koster/shared';
+import {
+  MAGIC_SCHOOLS,
+  classRulesSchema,
+  type ChoiceOption,
+  type CreatorCatalogResponse,
+} from '@koster/shared';
 
 // Варианты выборов для конструктора (часть Г2). Движок объявляет выбор шаблонами
 // (`any:language`, `category:martial`, `spells:class:wizard:0`); здесь они раскрываются
@@ -46,7 +51,9 @@ function isExactId(pattern: string, snapshot: CatalogSnapshot): boolean {
 
 function spellHint(entry: CatalogEntry): string | undefined {
   if (!entry.spell) return undefined;
-  return entry.spell.level === 0 ? 'Заговор' : `${entry.spell.level}-й круг`;
+  const tier = entry.spell.level === 0 ? 'Заговор' : `${entry.spell.level}-й круг`;
+  const school = MAGIC_SCHOOLS.find((s) => s.id === entry.spell?.school);
+  return school ? `${tier} · ${school.nameRu}` : tier;
 }
 
 /** Значения из каталога по шаблонам выбора, по алфавиту. */

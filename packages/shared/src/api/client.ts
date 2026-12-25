@@ -97,6 +97,7 @@ export interface ApiClient {
   deleteCharacter(id: string): Promise<void>;
   /** Расчёт листа без сохранения: без `build` — сохранённой сборки. */
   previewCharacter(id: string, build?: unknown): Promise<CharacterPreviewResponse>;
+  levelUpCharacter(id: string, build: unknown): Promise<CharacterResponse>;
   finalizeCharacter(id: string): Promise<CharacterResponse>;
   /** Портрет (Р38): `null` — портрета нет. */
   portrait(id: string): Promise<PortraitResponse | null>;
@@ -205,6 +206,8 @@ export function createApiClient(
         characterPreviewResponseSchema,
         build === undefined ? undefined : { build },
       ),
+    levelUpCharacter: (id, build) =>
+      send('POST', `${characterPath(id)}/level-up`, characterResponseSchema, { build }),
     finalizeCharacter: (id) =>
       send('POST', `${characterPath(id)}/finalize`, characterResponseSchema),
     portrait: async (id) => {

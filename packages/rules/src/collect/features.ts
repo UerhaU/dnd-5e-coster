@@ -41,6 +41,7 @@ export function applyFeature(
   level: number,
   buildLevel: number | null,
   reviewIfMissing: boolean,
+  choiceKey = feature,
 ): boolean {
   const effects = catalog.effects(source.entityId, feature);
   if (!effects) {
@@ -54,7 +55,30 @@ export function applyFeature(
     out.effect(featureSource, spec, level);
   }
   for (const choice of effects.choices) {
-    out.choose(featureSource, prefixChoice(choice, `${source.entityId}#${feature}.`), buildLevel);
+    let current = choice;
+    if (feature === 'mystic-arcanum' && choice.spell) {
+      const tier = (level + 1) / 2;
+      current = {
+        ...choice,
+        id: `arcanum${tier}`,
+        label: `Таинственный арканум ${tier}-го уровня`,
+        options: [`spells:class:warlock:${tier}`],
+        spell: { ...choice.spell, levels: [tier] },
+      };
+    }
+    if (feature === 'magical-secrets' && choice.spell) {
+      const tiers = Array.from({ length: level / 2 + 1 }, (_, i) => i);
+      current = {
+        ...choice,
+        options: tiers.map((n) => `spells:any:${n}`),
+        spell: { ...choice.spell, levels: tiers },
+      };
+    }
+    out.choose(
+      featureSource,
+      prefixChoice(current, `${source.entityId}#${choiceKey}.`),
+      buildLevel,
+    );
   }
   return true;
 }

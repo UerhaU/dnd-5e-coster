@@ -4,8 +4,9 @@ import { Collector, type DeclaredChoice, type GrantSource } from './collect/coll
 import { collectBackground } from './collect/from-background.ts';
 import { collectClass, loadClass, type ClassContext } from './collect/from-class.ts';
 import { collectRace } from './collect/from-race.ts';
-import { computeAbilities, computePointBuy } from './compute/abilities.ts';
+import { ABILITY_NAMES, computeAbilities, computePointBuy } from './compute/abilities.ts';
 import { GrantIndex, type ConditionState } from './compute/aggregate.ts';
+import { checkAdvancement } from './compute/advancement.ts';
 import { computeAttacks } from './compute/attacks.ts';
 import {
   computeArmorClass,
@@ -30,6 +31,7 @@ import {
   computeSkills,
 } from './compute/proficiency.ts';
 import {
+  checkSpellLearning,
   collectSheetSpells,
   computeSpellcasting,
   declarePrepared,
@@ -90,6 +92,13 @@ export function computeCharacter(build: CharacterBuild, snapshot: CatalogSnapsho
 
   const classes = collectClasses(out, catalog, build);
   const first = classes[0] ?? null;
+  if (first)
+    out.grant(
+      { ...classSource(first.entry), title: `Уровень персонажа ${level}` },
+      'proficiency_bonus',
+      'setBase',
+      2 + Math.floor((level - 1) / 4),
+    );
   if (first && build.equipment.mode === 'standard') {
     declareEquipmentOptions(out, classSource(first.entry), first.rules, 1);
   }
@@ -107,16 +116,52 @@ export function computeCharacter(build: CharacterBuild, snapshot: CatalogSnapsho
   let index = new GrantIndex(out.grants, level);
   const subclassOf = (classId: string) =>
     classes.find((c) => c.entry.id === classId)?.subclass ?? null;
-  const plans = planSpells(out, catalog, build, index, noArmor, subclassOf, () => 1);
-  resolveChoices(out, catalog, build, state);
-  const preAbilities = computeAbilities(build, index, noArmor);
-  const always = new Set(
-    index
-      .withPrefix('spell.')
-      .filter(([, g]) => g.some((x) => (x.value as { mode?: string }).mode === 'alwaysPrepared'))
-      .map(([t]) => t.slice(6).replace('-', ':')),
+  const plans = planSpells(
+    out,
+    catalog,
+    build,
+    index,
+    noArmor,
+    subclassOf,
+    (id) => classes.find((c) => c.entry.id === id || c.subclass?.id === id)?.buildLevel ?? 1,
   );
+  resolveChoices(out, catalog, build, state);
+  checkSpellLearning(out, catalog, plans, state.answers);
+  // Условия проверяются до получения нового класса, без бонусов будущих уровней.
+  for (const [i, next] of classes.entries()) {
+    if (i === 0) continue;
+    const before = computeAbilities(
+      build,
+      new GrantIndex(out.grants, next.buildLevel - 1),
+      noArmor,
+    );
+    for (const cls of classes.slice(0, i + 1)) {
+      for (const group of cls.rules.multiclass.requirements) {
+        if (group.some((req) => before[req.ability].score.total >= req.min)) continue;
+        const needs = group.map((req) => `${ABILITY_NAMES[req.ability]} ${req.min}`).join(' или ');
+        out.issue(
+          'multiclass_requirement',
+          'error',
+          `Уровень ${next.buildLevel}. Для мультикласса «${cls.entry.nameRu}» требуется ${needs}`,
+          { path: `levels.${next.buildLevel - 1}.class` },
+        );
+      }
+    }
+  }
+  const preAbilities = computeAbilities(build, index, noArmor);
   for (const plan of plans) {
+    // Например, доменное заклинание жреца можно независимо записать и подготовить как волшебник.
+    const always = new Set(
+      index
+        .withPrefix('spell.')
+        .filter(([, grants]) =>
+          grants.some((g) => {
+            const value = g.value as { mode?: string; sourceKey?: string };
+            return value.mode === 'alwaysPrepared' && value.sourceKey === plan.key;
+          }),
+        )
+        .map(([target]) => target.slice(6).replace('-', ':')),
+    );
     declarePrepared(
       out,
       plan,
@@ -133,6 +178,7 @@ export function computeCharacter(build: CharacterBuild, snapshot: CatalogSnapsho
   resolveChoices(out, catalog, build, state);
   index = new GrantIndex(out.grants, level);
   checkExpertise(out, index, state.answers);
+  checkAdvancement(out, build, catalog, state.answers);
 
   // 5. Инвентарь и экипировка, затем все числа с учётом надетого.
   const abilities0 = computeAbilities(build, index, noArmor);
@@ -259,9 +305,8 @@ function collectClasses(
     }
   });
   const ids = [...new Set(build.levels.map((row) => row.class.id))];
-  if (ids.length > 1) {
-    out.issue('multiclass_unsupported', 'error', 'Мультикласс — этап 4.2', { path: 'levels' });
-  }
+  if (build.levels.length > 20)
+    out.issue('level_limit', 'error', 'Максимальный уровень — 20', { path: 'levels' });
   for (const id of ids) {
     const rows = build.levels.filter((row) => row.class.id === id);
     const firstRow = rows[0];
@@ -273,6 +318,41 @@ function collectClasses(
     const loaded = loadClass(catalog, entry, subclass);
     if (!loaded) continue;
     const classLevel = rows.length;
+    for (const row of rows) {
+      const path = `levels.${row.level - 1}`;
+      if (
+        row.class.revision !== firstRow.class.revision ||
+        (row.subclass &&
+          (row.subclass.id !== subRef?.id || row.subclass.revision !== subRef.revision))
+      ) {
+        out.issue(
+          'level_conflict',
+          'error',
+          'Класс и подкласс должны совпадать на всех уровнях одного класса',
+          { path },
+        );
+      }
+      const hp = row.hitPoints;
+      if (
+        (row.level === 1) !== (hp.method === 'max') ||
+        (hp.method === 'roll' && (hp.roll < 1 || hp.roll > loaded.rules.hitDie))
+      ) {
+        out.issue(
+          'level_hp',
+          'error',
+          `Проверьте хиты на уровне ${row.level} (к${loaded.rules.hitDie})`,
+          { path },
+        );
+      }
+    }
+    if (subRef && classLevel < loaded.rules.subclass.level) {
+      out.issue(
+        'subclass_early',
+        'error',
+        `Подкласс доступен с уровня ${loaded.rules.subclass.level} класса ${entry.nameRu}`,
+        { path: `levels.${firstRow.level - 1}.subclass` },
+      );
+    }
     if (classLevel >= loaded.rules.subclass.level && !subclass) {
       out.issue('subclass_required', 'error', `Нужно выбрать: ${loaded.rules.subclass.nameRu}`, {
         path: `levels.${firstRow.level - 1}.subclass`,
@@ -284,6 +364,7 @@ function collectClasses(
       subclass: classLevel >= loaded.rules.subclass.level ? subclass : null,
       subclassRules: classLevel >= loaded.rules.subclass.level ? loaded.subclassRules : null,
       classLevel,
+      classLevels: rows.map((row) => row.level),
       buildLevel: firstRow.level,
       isFirstClass: result.length === 0,
     };
@@ -335,9 +416,8 @@ function checkSubraceRequired(
 }
 
 /** Выбор для листа: без служебных полей сборщика. */
-function publicChoice(declared: DeclaredChoice): Omit<DeclaredChoice, 'source' | 'buildLevel'> {
+function publicChoice(declared: DeclaredChoice): Omit<DeclaredChoice, 'source'> {
   const copy: Partial<DeclaredChoice> = { ...declared };
   delete copy.source;
-  delete copy.buildLevel;
-  return copy as Omit<DeclaredChoice, 'source' | 'buildLevel'>;
+  return copy as Omit<DeclaredChoice, 'source'>;
 }

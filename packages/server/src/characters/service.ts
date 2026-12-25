@@ -175,6 +175,10 @@ export function summaryOf(
   portraitUpdatedAt: string | null,
 ): CharacterSummary {
   const { entries } = catalogSnapshot(catalog);
+  const counts = new Map<string, number>();
+  if (row.level > 1)
+    for (const level of storedBuild(row).levels)
+      counts.set(level.class.id, (counts.get(level.class.id) ?? 0) + 1);
   const name = (id: string | null) => (id === null ? null : (entries.get(id)?.nameRu ?? id));
   return {
     id: row.id,
@@ -184,6 +188,9 @@ export function summaryOf(
     raceName: name(row.raceId),
     subraceName: name(row.subraceId),
     className: name(row.classId),
+    ...(counts.size > 1
+      ? { classLevels: [...counts].map(([id, level]) => ({ name: name(id) ?? id, level })) }
+      : {}),
     backgroundName: name(row.backgroundId),
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,

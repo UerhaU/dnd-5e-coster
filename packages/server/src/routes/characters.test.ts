@@ -509,3 +509,53 @@ describe('портрет и описание (часть Г3)', () => {
     expect(count.n).toBe(0);
   });
 });
+
+describe('POST /api/characters/:id/level-up', () => {
+  it('черновик, неготовое повышение и повторное подтверждение не портят героя', async () => {
+    await create();
+    const url = '/api/characters/char-1';
+    const build = rangerBuild();
+    const raise = () => server.inject({ method: 'POST', url: url + '/level-up', body: { build } });
+    expect((await raise()).statusCode).toBe(409);
+    expect((await server.inject({ method: 'POST', url: url + '/finalize' })).statusCode).toBe(200);
+    expect((await raise()).statusCode).toBe(409);
+    build.levels.push({
+      level: 2,
+      class: { id: 'class:barbarian', revision: 1 },
+      subclass: null,
+      hitPoints: { method: 'average' },
+      choices: {},
+    });
+    expect((await raise()).statusCode).toBe(409);
+    const stored = await server.inject({ method: 'GET', url });
+    expect(characterResponseSchema.parse(stored.json()).character.build).toEqual(rangerBuild());
+  });
+  it('при повышении нельзя менять базовые характеристики и перескакивать уровни', async () => {
+    const build = rangerBuild();
+    build.abilities.method = 'manual';
+    build.abilities.base.str = 13;
+    await create(build);
+    const url = '/api/characters/char-1';
+    const raise = () => server.inject({ method: 'POST', url: url + '/level-up', body: { build } });
+    expect((await server.inject({ method: 'POST', url: url + '/finalize' })).statusCode).toBe(200);
+    build.levels.push({
+      level: 2,
+      class: { id: 'class:barbarian', revision: 1 },
+      subclass: null,
+      hitPoints: { method: 'average' },
+      choices: {},
+    });
+    build.abilities.base.str = 18;
+    expect((await raise()).statusCode).toBe(409);
+    build.abilities.base.str = 13;
+    expect((await server.inject({ method: 'PATCH', url, body: { build } })).statusCode).toBe(409);
+    const raised = await raise();
+    expect(raised.statusCode, raised.body.slice(0, 400)).toBe(200);
+    expect((await raise()).statusCode).toBe(409);
+    const saved = characterResponseSchema.parse(
+      (await server.inject({ method: 'GET', url })).json(),
+    );
+    expect(saved.character).toMatchObject({ status: 'final', level: 2, build });
+    expect(result(saved).sheet.hitPoints.max.total).toBe(21);
+  });
+});
