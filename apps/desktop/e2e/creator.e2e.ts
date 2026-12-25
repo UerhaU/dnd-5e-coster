@@ -293,10 +293,23 @@ test('воин: все 13 шагов с портретом, черновик в 
   await expect(window.getByTestId('portrait-image')).toBeVisible();
   await expect(window.getByTestId('sheet-details')).toContainText('Слово крепче камня');
   await snapshot(window, 'sheet-final');
+  await window.getByRole('link', { name: 'Экипировка' }).click();
+  await expect(window.getByTestId('gear-ac')).toContainText('19');
+  await window.getByRole('combobox', { name: 'Щит', exact: true }).selectOption('false');
+  await expect(window.getByTestId('gear-ac')).toContainText('17');
+  await snapshot(window, 'gear');
+  await window.getByRole('button', { name: 'Сохранить экипировку' }).click();
+  await expect(window.getByTestId('armor-class-value-total')).toHaveText('17');
+  await window.getByRole('link', { name: 'Экипировка' }).click();
+  await window.getByRole('button', { name: 'Автоподбор' }).click();
+  await expect(window.getByTestId('gear-ac')).toContainText('19');
+  await window.getByRole('button', { name: 'Сохранить экипировку' }).click();
+  await expect(window.getByTestId('armor-class-value-total')).toHaveText('19');
 
   // Проект повышения не пишет в user.db до подтверждения.
   await window.getByRole('link', { name: 'Повысить уровень' }).click();
   await expect(window.getByTestId('promotion-hp')).toHaveText('13 → 22');
+  await snapshot(window, 'level-up');
   await window.getByRole('link', { name: /Лист персонажа/ }).click();
   await expect(window.getByTestId('sheet-summary')).toContainText('Воин 1');
   await window.getByRole('link', { name: 'Повысить уровень' }).click();
@@ -466,4 +479,34 @@ test('клавиатура: все шаги проходятся без мыши
     await expect(window.locator('.step.is-active')).toContainText(String(step).padStart(2, '0'));
   }
   await expect(window.getByTestId('step-heading')).toHaveText('Проверка персонажа');
+});
+
+test('черновик хранит порядок классов, позволяет убрать уровень и ограничен 20 уровнями', async () => {
+  const { window } = running;
+  await startCreator(window);
+  await window.getByLabel('Имя персонажа').fill('Ларс');
+  const classes = window.getByRole('button', { name: /Шаг 3: Класс/ });
+  await classes.click();
+  await pick(window, 'class-list', 'Воин');
+  const add = window.getByRole('button', { name: 'Добавить уровень', exact: true });
+  const remove = window.getByRole('button', { name: 'Убрать последний уровень' });
+  await add.click();
+  await window
+    .getByRole('combobox', { name: 'Класс следующего уровня' })
+    .selectOption('class:barbarian');
+  await add.click();
+  await expect(window.getByTestId('creator-summary')).toContainText('Воин 2 ур. / Варвар 1 ур.');
+  await expect(window.getByTestId('save-state')).toHaveText('Черновик сохранён');
+  await window.getByRole('link', { name: 'Мои персонажи' }).click();
+  await window.getByRole('link', { name: 'Продолжить черновик Ларс' }).click();
+  await classes.click();
+  await expect(window.getByTestId('creator-summary')).toContainText('Воин 2 ур. / Варвар 1 ур.');
+  await remove.click();
+  await expect(window.getByTestId('creator-summary')).toContainText('Воин 2 ур.');
+  for (let n = 3; n <= 20; n++) await add.click();
+  await expect(window.getByTestId('creator-summary')).toContainText('Воин 20 ур.');
+  await expect(add).toHaveCount(0);
+  await remove.click();
+  await expect(window.getByTestId('creator-summary')).toContainText('Воин 19 ур.');
+  await expect(window.getByTestId('save-state')).toHaveText('Черновик сохранён');
 });

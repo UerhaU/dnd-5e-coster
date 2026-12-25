@@ -44,6 +44,9 @@ export interface InventoryItem {
   name: string;
   quantity: number;
   location: 'inventory' | 'equipped' | 'held';
+  slotType?: 'armor' | 'shield' | 'main_hand';
+  grip?: 'one' | 'two' | 'versatile';
+  usingTwoHands?: boolean;
   equipmentSlot?: 'armor' | 'shield' | 'main_hand';
   isPrimaryAttack: boolean;
   /** Вес одной штуки; `null` — неизвестен. */
@@ -75,6 +78,7 @@ export interface Attack {
   versatile: DamagePart | null;
   range: { normalFt: number; longFt: number } | null;
   isPrimary: boolean;
+  usingTwoHands?: boolean;
   notes: string[];
 }
 

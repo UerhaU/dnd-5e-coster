@@ -43,6 +43,8 @@ export const equippedSchema = z.strictObject({
   armor: z.union([z.literal('auto'), z.string().min(1), z.null()]),
   shield: z.union([z.literal('auto'), z.boolean()]),
   /** Основное оружие (в руке): `auto` — первое оружие стартового снаряжения. */
+  /** Двуручный хват универсального оружия. В старых сохранениях хват одноручный. */
+  twoHands: z.boolean().optional(),
   mainHand: z.union([z.literal('auto'), z.string().min(1), z.null()]),
 });
 

@@ -20,7 +20,7 @@ import { Portrait } from '../components/Portrait';
 import { QueryError } from '../components/QueryError';
 import { Screen, Toolbar } from '../components/Screen';
 
-// Лист персонажа только для чтения (этап 4.1): проверка данных глазами до конструктора.
+// Лист персонажа. Изменения экипировки и повышение уровня подтверждаются отдельно.
 // Раскладка — по макету 05-character-sheet.html без куклы и инвентаря (это этап 4.3, Р87).
 // Числа считает сервер тем же движком правил; каждое число раскрывается в разбор.
 
@@ -37,12 +37,17 @@ export function CharacterSheet() {
     <Toolbar
       back={{ to: '/characters', label: 'Мои персонажи' }}
       actions={
-        query.data?.character.status === 'final' &&
-        query.data.character.level < 20 &&
-        !query.data.manualMode ? (
-          <Link className={buttonClass('primary')} to={`/characters/${id}/level-up`}>
-            Повысить уровень
-          </Link>
+        query.data?.character.status === 'final' && !query.data.manualMode ? (
+          <>
+            <Link className={buttonClass()} to={`/characters/${id}/equipment`}>
+              Экипировка
+            </Link>
+            {query.data.character.level < 20 && (
+              <Link className={buttonClass('primary')} to={`/characters/${id}/level-up`}>
+                Повысить уровень
+              </Link>
+            )}
+          </>
         ) : null
       }
       path={title ? ['Лист персонажа', title] : ['Лист персонажа']}

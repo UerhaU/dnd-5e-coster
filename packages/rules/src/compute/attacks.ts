@@ -144,6 +144,9 @@ function weaponAttack(
   }
   const damage = dice ? damagePart(dice, bonus, weapon.damage?.type ?? null) : null;
   const versatileDice = weapon.properties.find((p) => p.id === 'versatile')?.dice ?? null;
+  const versatile = versatileDice
+    ? damagePart(versatileDice, bonus, weapon.damage?.type ?? null)
+    : null;
   const range = weapon.properties.find((p) => p.range)?.range ?? null;
   const notes = [...(damageBonus?.notes ?? []), ...(attackBonus.notes ?? [])];
   if (!proficiency) notes.push('Нет владения: бонус мастерства не добавляется');
@@ -154,8 +157,9 @@ function weaponAttack(
     abilityOptions,
     proficient: proficiency !== null,
     attackBonus,
-    damage,
-    versatile: versatileDice ? damagePart(versatileDice, bonus, weapon.damage?.type ?? null) : null,
+    damage: item.usingTwoHands && versatile ? versatile : damage,
+    versatile: item.usingTwoHands && versatile ? damage : versatile,
+    usingTwoHands: Boolean(item.usingTwoHands),
     range,
     isPrimary: item.isPrimaryAttack,
     notes,

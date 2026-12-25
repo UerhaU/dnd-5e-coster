@@ -34,6 +34,13 @@ export function chooseEquipped(input: EquipInput): Equipped {
   for (const item of inventory) {
     const rules = itemRules(catalog, item.itemId);
     if (!rules || !item.itemId) continue;
+    if (rules.armor) item.slotType = 'armor';
+    if (rules.shield) item.slotType = 'shield';
+    if (rules.weapon) {
+      item.slotType = 'main_hand';
+      const has = (id: string) => rules.weapon?.properties.some((p) => p.id === id);
+      item.grip = has('two_handed') ? 'two' : has('versatile') ? 'versatile' : 'one';
+    }
     if (rules.armor) armors.push({ rules: rules.armor, name: item.name, itemId: item.itemId });
     if (rules.shield && !shieldItem)
       shieldItem = { bonus: rules.shield.armorClassBonus, name: item.name, itemId: item.itemId };
@@ -50,6 +57,12 @@ export function chooseEquipped(input: EquipInput): Equipped {
   } else if (choice.shield === 'auto' && shieldItem && proficientWith(index, 'shield')) {
     shield = shieldItem;
   }
+
+  // При явном выборе оружия автоматический щит уступает ему руку.
+  const selected = inventory.find(
+    (item) => item.itemId === choice.mainHand && item.slotType === 'main_hand',
+  );
+  if (choice.shield === 'auto' && (selected?.grip === 'two' || choice.twoHands)) shield = null;
 
   let armor: Equipped['armor'] = null;
   if (choice.armor === 'auto') {
@@ -85,12 +98,11 @@ export function chooseEquipped(input: EquipInput): Equipped {
   let main: string | null = null;
   if (choice.mainHand === 'auto') {
     main =
-      inventory.find(
-        (item) => itemRules(catalog, item.itemId)?.weapon && item.location === 'inventory',
-      )?.itemId ?? null;
+      inventory.find((item) => item.slotType === 'main_hand' && (!shield || item.grip !== 'two'))
+        ?.itemId ?? null;
   } else if (choice.mainHand !== null) {
     main = choice.mainHand;
-    if (!inventory.some((item) => item.itemId === main)) {
+    if (!selected) {
       out.issue('equip_missing', 'error', 'Выбранного оружия нет в инвентаре', {
         path: 'equipment.equipped.mainHand',
       });
@@ -99,7 +111,19 @@ export function chooseEquipped(input: EquipInput): Equipped {
   }
   markEquipped(inventory, main, 'main_hand');
   const held = inventory.find((item) => item.itemId === main);
-  if (held) held.isPrimaryAttack = true;
+  if (held && main) {
+    held.isPrimaryAttack = true;
+    held.usingTwoHands =
+      held.grip === 'two' || (held.grip === 'versatile' && Boolean(choice.twoHands));
+    if (held.usingTwoHands && shield)
+      out.issue('hands_busy', 'error', 'Для двуручного хвата снимите щит', {
+        path: 'equipment.equipped.shield',
+      });
+  }
+  if (choice.twoHands && (!main || held?.grip !== 'versatile'))
+    out.issue('invalid_grip', 'error', 'Сменить хват можно только у универсального оружия', {
+      path: 'equipment.equipped.mainHand',
+    });
 
   const armorProficient = armor === null || proficientWith(index, armor.rules.category);
   const shieldProficient = shield === null || proficientWith(index, 'shield');

@@ -276,7 +276,9 @@ export function AttacksSection({ sheet }: { sheet: CharacterSheet }) {
             <tr key={a.itemId} data-testid={`attack-${a.itemId}`}>
               <td>
                 {a.name}
-                {a.isPrimary && <span className="muted"> (в руке)</span>}
+                {a.isPrimary && (
+                  <span className="muted"> {a.usingTwoHands ? '(двумя руками)' : '(в руке)'}</span>
+                )}
                 {a.notes.map((n) => (
                   <div key={n} className="muted">
                     {n}
@@ -290,7 +292,11 @@ export function AttacksSection({ sheet }: { sheet: CharacterSheet }) {
                 {a.damage
                   ? `${a.damage.text} ${a.damage.type ? damageTypeName(a.damage.type).toLowerCase() : ''}`
                   : '—'}
-                {a.versatile && <div className="muted">двумя руками: {a.versatile.text}</div>}
+                {a.versatile && (
+                  <div className="muted">
+                    {a.usingTwoHands ? 'одной рукой' : 'двумя руками'} · {a.versatile.text}
+                  </div>
+                )}
               </td>
             </tr>
           ))}
