@@ -273,8 +273,11 @@ export function markEquipped(
   slot: InventoryItem['equipmentSlot'],
 ): void {
   if (!itemId) return;
-  const item = inventory.find((entry) => entry.itemId === itemId && entry.location === 'inventory');
+  const item = inventory.find(
+    (entry) =>
+      (entry.stackId === itemId || entry.itemId === itemId) && entry.location === 'inventory',
+  );
   if (!item) return;
-  item.location = slot === 'main_hand' ? 'held' : 'equipped';
+  item.location = slot === 'main_hand' || slot === 'off_hand' ? 'held' : 'equipped';
   if (slot) item.equipmentSlot = slot;
 }

@@ -172,6 +172,12 @@ export function buildInventory(input: InventoryInput): InventoryResult {
 
   const inventory: InventoryItem[] = [];
   for (const grant of grants) addItem(inventory, grant, catalog);
+  applyInventoryActions(input, inventory, coins);
+  for (const item of inventory) {
+    if (item.containerId) item.location = 'container';
+    const limit = item.itemId ? limits.get(item.itemId) : undefined;
+    if (limit && item.quantity === 1) item.storage = containerLoad(inventory, item.stackId, limit);
+  }
   return { inventory, coins };
 }
 
@@ -184,24 +190,27 @@ export function goldRange(dice: string, multiplier: number): [number, number] | 
   return [count * multiplier, count * sides * multiplier];
 }
 
-function addItem(inventory: InventoryItem[], grant: Grant, catalog: CatalogAccess): void {
-  const entry = grant.itemId ? catalog.get(grant.itemId) : undefined;
+function addItem(
+  inventory: InventoryItem[],
+  grant: Grant,
+  catalog: CatalogAccess,
+  revision?: number,
+): void {
+  const entry = grant.itemId ? catalog.item(grant.itemId, revision) : undefined;
   if (entry) catalog.use(entry, `equipment.${entry.id}`);
   // Набор снаряжения раскладывается на содержимое: вес набора не указан, а у вещей есть.
   if (entry?.item && entry.item.contents.length > 0) {
-    for (let n = 0; n < grant.quantity; n += 1) {
-      for (const content of entry.item.contents) {
-        addItem(
-          inventory,
-          {
-            itemId: content.itemId,
-            name: content.name,
-            quantity: content.quantity,
-            source: `${grant.source}: ${entry.nameRu}`,
-          },
-          catalog,
-        );
-      }
+    for (const content of entry.item.contents) {
+      addItem(
+        inventory,
+        {
+          itemId: content.itemId,
+          name: content.name,
+          quantity: content.quantity * grant.quantity,
+          source: `${grant.source}: ${entry.nameRu}`,
+        },
+        catalog,
+      );
     }
     return;
   }
@@ -215,6 +224,8 @@ function addItem(inventory: InventoryItem[], grant: Grant, catalog: CatalogAcces
     return;
   }
   inventory.push({
+    stackId: `initial:${inventory.length}:${grant.itemId ?? 'other'}`,
+    ...(entry ? { itemRevision: entry.revision } : {}),
     itemId: grant.itemId,
     name: entry?.nameRu ?? grant.name,
     quantity: grant.quantity,
@@ -225,9 +236,13 @@ function addItem(inventory: InventoryItem[], grant: Grant, catalog: CatalogAcces
   });
 }
 
-export function itemRules(catalog: CatalogAccess, itemId: string | null): ItemRules | null {
+export function itemRules(
+  catalog: CatalogAccess,
+  itemId: string | null,
+  revision?: number,
+): ItemRules | null {
   if (!itemId) return null;
-  const entry = catalog.get(itemId);
+  const entry = catalog.item(itemId, revision);
   if (!entry || entry.rules === null) return null;
   const parsed = itemRulesSchema.safeParse(entry.rules);
   return parsed.success ? parsed.data : null;
@@ -294,4 +309,205 @@ export function computeWeight(
 
 function round(value: number): number {
   return Math.round(value * 100) / 100;
+}
+
+// Basic Rules 2014, Equipment, Container Capacity. Проверяем вес, объёма вещей в каталоге нет.
+const limits = new Map<string, number>([
+  ['item:backpack', 30],
+  ['item:sack', 30],
+  ['item:pouch', 6],
+  ['item:basket', 40],
+  ['item:chest', 300],
+]);
+function containerLoad(items: InventoryItem[], id: string, limitLb: number) {
+  const contents = items.filter((i) => i.containerId === id);
+  return {
+    limitLb,
+    count: contents.length,
+    weightLb: round(contents.reduce((sum, i) => sum + (i.weightLb ?? 0) * i.quantity, 0)),
+    incomplete: contents.some((i) => i.weightLb === null),
+  };
+}
+
+type Wallet = CharacterSheet['coins'];
+const coinsByValue = [
+  ['pp', 1000],
+  ['gp', 100],
+  ['ep', 50],
+  ['sp', 10],
+  ['cp', 1],
+] as const;
+export function copperValue(coins: Wallet) {
+  return coinsByValue.reduce((sum, [key, value]) => sum + coins[key] * value, 0);
+}
+
+// Сначала платим без размена. При необходимости меняем одну наименьшую
+// оставшуюся крупную монету и возвращаем сдачу. Сохранение само монеты не меняет.
+function pay(coins: Wallet, cost: number) {
+  let remaining = cost;
+  for (const [key, value] of coinsByValue) {
+    const count = Math.min(coins[key], Math.floor(remaining / value));
+    coins[key] -= count;
+    remaining -= count * value;
+  }
+  if (!remaining) return;
+  const larger = [...coinsByValue]
+    .reverse()
+    .find(([key, value]) => coins[key] > 0 && value > remaining);
+  if (!larger) throw new Error('В кошельке недостаточно средств для размена');
+  coins[larger[0]]--;
+  let change = larger[1] - remaining;
+  for (const [key, value] of coinsByValue) {
+    coins[key] += Math.floor(change / value);
+    change %= value;
+  }
+}
+
+/** Цены, доступность, количество и вес вычисляем заново по данным каталога.
+ * Каждая операция относится к конкретной стопке. Изменения не затрагивают исходную сборку. */
+function applyInventoryActions(
+  { build, catalog, out }: InventoryInput,
+  inventory: InventoryItem[],
+  coins: Wallet,
+) {
+  const actions = build.equipment.inventoryActions ?? [];
+  for (const [number, action] of actions.entries()) {
+    const path = `equipment.inventoryActions.${number}`;
+    const fail = (message: string) => out.issue('inventory_action', 'error', message, { path });
+    if (action.action === 'treasure') {
+      const { name, weightLb, source } = action.data;
+      inventory.push({
+        stackId: `treasure:${number}`,
+        name,
+        weightLb,
+        source,
+        quantity: action.quantity,
+        treasure: action.data,
+        itemId: null,
+        location: 'inventory',
+        isPrimaryAttack: false,
+      });
+    } else if (action.action === 'buy') {
+      const entry = catalog.item(action.ref.id, action.ref.revision);
+      if (!entry?.item) return fail('В каталоге нет этой версии купленного предмета');
+      const { costCp, optionalRule, quantity } = entry.item;
+      if (optionalRule && !build.optionalRules)
+        return fail('Нужно разрешение мастера на вариант правил');
+      if (costCp === null || costCp !== action.priceCp || entry.revision !== action.ref.revision)
+        return fail('Нет подтверждённой цены этой версии предмета');
+      const total = costCp * action.quantity;
+      if (!Number.isSafeInteger(total) || total > copperValue(coins))
+        return fail('В кошельке не хватает монет');
+      const bought: InventoryItem[] = [];
+      addItem(
+        bought,
+        {
+          itemId: entry.id,
+          name: entry.nameRu,
+          quantity: quantity * action.quantity,
+          source: 'Покупка',
+        },
+        catalog,
+        entry.revision,
+      );
+      if (!bought.length) return fail('Не удалось получить предмет');
+      pay(coins, total);
+      bought.forEach((item, i) => inventory.push({ ...item, stackId: `purchase:${number}:${i}` }));
+    } else {
+      const item = inventory.find((i) => i.stackId === action.stack);
+      if (!item) return fail('Стопка больше не существует');
+      switch (action.action) {
+        case 'editTreasure': {
+          if (!item.treasure) return fail('Можно исправить только собственную запись о ценности');
+          if (item.containerId && item.weightLb !== action.data.weightLb)
+            return fail('Перед исправлением веса выньте ценность из контейнера');
+          const { name, source, weightLb } = action.data;
+          Object.assign(item, { name, source, weightLb, treasure: action.data });
+          break;
+        }
+        case 'move': {
+          if (action.container === null) {
+            delete item.containerId;
+            break;
+          }
+          const target = inventory.find((t) => t.stackId === action.container);
+          const limit = target?.itemId ? limits.get(target.itemId) : undefined;
+          if (
+            !target ||
+            target === item ||
+            target.quantity !== 1 ||
+            !limit ||
+            target.containerId ||
+            inventory.some((t) => t.containerId === item.stackId)
+          )
+            return fail(
+              'Выберите отдельный свободный контейнер. Вложение заполненных контейнеров недоступно',
+            );
+          const load = containerLoad(
+            inventory.filter((i) => i !== item),
+            target.stackId,
+            limit,
+          );
+          if (round(load.weightLb + (item.weightLb ?? 0) * item.quantity) > limit)
+            return fail('Превышена вместимость контейнера по весу');
+          item.containerId = target.stackId;
+          break;
+        }
+        case 'attackAbility':
+          if (action.ability) item.preferredAbility = action.ability;
+          else delete item.preferredAbility;
+          break;
+        case 'pin':
+          item.pinned = action.pinned;
+          break;
+        case 'rename':
+          if (item.treasure) item.treasure = { ...item.treasure, name: action.name };
+          item.originalName ??= item.name;
+          item.name = action.name;
+          break;
+        case 'split':
+          if (action.quantity >= item.quantity)
+            return fail('После разделения в каждой стопке должна остаться хотя бы одна вещь');
+          item.quantity -= action.quantity;
+          inventory.push({
+            ...item,
+            pinned: false,
+            stackId: `split:${number}`,
+            quantity: action.quantity,
+          });
+          break;
+        case 'merge': {
+          const target = inventory.find((i) => i.stackId === action.into);
+          if (
+            !target ||
+            target === item ||
+            !item.itemId ||
+            target.itemId !== item.itemId ||
+            target.itemRevision !== item.itemRevision ||
+            target.name !== item.name ||
+            target.source !== item.source ||
+            target.containerId !== item.containerId ||
+            target.preferredAbility !== item.preferredAbility ||
+            inventory.some(
+              (t) => t.containerId === target.stackId || t.containerId === item.stackId,
+            ) ||
+            target.weightLb !== item.weightLb
+          )
+            return fail('Объединять можно только одинаковые вещи одного происхождения');
+          if (item.pinned) target.pinned = true;
+          target.quantity += item.quantity;
+          inventory.splice(inventory.indexOf(item), 1);
+          break;
+        }
+        case 'discard':
+          if (item.treasure?.protected)
+            return fail('Чтобы выбросить ценность, сначала снимите защиту');
+          if (inventory.some((t) => t.containerId === item.stackId))
+            return fail('Сначала выньте содержимое контейнера');
+          if (action.quantity > item.quantity) return fail('В стопке меньше предметов');
+          item.quantity -= action.quantity;
+          if (!item.quantity) inventory.splice(inventory.indexOf(item), 1);
+      }
+    }
+  }
 }

@@ -34,6 +34,11 @@ export class CatalogAccess {
     return this.snapshot.entries.get(id);
   }
 
+  item(id: string, revision?: number): CatalogEntry | undefined {
+    const current = this.get(id);
+    if (revision === undefined || current?.revision === revision) return current;
+    return this.snapshot.itemHistory?.get(`${id}@${revision}`);
+  }
   /** Объект по ссылке сборки: проверка наличия, ревизии, редакции, источника. */
   resolve(ref: CatalogRef, path: string): CatalogEntry | undefined {
     const entry = this.get(ref.id);

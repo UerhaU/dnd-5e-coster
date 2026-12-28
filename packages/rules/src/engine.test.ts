@@ -115,16 +115,27 @@ describe('суммирование (раздел 19)', () => {
     expect(sheet.speed.walk?.total).toBe(35);
     expect(sheet.speed.walk?.parts).toHaveLength(1);
   });
-  it('условный бонус не входит в итог, а показан примечанием', () => {
+  it('Дуэлянт действует с мечом и щитом, но не при двуручном хвате', () => {
     const input = control('Воин (разновидность человека, солдат)');
     const { sheet } = run({
       ...input,
       classChoices: { ...input.classChoices, 'class:fighter#fighting-style.style': ['dueling'] },
     });
     const sword = sheet.attacks.find((a) => a.itemId === 'item:longsword');
-    expect(sword?.damage?.bonus).toBe(3);
-    expect(sword?.notes.some((n) => n.includes('+2'))).toBe(true);
+    expect(sword?.damage?.bonus).toBe(5);
+    expect(sword?.versatile?.bonus).toBe(3);
+    expect(sword?.notes.some((n) => n.includes('+2'))).toBe(false);
     expect(sheet.armorClass.total).toBe(18); // без «Обороны»
+    const axe = run({
+      ...input,
+      classChoices: {
+        ...input.classChoices,
+        'class:fighter#fighting-style.style': ['dueling'],
+        'class:fighter#equipment.1.0.0': ['item:greataxe'],
+      },
+      equipment: { equipped: { armor: 'auto', shield: false, mainHand: 'item:greataxe' } },
+    });
+    expect(axe.sheet.attacks.find((a) => a.isPrimary)?.damage?.bonus).toBe(3);
   });
   it('черта со спасброском выбранной характеристики («Устойчивый»)', () => {
     const input = control('Воин (разновидность человека, солдат)');

@@ -196,6 +196,25 @@ export function buildCatalogSnapshot(catalog: CatalogConnection): CatalogSnapsho
     );
   }
 
+  const itemHistory = new Map<string, CatalogEntry>();
+  const previous = sqlite
+    .prepare(
+      `select e.id,e.category,e.name_ru,e.edition,e.automation,e.withdrawn,
+ r.revision,r.data_json,r.rules_json from content_entities e join content_revisions r on r.entity_id=e.id
+ where e.category='item' and r.id<>e.current_revision_id`,
+    )
+    .all() as EntityRow[];
+  for (const row of previous) {
+    itemHistory.set(
+      `${row.id}@${row.revision}`,
+      toEntry(row, sources.get(row.id) ?? [], {
+        feats: [],
+        subclasses: [],
+        skillAbility: undefined,
+        languageKind: undefined,
+      }),
+    );
+  }
   // Р84: персонаж вне кампании — все официальные книги 2014.
   const official = sqlite
     .prepare("select id from sources where edition = '5e_2014' order by id")
@@ -203,6 +222,7 @@ export function buildCatalogSnapshot(catalog: CatalogConnection): CatalogSnapsho
 
   return {
     entries,
+    itemHistory,
     effects: loadFeatureEffects(catalog),
     officialSourceIds: official.map((s) => s.id),
   };

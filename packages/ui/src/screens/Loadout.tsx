@@ -1,11 +1,20 @@
-import type { CharacterBuild, EngineResult, Equipped, InventoryItem } from '@koster/rules';
+import type {
+  CharacterBuild,
+  EngineResult,
+  InventoryAction,
+  Equipped,
+  InventoryItem,
+} from '@koster/rules';
 import type { CharacterResponse } from '@koster/shared';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { costText } from '../catalog/item-format';
+import { Backpack } from '../characters/Backpack';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState, useRef } from 'react';
+import { ConfirmDialog } from '../components/Overlays';
+import { useBlocker, useNavigate, useParams } from 'react-router';
 import { useApi } from '../api/api-context';
 import { Button } from '../components/Button';
-import { SearchField, SelectField } from '../components/Fields';
+import { SelectField } from '../components/Fields';
 import { Skeleton } from '../components/Feedback';
 import { Icon } from '../components/Icon';
 import { QueryError } from '../components/QueryError';
@@ -47,22 +56,35 @@ export function Loadout() {
 
 function Gear({ loaded }: { loaded: CharacterResponse }) {
   const { id, name, portraitUpdatedAt } = loaded.character;
-  const original = loaded.character.build as CharacterBuild;
+  const [original] = useState(loaded.character.build as CharacterBuild);
+  const [version] = useState(loaded.character.updatedAt);
   const start = engineResult(loaded).sheet;
   const api = useApi();
   const client = useQueryClient();
   const navigate = useNavigate();
-  const [equipped, set] = useState(original.equipment.equipped);
-  const [search, filter] = useState('');
-  const build = { ...original, equipment: { ...original.equipment, equipped } };
+  type Equipment = CharacterBuild['equipment'];
+  const [history, record] = useState<Equipment[]>([]);
+  const saved = useRef(false);
+  const blocker = useBlocker(() => history.length > 0 && !saved.current);
+  const equipment = history.at(-1) ?? original.equipment;
+  const { equipped } = equipment;
+  const committed = original.equipment.inventoryActions?.length ?? 0;
+  const purchases = (equipment.inventoryActions ?? []).flatMap((a, index) =>
+    a.action === 'buy' ? [{ ...a, index, total: a.quantity * a.priceCp }] : [],
+  );
+  const pendingCost = purchases.reduce((sum, p) => sum + (p.index >= committed ? p.total : 0), 0);
+
+  const build = { ...original, equipment };
   const preview = useQuery({
     queryKey: ['loadout', id, build],
     queryFn: () => api.previewCharacter(id, build),
+    placeholderData: keepPreviousData,
     gcTime: 30000,
   });
   const submit = useMutation({
-    mutationFn: () => api.updateCharacter(id, build),
+    mutationFn: () => api.updateCharacter(id, build, undefined, version),
     onSuccess: (response) => {
+      saved.current = true;
       client.setQueryData(['character', id], response);
       void client.invalidateQueries({ queryKey: ['characters'] });
       void navigate(`/characters/${id}`, { replace: true });
@@ -70,32 +92,147 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
   });
   const result = preview.data?.result as EngineResult | undefined;
   const sheet = result?.sheet ?? start;
-  const options = (slot: InventoryItem['slotType']) => [
-    ...new Map(
-      start.inventory.filter((i) => i.slotType === slot && i.itemId).map((i) => [i.itemId, i]),
-    ).values(),
-  ];
+  const busy = preview.isPlaceholderData || submit.isPending || !!preview.error;
+  const options = (slot: InventoryItem['slotType']) =>
+    sheet.inventory.filter((i) => i.slotType === slot && i.itemId);
+  const selected = (key: string | null | undefined) =>
+    key ? (sheet.inventory.find((i) => i.itemId === key && !i.containerId)?.stackId ?? key) : '';
+  const label = (item: InventoryItem) => {
+    const copies = sheet.inventory.filter(
+      (i) => i.name === item.name && i.slotType === item.slotType,
+    );
+    return (
+      item.name +
+      (copies.length > 1 ? ` · №${copies.indexOf(item) + 1} · ${item.source}` : '') +
+      (item.quantity > 1 ? ` × ${item.quantity}` : '')
+    );
+  };
   const shields = options('shield');
   const held = sheet.inventory.find((i) => i.isPrimaryAttack);
   const shield = sheet.inventory.find((i) => i.equipmentSlot === 'shield');
   const main = sheet.attacks.find((a) => a.isPrimary);
-  const change = (patch: Partial<Equipped>) => {
+  const push = (next: Equipment) => {
     submit.reset();
-    set({ ...equipped, ...patch });
+    record((h) => [...h, next]);
   };
-  const weapon = (itemId: string | null) => {
-    const item = options('main_hand').find((i) => i.itemId === itemId);
-    change({
-      mainHand: itemId,
-      twoHands: false,
-      ...(item?.grip === 'two' ? { shield: false } : {}),
+  const change = (patch: Partial<Equipped>) =>
+    push({ ...equipment, equipped: { ...equipped, ...patch } });
+  const apply = (action: InventoryAction) => {
+    let next = equipped;
+    if (
+      action.action === 'merge' ||
+      (action.action === 'move' && action.container !== null) ||
+      (action.action === 'discard' &&
+        sheet.inventory.find((i) => i.stackId === action.stack)?.quantity === action.quantity)
+    ) {
+      const alt = equipped.alternate;
+      if (alt) {
+        const replace = (key: string | null | undefined) =>
+          selected(key) === action.stack ? (action.action === 'merge' ? action.into : null) : key;
+        const mainHand = replace(alt.mainHand) ?? null;
+        const shieldStack = replace(alt.shieldStack);
+
+        next = {
+          ...equipped,
+          alternate: {
+            ...alt,
+            shieldStack,
+            shield: alt.shieldStack && !shieldStack ? false : alt.shield,
+            mainHand,
+            offHand: replace(alt.offHand),
+            twoHands: !!mainHand && alt.twoHands,
+          },
+        };
+      }
+    }
+    const alt = next.alternate;
+    if (
+      alt &&
+      (action.action === 'split' || action.action === 'discard') &&
+      selected(alt.mainHand) === action.stack &&
+      selected(alt.offHand) === action.stack &&
+      sheet.inventory.find((i) => i.stackId === action.stack)?.quantity === action.quantity + 1
+    ) {
+      next = {
+        ...next,
+        alternate: {
+          ...alt,
+          offHand:
+            action.action === 'split' ? `split:${equipment.inventoryActions?.length ?? 0}` : null,
+        },
+      };
+    }
+    push({
+      ...equipment,
+      equipped: next,
+      inventoryActions: [...(equipment.inventoryActions ?? []), action],
     });
   };
-  const contents = sheet.inventory.filter((i) =>
-    i.name.toLocaleLowerCase('ru').includes(search.trim().toLocaleLowerCase('ru')),
-  );
+  const weapon = (mainHand: string | null) => {
+    const item = options('main_hand').find((i) => i.stackId === mainHand);
+    change({
+      mainHand,
+      twoHands: false,
+      ...(item?.grip === 'two'
+        ? { shield: false, offHand: null }
+        : item && item.quantity === 1 && selected(equipped.offHand) === mainHand
+          ? { offHand: null }
+          : {}),
+    });
+  };
+  const secondHand = (offHand: string | null) =>
+    change({
+      offHand,
+      ...(offHand
+        ? { shield: false, twoHands: false, ...(held?.grip === 'two' ? { mainHand: null } : {}) }
+        : {}),
+    });
+  const setShield = (value: string) =>
+    change({
+      shield: value === 'auto' ? 'auto' : value !== 'false',
+      shieldStack: value === 'auto' || value === 'false' ? null : value,
+      ...(value !== 'false'
+        ? { offHand: null, twoHands: false, ...(held?.grip === 'two' ? { mainHand: null } : {}) }
+        : {}),
+    });
+  const equip = (item: InventoryItem, slot: 'armor' | 'shield' | 'main_hand' | 'off_hand') => {
+    const key = item.stackId;
+    if (slot === 'armor') change({ armor: item.location === 'equipped' ? null : key });
+    if (slot === 'shield') setShield(item.location === 'equipped' ? 'false' : key);
+    if (slot === 'main_hand') weapon(item.isPrimaryAttack ? null : key);
+    if (slot === 'off_hand') secondHand(item.offHandHeld ? null : key);
+  };
+  const active = equipped.activeSet ?? 'melee';
+  const swap = (activeSet: 'melee' | 'ranged') => {
+    if (active === activeSet) return;
+    const { mainHand, offHand, twoHands, shield, shieldStack } = equipped;
+    const first = options('main_hand').find((i) => i.melee === (activeSet === 'melee'));
+    const hands = equipped.alternate ?? { mainHand: first?.stackId ?? null, shield: false };
+    push({
+      ...equipment,
+      equipped: {
+        armor: equipped.armor,
+        activeSet,
+        ...hands,
+        alternate: { mainHand, offHand, twoHands, shield, shieldStack },
+      },
+    });
+  };
   return (
     <main className="page gear">
+      {blocker.state === 'blocked' && (
+        <ConfirmDialog
+          open
+          title="Выйти без сохранения?"
+          confirmLabel="Да, отменить изменения"
+          pending={submit.isPending}
+          onCancel={() => blocker.reset()}
+          onConfirm={() => blocker.proceed()}
+        >
+          Несохранённые покупки и изменения экипировки будут отменены. Баланс и вещи останутся
+          такими, как при последнем сохранении.
+        </ConfirmDialog>
+      )}
       <section className="gear__slots">
         <div className="gear__hero">
           <Portrait characterId={id} updatedAt={portraitUpdatedAt} size="large" />
@@ -105,15 +242,30 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
             <p data-testid="gear-ac">Класс доспеха · {sheet.armorClass.total}</p>
             <p>
               Вес · {sheet.weight.total.total} из {sheet.weight.capacity.total} фн.
+              {sheet.weight.unknownWeightItems > 0 && ' · вес части вещей неизвестен'}
             </p>
           </div>
+        </div>
+        <div className="gear__actions">
+          {(['melee', 'ranged'] as const).map((s) => (
+            <Button
+              key={s}
+              disabled={busy}
+              aria-pressed={active === s}
+              variant={active === s ? 'primary' : 'quiet'}
+              onClick={() => swap(s)}
+            >
+              {s === 'melee' ? 'Ближний бой' : 'Дальний бой'}
+            </Button>
+          ))}
         </div>
         <div className="progression">
           <div className="gear__slot">
             <Icon name="armor" size="large" />
             <SelectField
+              disabled={busy}
               label="Доспех"
-              value={equipped.armor ?? ''}
+              value={selected(equipped.armor)}
               onChange={(event) => change({ armor: event.target.value || null })}
             >
               <option value="auto">
@@ -124,8 +276,8 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
               </option>
               <option value="">Без доспеха</option>
               {options('armor').map((i) => (
-                <option key={i.itemId} value={i.itemId ?? ''}>
-                  {i.name}
+                <option key={i.stackId} value={i.stackId}>
+                  {label(i)}
                 </option>
               ))}
             </SelectField>
@@ -133,15 +285,19 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
           <div className="gear__slot">
             <Icon name="sword" size="large" />
             <SelectField
+              disabled={busy}
               label="Основная рука"
-              value={equipped.mainHand ?? ''}
+              value={selected(equipped.mainHand)}
               onChange={(event) => weapon(event.target.value || null)}
             >
-              <option value="auto">Авто · первое подходящее</option>
+              <option value="auto">
+                Авто ·{' '}
+                {equipped.mainHand === 'auto' ? (held?.name ?? 'свободна') : 'первое подходящее'}
+              </option>
               <option value="">Свободна</option>
               {options('main_hand').map((i) => (
-                <option key={i.itemId} value={i.itemId ?? ''}>
-                  {i.name}
+                <option key={i.stackId} value={i.stackId}>
+                  {label(i)}
                   {i.grip === 'two' ? ' · двуручное' : ''}
                 </option>
               ))}
@@ -149,11 +305,16 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
           </div>
           {held?.grip === 'versatile' && (
             <SelectField
+              disabled={busy}
               label="Хват"
               value={equipped.twoHands ? 'two' : 'one'}
               onChange={(event) => {
                 const twoHands = event.target.value === 'two';
-                change({ mainHand: held.itemId, twoHands, ...(twoHands ? { shield: false } : {}) });
+                change({
+                  mainHand: held.stackId,
+                  twoHands,
+                  ...(twoHands ? { shield: false, offHand: null } : {}),
+                });
               }}
             >
               <option value="one">Одной рукой</option>
@@ -161,23 +322,46 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
             </SelectField>
           )}
           <div className="gear__slot">
+            <Icon name="sword" size="large" />
+            <SelectField
+              disabled={busy}
+              label="Вторая рука"
+              value={selected(equipped.offHand)}
+              onChange={(event) => secondHand(event.target.value || null)}
+            >
+              <option value="">Без второго оружия</option>
+              {options('main_hand')
+                .filter((i) => i.grip !== 'two')
+                .map((i) => (
+                  <option
+                    key={i.stackId}
+                    value={i.stackId}
+                    disabled={held === i && i.quantity === 1}
+                  >
+                    {label(i)}
+                  </option>
+                ))}
+            </SelectField>
+          </div>
+          <div className="gear__slot">
             <Icon name="shield" size="large" />
             <SelectField
+              disabled={busy}
               label="Щит"
-              value={String(equipped.shield)}
-              onChange={(event) => {
-                const v = event.target.value;
-                change({
-                  shield: v === 'auto' ? 'auto' : v === 'true',
-                  ...(v !== 'false'
-                    ? { twoHands: false, ...(held?.grip === 'two' ? { mainHand: null } : {}) }
-                    : {}),
-                });
-              }}
+              value={
+                equipped.shield === true
+                  ? (equipped.shieldStack ?? shield?.stackId ?? 'true')
+                  : String(equipped.shield)
+              }
+              onChange={(event) => setShield(event.target.value)}
             >
               <option value="auto">Авто · по владению</option>
               <option value="false">Без щита</option>
-              {shields.length > 0 && <option value="true">Надеть щит</option>}
+              {shields.map((i) => (
+                <option key={i.stackId} value={i.stackId}>
+                  {label(i)}
+                </option>
+              ))}
             </SelectField>
           </div>
           <p className="caption">
@@ -193,6 +377,26 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
             ? `${main.name} · атака ${signed(main.attackBonus.total)} · урон ${main.damage?.text ?? '—'}`
             : 'В руке нет оружия'}
         </p>
+        {purchases.length > 0 && (
+          <details className="gear-receipts">
+            <summary>
+              Покупки · {purchases.length}
+              {pendingCost > 0 ? ' · к оплате ' + costText(pendingCost) : ''}
+            </summary>
+            <ul>
+              {purchases
+                .slice()
+                .reverse()
+                .map((p) => (
+                  <li key={p.index}>
+                    {(preview.data?.names ?? loaded.names)[p.ref.id] ?? 'Предмет'} · {p.quantity} ×{' '}
+                    {costText(p.priceCp)} = {costText(p.total)}{' '}
+                    {p.index >= committed ? ' · не сохранено' : ''}
+                  </li>
+                ))}
+            </ul>
+          </details>
+        )}
         {preview.error && <QueryError error={preview.error} />}
         <StepIssues
           issues={
@@ -205,7 +409,7 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
           <Button
             variant="primary"
             loading={submit.isPending}
-            disabled={!result?.canFinalize}
+            disabled={busy || !result?.canFinalize}
             onClick={() => submit.mutate()}
             error={submit.error?.message}
           >
@@ -213,55 +417,47 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
           </Button>
           <Button
             variant="quiet"
+            disabled={busy}
             onClick={() =>
-              change({ armor: 'auto', shield: 'auto', mainHand: 'auto', twoHands: false })
+              change({
+                offHand: null,
+                armor: 'auto',
+                shield: 'auto',
+                shieldStack: null,
+                mainHand: 'auto',
+                twoHands: false,
+              })
             }
           >
             Автоподбор
           </Button>
         </div>
+        {history.length > 0 && (
+          <div className="gear__actions">
+            <Button
+              disabled={submit.isPending}
+              onClick={() => {
+                submit.reset();
+                record((h) => h.slice(0, -1));
+              }}
+            >
+              Отменить действие
+            </Button>
+            <span>Есть несохранённые изменения</span>
+          </div>
+        )}
         <p className="caption">Возврат к листу без сохранения отменяет изменения.</p>
       </section>
       <section className="gear__pack">
         <span className="eyebrow">Снаряжение персонажа</span>
-        <h2>Инвентарь</h2>
-        <SearchField
-          label="Найти предмет"
-          value={search}
-          onChange={filter}
-          placeholder="Название предмета…"
+        <Backpack
+          equip={equip}
+          sheet={sheet}
+          sources={build.sources}
+          optionalRules={build.optionalRules}
+          apply={apply}
+          busy={busy}
         />
-        <ul className="gear__items">
-          {contents.map((i, n) => (
-            <li key={n}>
-              <Icon
-                name={
-                  i.slotType === 'armor'
-                    ? 'armor'
-                    : i.slotType === 'main_hand'
-                      ? 'sword'
-                      : i.slotType === 'shield'
-                        ? 'shield'
-                        : 'backpack'
-                }
-              />
-              <div>
-                <strong>
-                  {i.name}
-                  {i.quantity > 1 ? ` × ${i.quantity}` : ''}
-                </strong>
-                <div className="caption">{i.source}</div>
-              </div>
-              <span>
-                {i.location === 'held' ? 'В руке' : i.location === 'equipped' ? 'Надето' : ''}
-              </span>
-              <span>
-                {i.weightLb === null ? '—' : `${Number((i.weightLb * i.quantity).toFixed(2))} фн.`}
-              </span>
-            </li>
-          ))}
-        </ul>
-        {!contents.length && <p>Предметов не найдено</p>}
         <AttacksSection sheet={sheet} />
       </section>
     </main>

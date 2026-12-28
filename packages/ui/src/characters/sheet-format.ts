@@ -76,6 +76,7 @@ export const CASTING_KIND_TEXT: Record<string, string> = {
 };
 
 export const LOCATION_TEXT: Record<string, string> = {
+  container: 'в контейнере',
   inventory: 'в рюкзаке',
   equipped: 'надето',
   held: 'в руке',

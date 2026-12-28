@@ -197,6 +197,12 @@ export function computeCharacter(build: CharacterBuild, snapshot: CatalogSnapsho
   const cond: ConditionState = {
     armor: equipped.armor ? equipped.armor.rules.category : 'none',
     shield: equipped.shield !== null,
+    dualMelee: equipped.dualMelee,
+    twoWeaponStyle: [...state.answers].some(
+      ([key, values]) =>
+        (key.endsWith('fighting-style.style') || key.startsWith('feat:fighting-initiate#')) &&
+        values.includes('two_weapon'),
+    ),
   };
 
   const abilities = computeAbilities(build, index, cond);

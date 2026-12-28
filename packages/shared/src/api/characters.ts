@@ -44,6 +44,7 @@ export const emptyCharacterDetails = (): CharacterDetails => characterDetailsSch
  * если передано (иначе прежнее).
  */
 export const characterWriteBodySchema = z.strictObject({
+  expectedUpdatedAt: z.string().optional(),
   build: z.unknown(),
   details: characterDetailsSchema.optional(),
 });
@@ -176,5 +177,14 @@ export const creatorCatalogResponseSchema = z.object({
   ),
   subclasses: z.array(creatorRef.extend({ classId: z.string() })),
   backgrounds: z.array(creatorRef),
+  supplies: z.array(
+    creatorRef.extend({
+      kind: z.string(),
+      costCp: z.number().nullable(),
+      quantity: z.number(),
+      weightLb: z.number().nullable(),
+      optionalRule: z.boolean(),
+    }),
+  ),
 });
 export type CreatorCatalogResponse = z.infer<typeof creatorCatalogResponseSchema>;

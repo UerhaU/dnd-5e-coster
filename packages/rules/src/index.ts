@@ -16,6 +16,7 @@ export {
   STANDARD_ARRAY,
   pointBuyCost,
 } from './compute/abilities.ts';
+export { copperValue } from './compute/equipment.ts';
 export { abilityModifier } from './compute/aggregate.ts';
 export { SKILL_ABILITY } from './compute/proficiency.ts';
 export { diceRange, formatDice, parseDice } from './compute/dice.ts';

@@ -1,5 +1,5 @@
 import type { ChoiceDef } from './choice.ts';
-import type { CatalogRef } from './build.ts';
+import type { CatalogRef, Treasure } from './build.ts';
 
 // Выход движка: лист с разбором каждого числа (раздел 22) и список ошибок и
 // предупреждений (раздел 20).
@@ -40,14 +40,25 @@ export interface Sourced<T> {
 }
 
 export interface InventoryItem {
+  stackId: string;
+  treasure?: Treasure;
+  itemRevision?: number;
+  preferredAbility?: AbilityKey;
+  pinned?: boolean;
+  containerId?: string;
+  storage?: { limitLb: number; weightLb: number; incomplete: boolean; count: number };
+  originalName?: string;
+  light?: boolean;
+  melee?: boolean;
+  offHandHeld?: boolean;
   itemId: string | null;
   name: string;
   quantity: number;
-  location: 'inventory' | 'equipped' | 'held';
+  location: 'inventory' | 'equipped' | 'held' | 'container';
   slotType?: 'armor' | 'shield' | 'main_hand';
   grip?: 'one' | 'two' | 'versatile';
   usingTwoHands?: boolean;
-  equipmentSlot?: 'armor' | 'shield' | 'main_hand';
+  equipmentSlot?: 'armor' | 'shield' | 'main_hand' | 'off_hand';
   isPrimaryAttack: boolean;
   /** Вес одной штуки; `null` — неизвестен. */
   weightLb: number | null;
@@ -78,6 +89,10 @@ export interface Attack {
   versatile: DamagePart | null;
   range: { normalFt: number; longFt: number } | null;
   isPrimary: boolean;
+  stackId: string;
+  ammunition?: { name: string; quantity: number };
+  offHand?: boolean;
+  bonusDamage?: DamagePart | null;
   usingTwoHands?: boolean;
   notes: string[];
 }

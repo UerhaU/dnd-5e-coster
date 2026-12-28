@@ -1,5 +1,6 @@
 import type { CharacterSheet, Sourced } from '@koster/rules';
 import type { ReactNode } from 'react';
+import { treasureLabel } from './TreasureDialog';
 import { BreakdownValue } from './BreakdownValue';
 import {
   ABILITY_ORDER,
@@ -273,11 +274,26 @@ export function AttacksSection({ sheet }: { sheet: CharacterSheet }) {
         </thead>
         <tbody>
           {sheet.attacks.map((a) => (
-            <tr key={a.itemId} data-testid={`attack-${a.itemId}`}>
+            <tr key={a.stackId} data-testid={`attack-${a.itemId}`}>
               <td>
                 {a.name}
-                {a.isPrimary && (
+                {a.offHand && (
+                  <span className="muted">
+                    {a.isPrimary ? ' (в обеих руках)' : ' (вторая рука)'}
+                  </span>
+                )}
+                {a.isPrimary && !a.offHand && (
                   <span className="muted"> {a.usingTwoHands ? '(двумя руками)' : '(в руке)'}</span>
+                )}
+                {a.range && (
+                  <div className="muted">
+                    Дистанция {a.range.normalFt}/{a.range.longFt} фт.
+                  </div>
+                )}
+                {a.ammunition && (
+                  <div>
+                    {a.ammunition.name} × {a.ammunition.quantity}
+                  </div>
                 )}
                 {a.notes.map((n) => (
                   <div key={n} className="muted">
@@ -292,6 +308,12 @@ export function AttacksSection({ sheet }: { sheet: CharacterSheet }) {
                 {a.damage
                   ? `${a.damage.text} ${a.damage.type ? damageTypeName(a.damage.type).toLowerCase() : ''}`
                   : '—'}
+                {a.damage && (
+                  <div className="muted">
+                    От {a.damage.min} до {a.damage.max}
+                  </div>
+                )}
+                {a.bonusDamage && <div>Бонусная атака · {a.bonusDamage.text}</div>}
                 {a.versatile && (
                   <div className="muted">
                     {a.usingTwoHands ? 'одной рукой' : 'двумя руками'} · {a.versatile.text}
@@ -384,12 +406,18 @@ export function EquipmentSection({ sheet }: { sheet: CharacterSheet }) {
   return (
     <Section title="Снаряжение">
       <ul className="plain-list" data-testid="inventory">
-        {sheet.inventory.map((item, index) => (
-          <li key={`${item.itemId ?? item.name}-${index}`}>
+        {sheet.inventory.map((item) => (
+          <li key={item.stackId}>
+            {item.pinned && <strong>Под рукой · </strong>}
             {item.name}
+            {item.treasure && <span className="muted"> · {treasureLabel(item.treasure)}</span>}
             {item.quantity > 1 && ` × ${item.quantity}`}{' '}
             <span className="muted">
-              ({LOCATION_TEXT[item.location] ?? item.location}; {item.source})
+              (
+              {item.containerId
+                ? `внутри · ${sheet.inventory.find((t) => t.stackId === item.containerId)?.name}`
+                : (LOCATION_TEXT[item.location] ?? item.location)}{' '}
+              · {item.source})
             </span>
           </li>
         ))}

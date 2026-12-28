@@ -52,6 +52,7 @@ export function parseBuild(raw: unknown): CharacterBuild {
 export function buildRefs(build: CharacterBuild): CatalogRef[] {
   const refs: (CatalogRef | null)[] = [build.race, build.subrace, build.background];
   for (const level of build.levels) refs.push(level.class, level.subclass);
+  for (const a of build.equipment.inventoryActions ?? []) if (a.action === 'buy') refs.push(a.ref);
   return refs.filter((r): r is CatalogRef => r !== null);
 }
 

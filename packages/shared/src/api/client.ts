@@ -93,6 +93,7 @@ export interface ApiClient {
     id: string,
     build: unknown,
     details?: CharacterDetails,
+    expectedUpdatedAt?: string,
   ): Promise<CharacterResponse>;
   deleteCharacter(id: string): Promise<void>;
   /** Расчёт листа без сохранения: без `build` — сохранённой сборки. */
@@ -189,13 +190,12 @@ export function createApiClient(
       get(`/api/characters${toQueryString(params)}`, characterListResponseSchema),
     character: (id) => get(characterPath(id), characterResponseSchema),
     createCharacter: (build) => send('POST', '/api/characters', characterResponseSchema, { build }),
-    updateCharacter: (id, build, details) =>
-      send(
-        'PATCH',
-        characterPath(id),
-        characterResponseSchema,
-        details === undefined ? { build } : { build, details },
-      ),
+    updateCharacter: (id, build, details, expectedUpdatedAt) =>
+      send('PATCH', characterPath(id), characterResponseSchema, {
+        build,
+        details,
+        expectedUpdatedAt,
+      }),
     deleteCharacter: async (id) => {
       await send('DELETE', characterPath(id), characterDeleteResponseSchema);
     },

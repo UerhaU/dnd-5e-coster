@@ -559,3 +559,52 @@ describe('POST /api/characters/:id/level-up', () => {
     expect(result(saved).sheet.hitPoints.max.total).toBe(21);
   });
 });
+
+it('сохранённая покупка не теряется при устаревшем запросе или откате истории', async () => {
+  await create();
+  const url = '/api/characters/char-1';
+  const finalize = await server.inject({ method: 'POST', url: url + '/finalize' });
+  const expectedUpdatedAt = characterResponseSchema.parse(finalize.json()).character.updatedAt;
+  const build = rangerBuild();
+  build.equipment.inventoryActions = [
+    { action: 'buy', ref: { id: 'item:dagger', revision: 1 }, quantity: 2, priceCp: 200 },
+  ];
+  const save = () => server.inject({ method: 'PATCH', url, body: { build, expectedUpdatedAt } });
+  const purchase = await save();
+  expect(purchase.statusCode, purchase.body.slice(0, 300)).toBe(200);
+  const saved = characterResponseSchema.parse(purchase.json());
+  expect(result(saved).sheet.inventory.find((i) => i.stackId === 'purchase:0:0')?.quantity).toBe(2);
+  expect((await save()).statusCode).toBe(409);
+  const rollback = await server.inject({
+    method: 'PATCH',
+    url,
+    body: { build: rangerBuild(), expectedUpdatedAt: saved.character.updatedAt },
+  });
+  expect(rollback.statusCode).toBe(409);
+  expect(
+    characterResponseSchema.parse((await server.inject({ method: 'GET', url })).json()).character
+      .build,
+  ).toEqual(build);
+});
+
+it('покупка с подменённой ценой не сохраняется ни через черновик, ни через готовый лист', async () => {
+  const build = rangerBuild();
+  build.equipment.inventoryActions = [
+    { action: 'buy', ref: { id: 'item:dagger', revision: 1 }, quantity: 1, priceCp: 1 },
+  ];
+  const url = '/api/characters/char-1';
+  expect(
+    (await server.inject({ method: 'POST', url: '/api/characters', body: { build } })).statusCode,
+  ).toBe(409);
+  await create();
+  expect((await server.inject({ method: 'PATCH', url, body: { build } })).statusCode).toBe(409);
+  const final = await server.inject({ method: 'POST', url: url + '/finalize' });
+  const expectedUpdatedAt = characterResponseSchema.parse(final.json()).character.updatedAt;
+  expect(
+    (await server.inject({ method: 'PATCH', url, body: { build, expectedUpdatedAt } })).statusCode,
+  ).toBe(409);
+  expect(
+    characterResponseSchema.parse((await server.inject({ method: 'GET', url })).json()).character
+      .build,
+  ).toEqual(rangerBuild());
+});

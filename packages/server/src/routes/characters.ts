@@ -1,3 +1,4 @@
+import { isDeepStrictEqual as same } from 'node:util';
 import {
   deleteCharacterRow,
   deletePortraitRow,
@@ -109,6 +110,8 @@ export function registerCharacterRoutes(
     const body = parseOr400(characterWriteBodySchema, request.body);
     const build = parseBuild(body.build);
     assertRefsExist(d.catalog, build);
+    if (build.equipment.inventoryActions?.length)
+      throw new HttpError('conflict', 'Покупки доступны после создания персонажа');
     const at = d.now().toISOString();
     const id = d.newId();
     insertCharacterRow(d.users, {
@@ -138,7 +141,44 @@ export function registerCharacterRoutes(
     const body = parseOr400(characterWriteBodySchema, request.body);
     const build = parseBuild(body.build);
     assertRefsExist(d.catalog, build);
+    if (row.status === 'draft' && build.equipment.inventoryActions?.length)
+      throw new HttpError('conflict', 'Покупки доступны после создания персонажа');
+    if (body.expectedUpdatedAt !== undefined && body.expectedUpdatedAt !== row.updatedAt)
+      throw new HttpError(
+        'conflict',
+        'Персонаж уже изменён. Вернитесь к листу и заново откройте снаряжение.',
+      );
     if (row.status === 'final') {
+      const previous = storedBuild(row);
+      const actions = previous.equipment.inventoryActions ?? [];
+      const next = build.equipment.inventoryActions ?? [];
+      if (!same(actions, next.slice(0, actions.length)))
+        throw new HttpError('conflict', 'Нельзя изменить сохранённые операции с вещами');
+      if (next.length > actions.length && !body.expectedUpdatedAt)
+        throw new HttpError('conflict', 'Перед покупкой обновите лист персонажа');
+      for (const action of next.slice(actions.length)) {
+        if (action.action !== 'buy') continue;
+        const entry = catalogSnapshot(d.catalog).entries.get(action.ref.id);
+        if (!entry?.item || entry.withdrawn || entry.revision !== action.ref.revision)
+          throw new HttpError('conflict', 'Для новой покупки выберите действующую версию предмета');
+      }
+      if (next.length) {
+        const base = {
+          ...previous,
+          equipment: {
+            ...previous.equipment,
+            equipped: build.equipment.equipped,
+            inventoryActions: next,
+          },
+          name: build.name,
+        };
+        if (!same(base, build))
+          throw new HttpError(
+            'conflict',
+            'Нельзя заменить исходные данные героя с сохранённым инвентарём',
+          );
+      }
+
       if (build.levels.length !== row.level)
         throw new HttpError('conflict', 'Для изменения уровня используйте повышение уровня');
       const computed = computeBuild(d.catalog, build);

@@ -59,6 +59,8 @@ export interface CatalogEntry {
  * вариантов выбора) и механика особенностей данными (часть Б, `feature-effects/v1`).
  */
 export interface CatalogSnapshot {
+  /** Прежние версии купленных вещей, ключ — ID и ревизия. */
+  itemHistory?: ReadonlyMap<string, CatalogEntry>;
   entries: ReadonlyMap<string, CatalogEntry>;
   effects: readonly FeatureEffects[];
   /** Официальные книги 2014 — набор источников по умолчанию (Р84). */

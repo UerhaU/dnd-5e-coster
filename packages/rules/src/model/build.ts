@@ -38,14 +38,59 @@ export const buildLevelSchema = z.strictObject({
 });
 export type BuildLevel = z.infer<typeof buildLevelSchema>;
 
-export const equippedSchema = z.strictObject({
-  /** Надетый доспех: `auto` — лучший из инвентаря, `null` — без доспеха. */
-  armor: z.union([z.literal('auto'), z.string().min(1), z.null()]),
-  shield: z.union([z.literal('auto'), z.boolean()]),
-  /** Основное оружие (в руке): `auto` — первое оружие стартового снаряжения. */
-  /** Двуручный хват универсального оружия. В старых сохранениях хват одноручный. */
+const selection = z.string().min(1).max(400);
+const amount = z.number().int().min(1).max(10000);
+const treasureSchema = z.strictObject({
+  name: z.string().trim().min(1).max(80),
+  source: z.string().trim().min(1).max(120),
+  description: z.string().trim().max(800),
+  weightLb: z.number().nonnegative().max(1000000).nullable(),
+  estimate: z.number().int().nonnegative().max(100000000).nullable(),
+  currency: z.enum(['cp', 'sp', 'ep', 'gp', 'pp']),
+  protected: z.boolean(),
+});
+export type Treasure = z.infer<typeof treasureSchema>;
+
+export const inventoryActionSchema = z.discriminatedUnion('action', [
+  z.strictObject({ action: z.literal('treasure'), data: treasureSchema, quantity: amount }),
+  z.strictObject({ action: z.literal('editTreasure'), stack: selection, data: treasureSchema }),
+  z.strictObject({
+    action: z.literal('buy'),
+    ref: catalogRefSchema,
+    quantity: amount,
+    priceCp: z.number().int().nonnegative(),
+  }),
+  z.strictObject({
+    action: z.literal('rename'),
+    stack: selection,
+    name: z.string().trim().min(1).max(80),
+  }),
+  z.strictObject({ action: z.literal('move'), stack: selection, container: selection.nullable() }),
+  z.strictObject({
+    action: z.literal('attackAbility'),
+    stack: selection,
+    ability: ability.nullable(),
+  }),
+  z.strictObject({ action: z.literal('pin'), stack: selection, pinned: z.boolean() }),
+  z.strictObject({ action: z.literal('split'), stack: selection, quantity: amount }),
+  z.strictObject({ action: z.literal('merge'), stack: selection, into: selection }),
+  z.strictObject({ action: z.literal('discard'), stack: selection, quantity: amount }),
+]);
+export type InventoryAction = z.infer<typeof inventoryActionSchema>;
+
+/** Старые герои ссылаются на ID каталога. Новый выбор фиксирует конкретную стопку. */
+export const handsSchema = z.strictObject({
+  mainHand: selection.nullable(),
+  offHand: selection.nullable().optional(),
   twoHands: z.boolean().optional(),
-  mainHand: z.union([z.literal('auto'), z.string().min(1), z.null()]),
+  shield: z.union([z.literal('auto'), z.boolean()]),
+  shieldStack: selection.nullable().optional(),
+});
+export type Hands = z.infer<typeof handsSchema>;
+export const equippedSchema = handsSchema.extend({
+  armor: selection.nullable(),
+  alternate: handsSchema.optional(),
+  activeSet: z.enum(['melee', 'ranged']).optional(),
 });
 
 export const characterBuildSchema = z.strictObject({
@@ -73,6 +118,8 @@ export const characterBuildSchema = z.strictObject({
     /** Брошенное стартовое золото (зм), только для `gold`. */
     goldGp: z.number().int().min(0).nullable(),
     equipped: equippedSchema,
+    /** Действия после получения стартового имущества, в порядке совершения. */
+    inventoryActions: z.array(inventoryActionSchema).max(2000).optional(),
   }),
 });
 export type CharacterBuild = z.infer<typeof characterBuildSchema>;

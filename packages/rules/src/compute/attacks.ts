@@ -66,13 +66,49 @@ export function computeAttacks(
   pb: number,
 ): Attack[] {
   const attacks: Attack[] = [];
-  const seen = new Set<string>();
+  const primary = inventory.find((item) => item.isPrimaryAttack);
+  const secondary = inventory.find((item) => item.offHandHeld);
   for (const item of inventory) {
-    if (!item.itemId || seen.has(item.itemId)) continue;
-    const weapon = itemRules(catalog, item.itemId)?.weapon;
+    if (!item.itemId) continue;
+    const weapon = itemRules(catalog, item.itemId, item.itemRevision)?.weapon;
     if (!weapon) continue;
-    seen.add(item.itemId);
-    attacks.push(weaponAttack(item, item.itemId, weapon, index, state, abilities, pb));
+    const attack = weaponAttack(
+      item,
+      item.itemId,
+      weapon,
+      index,
+      {
+        ...state,
+        dueling:
+          item.melee === true &&
+          item.grip !== 'two' &&
+          ((item === primary && !secondary) || (item === secondary && !primary)),
+      },
+      abilities,
+      pb,
+    );
+    if (weapon.ammunitionItemId) {
+      const ammo = inventory.filter((i) => i.itemId === weapon.ammunitionItemId);
+      attack.ammunition = {
+        name: catalog.get(weapon.ammunitionItemId)?.nameRu ?? 'Боеприпасы',
+        quantity: ammo.reduce((sum, i) => sum + i.quantity, 0),
+      };
+      if (!attack.ammunition.quantity) attack.notes.push('Для выстрела нужны боеприпасы');
+    }
+    if (item.containerId) attack.notes.push('Перед атакой достаньте оружие из контейнера');
+    if (item === secondary) {
+      attack.offHand = true;
+      if (
+        state.dualMelee &&
+        ((primary?.light && item.light) || index.of('feature.dual-wielder').length) &&
+        attack.damage
+      ) {
+        const mod = abilities[attack.ability].modifier;
+        const bonus = attack.damage.bonus - (state.twoWeaponStyle ? 0 : Math.max(0, mod));
+        attack.bonusDamage = damagePart(attack.damage.dice, bonus, attack.damage.type);
+      }
+    }
+    attacks.push(attack);
   }
   return attacks;
 }
@@ -101,9 +137,12 @@ function weaponAttack(
       options.add(value.ability);
   }
   const abilityOptions = [...options];
-  const ability = abilityOptions.reduce((best, key) =>
-    abilities[key].modifier > abilities[best].modifier ? key : best,
-  );
+  const ability =
+    item.preferredAbility && options.has(item.preferredAbility)
+      ? item.preferredAbility
+      : abilityOptions.reduce((best, key) =>
+          abilities[key].modifier > abilities[best].modifier ? key : best,
+        );
   const mod = abilities[ability].modifier;
 
   const proficiency = isWeaponProficient(index, itemId, weapon);
@@ -144,14 +183,24 @@ function weaponAttack(
   }
   const damage = dice ? damagePart(dice, bonus, weapon.damage?.type ?? null) : null;
   const versatileDice = weapon.properties.find((p) => p.id === 'versatile')?.dice ?? null;
+  const twoHandBonus =
+    versatileDice && state.dueling
+      ? (aggregateNumber(
+          [...index.of('damage.weapon'), ...index.of(`damage.${rangeTarget}`)],
+          'Урон',
+          { ...state, dueling: false },
+          [{ label: 'mod', value: mod }],
+        )?.total ?? mod)
+      : bonus;
   const versatile = versatileDice
-    ? damagePart(versatileDice, bonus, weapon.damage?.type ?? null)
+    ? damagePart(versatileDice, twoHandBonus, weapon.damage?.type ?? null)
     : null;
   const range = weapon.properties.find((p) => p.range)?.range ?? null;
   const notes = [...(damageBonus?.notes ?? []), ...(attackBonus.notes ?? [])];
   if (!proficiency) notes.push('Нет владения: бонус мастерства не добавляется');
   return {
     itemId,
+    stackId: item.stackId,
     name: item.name,
     ability,
     abilityOptions,

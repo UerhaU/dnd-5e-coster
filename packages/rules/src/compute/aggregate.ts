@@ -7,6 +7,9 @@ import type { Breakdown, BreakdownPart } from '../model/sheet.ts';
 export interface ConditionState {
   armor: 'none' | 'light' | 'medium' | 'heavy';
   shield: boolean;
+  dualMelee?: boolean;
+  dueling?: boolean;
+  twoWeaponStyle?: boolean;
 }
 
 export type ConditionResult = 'yes' | 'no' | 'situational';
@@ -28,6 +31,20 @@ export function checkConditions(
         if (state.shield !== condition.equipped) return 'no';
         break;
       case 'text':
+        if (
+          condition.text === 'по оружию ближнего боя в каждой руке' &&
+          state.dualMelee !== undefined
+        ) {
+          if (!state.dualMelee) return 'no';
+          break;
+        }
+        if (
+          condition.text === 'оружие в одной руке, в другой нет оружия' &&
+          state.dueling !== undefined
+        ) {
+          if (!state.dueling) return 'no';
+          break;
+        }
         result = 'situational';
         break;
     }

@@ -216,6 +216,20 @@ export function creatorCatalogOf(snapshot: CatalogSnapshot): CreatorCatalogRespo
         ? [{ ...ref(entry), classId: of }]
         : [];
     }),
+    supplies: all.flatMap((e) =>
+      e.item
+        ? [
+            {
+              ...ref(e),
+              kind: e.item.kind,
+              costCp: e.item.costCp,
+              quantity: e.item.quantity,
+              weightLb: e.item.weightLb,
+              optionalRule: e.item.optionalRule,
+            },
+          ]
+        : [],
+    ),
     backgrounds: all.filter((e) => e.category === 'background').map(ref),
   };
 }
