@@ -7,20 +7,22 @@ import type {
 } from '@koster/rules';
 import type { CharacterResponse } from '@koster/shared';
 import { costText } from '../catalog/item-format';
+import { ItemArt } from '../characters/ItemArt';
+import { HeroTabs } from '../characters/HeroTabs';
 import { Backpack } from '../characters/Backpack';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState, useRef } from 'react';
-import { ConfirmDialog } from '../components/Overlays';
+import { Modal, ConfirmDialog } from '../components/Overlays';
 import { useBlocker, useNavigate, useParams } from 'react-router';
 import { useApi } from '../api/api-context';
 import { Button } from '../components/Button';
 import { SelectField } from '../components/Fields';
 import { Skeleton } from '../components/Feedback';
-import { Icon } from '../components/Icon';
+
 import { QueryError } from '../components/QueryError';
 import { Screen, Toolbar } from '../components/Screen';
 import { Portrait } from '../components/Portrait';
-import { engineResult, signed } from '../characters/sheet-format';
+import { engineResult, signed, summaryLine } from '../characters/sheet-format';
 import { StepIssues } from '../creator/StepViews';
 import { AttacksSection } from '../characters/SheetSections';
 
@@ -34,11 +36,16 @@ export function Loadout() {
   });
   return (
     <Screen
+      className="gear-screen"
       toolbar={
-        <Toolbar
-          back={{ to: `/characters/${id}`, label: 'Лист персонажа' }}
-          path={[query.data?.character.name ?? '', 'Снаряжение']}
-        />
+        query.data?.character.status === 'final' && !query.data.manualMode ? (
+          <HeroTabs id={id} active="gear" level={query.data.character.level} />
+        ) : (
+          <Toolbar
+            back={{ to: `/characters/${id}`, label: 'Лист персонажа' }}
+            path={[query.data?.character.name ?? '', 'Снаряжение']}
+          />
+        )
       }
     >
       {query.error ? (
@@ -63,10 +70,13 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
   const client = useQueryClient();
   const navigate = useNavigate();
   type Equipment = CharacterBuild['equipment'];
-  const [history, record] = useState<Equipment[]>([]);
+  type Artwork = 'forest' | 'ranger';
+  const [gallery, setGallery] = useState(false);
+  const [history, record] = useState<{ equipment: Equipment; artwork: Artwork }[]>([]);
+  const artwork = history.at(-1)?.artwork ?? loaded.character.details.artwork ?? 'forest';
   const saved = useRef(false);
   const blocker = useBlocker(() => history.length > 0 && !saved.current);
-  const equipment = history.at(-1) ?? original.equipment;
+  const equipment = history.at(-1)?.equipment ?? original.equipment;
   const { equipped } = equipment;
   const committed = original.equipment.inventoryActions?.length ?? 0;
   const purchases = (equipment.inventoryActions ?? []).flatMap((a, index) =>
@@ -82,7 +92,15 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
     gcTime: 30000,
   });
   const submit = useMutation({
-    mutationFn: () => api.updateCharacter(id, build, undefined, version),
+    mutationFn: () =>
+      api.updateCharacter(
+        id,
+        build,
+        artwork === (loaded.character.details.artwork ?? 'forest')
+          ? undefined
+          : { ...loaded.character.details, artwork },
+        version,
+      ),
     onSuccess: (response) => {
       saved.current = true;
       client.setQueryData(['character', id], response);
@@ -111,9 +129,9 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
   const held = sheet.inventory.find((i) => i.isPrimaryAttack);
   const shield = sheet.inventory.find((i) => i.equipmentSlot === 'shield');
   const main = sheet.attacks.find((a) => a.isPrimary);
-  const push = (next: Equipment) => {
+  const push = (next: Equipment, scene: Artwork = artwork) => {
     submit.reset();
-    record((h) => [...h, next]);
+    record((h) => [...h, { equipment: next, artwork: scene }]);
   };
   const change = (patch: Partial<Equipped>) =>
     push({ ...equipment, equipped: { ...equipped, ...patch } });
@@ -219,7 +237,7 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
     });
   };
   return (
-    <main className="page gear">
+    <main className="gear">
       {blocker.state === 'blocked' && (
         <ConfirmDialog
           open
@@ -233,20 +251,55 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
           такими, как при последнем сохранении.
         </ConfirmDialog>
       )}
-      <section className="gear__slots">
-        <div className="gear__hero">
+      <section
+        className={'gear__slots' + (artwork === 'ranger' && !portraitUpdatedAt ? ' arania' : '')}
+      >
+        <header className="gear-name">
+          {!portraitUpdatedAt && (
+            <Button
+              className="art-picker"
+              disabled={busy}
+              variant="quiet"
+              onClick={() => setGallery(true)}
+            >
+              Облик
+            </Button>
+          )}
+          {gallery && (
+            <Modal title="Облик персонажа" open onClose={() => setGallery(false)}>
+              <div className="art-options">
+                {(['forest', 'ranger'] as const).map((s) => (
+                  <button
+                    type="button"
+                    className={s}
+                    key={s}
+                    aria-pressed={s === artwork}
+                    onClick={() => {
+                      if (s !== artwork) push(equipment, s);
+                      setGallery(false);
+                    }}
+                  >
+                    <span>{s === 'forest' ? 'Лесной лагерь' : 'Эльфийка'}</span>
+                  </button>
+                ))}
+              </div>
+              <p>Выбор применится после сохранения экипировки.</p>
+            </Modal>
+          )}
+          <h1>{name}</h1>
+          <p>{summaryLine(loaded.character)}</p>
+        </header>
+        {portraitUpdatedAt && (
           <Portrait characterId={id} updatedAt={portraitUpdatedAt} size="large" />
-          <div>
-            <span className="eyebrow">Экипировка</span>
-            <h1>{name}</h1>
-            <p data-testid="gear-ac">Класс доспеха · {sheet.armorClass.total}</p>
-            <p>
-              Вес · {sheet.weight.total.total} из {sheet.weight.capacity.total} фн.
-              {sheet.weight.unknownWeightItems > 0 && ' · вес части вещей неизвестен'}
-            </p>
-          </div>
+        )}
+        <div className="gear-stats">
+          <span>
+            Хиты {sheet.hitPoints.current}/{sheet.hitPoints.max.total}
+          </span>
+          <span data-testid="gear-ac">КД {sheet.armorClass.total}</span>
+          <span>Скорость {sheet.speed.walk?.total ?? 0} фт.</span>
         </div>
-        <div className="gear__actions">
+        <div className="gear-switch">
           {(['melee', 'ranged'] as const).map((s) => (
             <Button
               key={s}
@@ -259,9 +312,15 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
             </Button>
           ))}
         </div>
-        <div className="progression">
-          <div className="gear__slot">
-            <Icon name="armor" size="large" />
+        <div className="doll">
+          <div
+            className="gear__slot slot-armor"
+            title={sheet.inventory.find((i) => i.equipmentSlot === 'armor')?.name ?? 'Доспех'}
+          >
+            <ItemArt
+              item={sheet.inventory.find((i) => i.equipmentSlot === 'armor')}
+              icon={sheet.inventory.some((i) => i.equipmentSlot === 'armor') ? undefined : 7}
+            />
             <SelectField
               disabled={busy}
               label="Доспех"
@@ -282,8 +341,8 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
               ))}
             </SelectField>
           </div>
-          <div className="gear__slot">
-            <Icon name="sword" size="large" />
+          <div className="gear__slot slot-main" title={held?.name ?? 'Выбрать оружие'}>
+            <ItemArt item={held} icon={held ? undefined : 6} />
             <SelectField
               disabled={busy}
               label="Основная рука"
@@ -306,6 +365,7 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
           {held?.grip === 'versatile' && (
             <SelectField
               disabled={busy}
+              className="grip"
               label="Хват"
               value={equipped.twoHands ? 'two' : 'one'}
               onChange={(event) => {
@@ -321,8 +381,14 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
               <option value="two">Двумя руками · снять щит</option>
             </SelectField>
           )}
-          <div className="gear__slot">
-            <Icon name="sword" size="large" />
+          <div
+            className="gear__slot slot-other"
+            title={sheet.inventory.find((i) => i.offHandHeld)?.name ?? 'Выбрать оружие'}
+          >
+            <ItemArt
+              item={sheet.inventory.find((i) => i.offHandHeld)}
+              icon={sheet.inventory.find((i) => i.offHandHeld) ? undefined : 6}
+            />
             <SelectField
               disabled={busy}
               label="Вторая рука"
@@ -343,8 +409,8 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
                 ))}
             </SelectField>
           </div>
-          <div className="gear__slot">
-            <Icon name="shield" size="large" />
+          <div className="gear__slot slot-shield" title={shield?.name ?? 'Щит'}>
+            <ItemArt item={shield} icon={18} />
             <SelectField
               disabled={busy}
               label="Щит"
@@ -364,15 +430,8 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
               ))}
             </SelectField>
           </div>
-          <p className="caption">
-            {shield
-              ? 'Щит надет.'
-              : held?.usingTwoHands
-                ? 'Обе руки заняты. Чтобы взять щит, освободите руку.'
-                : 'Щит не используется.'}
-          </p>
         </div>
-        <p aria-live="polite">
+        <p className="gear-main" aria-live="polite">
           {main
             ? `${main.name} · атака ${signed(main.attackBonus.total)} · урон ${main.damage?.text ?? '—'}`
             : 'В руке нет оружия'}
@@ -446,10 +505,8 @@ function Gear({ loaded }: { loaded: CharacterResponse }) {
             <span>Есть несохранённые изменения</span>
           </div>
         )}
-        <p className="caption">Возврат к листу без сохранения отменяет изменения.</p>
       </section>
       <section className="gear__pack">
-        <span className="eyebrow">Снаряжение персонажа</span>
         <Backpack
           equip={equip}
           sheet={sheet}

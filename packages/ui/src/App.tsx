@@ -23,6 +23,7 @@ import './theme/tokens.css';
 import './theme/base.css';
 import './theme/components.css';
 import './theme/screens.css';
+import './theme/night.css';
 
 export interface AppProps {
   /** Возвращает адрес встроенного сервера. Окно получает его от главного процесса. */

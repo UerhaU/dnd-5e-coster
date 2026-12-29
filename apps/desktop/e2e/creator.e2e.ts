@@ -333,21 +333,25 @@ test('воин: все 13 шагов с портретом, черновик в 
   await expect(second).toHaveValue('purchase:0:0');
   await window.getByRole('button', { name: 'Автоподбор' }).click();
   const knives = window.getByRole('button', { name: /Кинжал × 2.*Покупка/ });
-  await knives.click();
+  const showItem = async (button: typeof knives) => {
+    await button.click();
+    await window.getByRole('button', { name: 'Подробнее', exact: true }).click();
+  };
+  await showItem(knives);
   await shop.getByText('Описание из справочника').click();
   await expect(shop.getByText(/Кинжал · 2 зм/)).toBeVisible();
   await shop.getByRole('button', { name: 'Отделить' }).click();
   const single = window.getByRole('button', { name: /Кинжал.*Покупка/ });
   await expect(single).toHaveCount(2);
-  await single.last().click();
+  await showItem(single.last());
   await shop.getByLabel('Название в инвентаре').fill('Лунное жало');
   await shop.getByRole('button', { name: 'Переименовать' }).click();
   const moon = window.getByRole('button', { name: /Лунное жало.*Покупка/ });
-  await moon.click();
+  await showItem(moon);
   await shop.getByLabel('Где хранить').selectOption({ index: 1 });
   await shop.getByRole('button', { name: 'Положить внутрь' }).click();
   await expect(moon).toContainText('Внутри');
-  await moon.click();
+  await showItem(moon);
   await shop.getByRole('button', { name: 'В быстрый доступ' }).click();
   const quick = window
     .getByRole('group', { name: 'Быстрый доступ' })
@@ -366,7 +370,7 @@ test('воин: все 13 шагов с портретом, черновик в 
   await shop.getByLabel('Оценка за штуку').fill('100');
   await snapshot(window, 'treasure');
   await shop.getByRole('button', { name: 'Добавить', exact: true }).click();
-  await window.getByRole('button', { name: /Лунная печать.*Хранитель/ }).click();
+  await showItem(window.getByRole('button', { name: /Лунная печать.*Хранитель/ }));
   await expect(shop.getByRole('button', { name: 'Выбросить', exact: true })).toBeDisabled();
   await shop.getByRole('button', { name: 'Закрыть', exact: true }).last().click();
   await expect(wallet).toHaveText(after);

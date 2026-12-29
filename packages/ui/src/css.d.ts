@@ -2,6 +2,11 @@
 declare module '*.css';
 
 // Картинки темы: Vite кладёт файл в сборку и возвращает его адрес.
+declare module '*.png' {
+  const url: string;
+  export default url;
+}
+
 declare module '*.webp' {
   const url: string;
   export default url;

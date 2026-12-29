@@ -12,7 +12,7 @@ import { useApi } from '../api/api-context';
 import { costText, weightText } from '../catalog/item-format';
 import { Button } from '../components/Button';
 import { SearchField, SelectField, TextField } from '../components/Fields';
-import { Icon } from '../components/Icon';
+import { ItemArt } from './ItemArt';
 import { Modal } from '../components/Overlays';
 import { TextBlocks } from '../components/TextBlocks';
 import { abilityName, signed } from './sheet-format';
@@ -481,6 +481,7 @@ export function Backpack({
   busy: boolean;
 }) {
   const [query, search] = useState('');
+  const [focus, inspect] = useState('');
   const [opened, open] = useState<string | null>(null);
   const { inventory, coins } = sheet;
   const [treasures, showTreasure] = useState(false);
@@ -497,6 +498,12 @@ export function Backpack({
   if (sort === 'name') visible.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   if (sort === 'weight')
     visible.sort((a, b) => (b.weightLb ?? -1) * b.quantity - (a.weightLb ?? -1) * a.quantity);
+  const current =
+    visible.find((i) => i.stackId === focus) ??
+    visible.find((i) => i.isPrimaryAttack) ??
+    visible[0];
+  const slot = current?.slotType;
+  const attack = sheet.attacks.find((a) => a.stackId === current?.stackId);
   const selected = inventory.find((i) => i.stackId === opened);
   const close = () => open(null);
   const commit = (a: InventoryAction) => {
@@ -510,8 +517,121 @@ export function Backpack({
   };
   return (
     <>
+      <div className="pack-title">
+        <h2>Рюкзак</h2>
+        <span title={sheet.weight.unknownWeightItems ? 'Вес части вещей неизвестен' : 'Общий вес'}>
+          ⚖ {sheet.weight.total.total} / {sheet.weight.capacity.total} фн.
+          {sheet.weight.unknownWeightItems ? '*' : ''}
+        </span>
+        <span data-testid="wallet">
+          <ItemArt icon={24} />
+          {walletLabel(coins)}
+        </span>
+      </div>
+      <div className="pack-tools">
+        <SearchField
+          label="Найти предмет"
+          value={query}
+          onChange={search}
+          placeholder="Название предмета…"
+        />
+        <div className="gear__actions">
+          <SelectField label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="">По получению</option>
+            <option value="name">По названию</option>
+            <option value="weight">Сначала тяжёлые</option>
+          </SelectField>
+          {bags.length > 0 && (
+            <SelectField
+              label="Содержимое"
+              value={selectedBag}
+              onChange={(e) => setWhere(e.target.value)}
+            >
+              <option value="">Все вещи</option>
+              {bags.map((i) => (
+                <option key={i.stackId} value={i.stackId}>
+                  {i.name} · {i.storage?.weightLb} из {i.storage?.limitLb} фн.
+                </option>
+              ))}
+            </SelectField>
+          )}
+        </div>
+      </div>
+      <div className="pack-grid">
+        {visible.map((i) => (
+          <button
+            type="button"
+            className="pack-cell"
+            key={i.stackId}
+            title={i.name + ' · ' + i.source + ' · Нажмите для выбора, дважды для подробностей'}
+            aria-pressed={i === current}
+            disabled={busy}
+            onClick={() => inspect(i.stackId)}
+            onDoubleClick={() => open(i.stackId)}
+          >
+            <ItemArt item={i} />
+            <span className="pack-reader">
+              {i.name}
+              {i.quantity > 1 ? ' × ' + i.quantity : ''}{' '}
+              {i.containerId && 'Внутри · ' + bags.find((b) => b.stackId === i.containerId)?.name}{' '}
+              {i.source}
+            </span>
+            {i.quantity > 1 && <b aria-hidden>{i.quantity}</b>}
+            {(i.location === 'held' || i.location === 'equipped') && <small aria-hidden>◆</small>}
+          </button>
+        ))}
+        {Array.from({ length: Math.max(0, 28 - visible.length) }, (_, i) => (
+          <span className="pack-cell" key={i} />
+        ))}
+      </div>
+      {current ? (
+        <section className="pack-detail">
+          <ItemArt item={current} />
+          <div>
+            <h2>{current.name}</h2>
+            <em>
+              {current.treasure ? treasureLabel(current.treasure) : current.source} ·{' '}
+              {weightText(current.weightLb === null ? null : current.weightLb * current.quantity)}
+            </em>
+            <p>
+              {attack
+                ? `Атака ${signed(attack.attackBonus.total)} · Урон ${attack.damage?.text ?? '—'}`
+                : current.containerId
+                  ? 'Внутри · ' + bags.find((b) => b.stackId === current.containerId)?.name
+                  : (current.treasure?.description ??
+                    (current.storage
+                      ? 'Вместимость · ' + current.storage.limitLb + ' фн.'
+                      : 'Количество · ' + current.quantity))}
+            </p>
+            <div className="gear__actions">
+              {slot && (
+                <Button
+                  variant="primary"
+                  disabled={busy}
+                  onClick={() =>
+                    equip(
+                      current,
+                      current.offHandHeld && !current.isPrimaryAttack ? 'off_hand' : slot,
+                    )
+                  }
+                >
+                  {current.location === 'inventory'
+                    ? 'Экипировать'
+                    : current.isPrimaryAttack && current.offHandHeld
+                      ? 'Снять с основной руки'
+                      : 'Снять'}
+                </Button>
+              )}
+              <Button disabled={busy} onClick={() => open(current.stackId)}>
+                Подробнее
+              </Button>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <p>Предметов не найдено</p>
+      )}
       <div className="gear__actions">
-        <h2>Инвентарь</h2>
         <Button disabled={busy} icon="coins" onClick={() => open('shop')}>
           Купить
         </Button>
@@ -519,7 +639,6 @@ export function Backpack({
           Добавить ценность
         </Button>
         <Button
-          variant={treasures ? 'primary' : 'quiet'}
           aria-pressed={treasures}
           onClick={() => {
             showTreasure(!treasures);
@@ -527,15 +646,12 @@ export function Backpack({
             search('');
           }}
         >
-          {treasures ? 'Показать все вещи' : 'Ценности и сокровища'}
+          {treasures ? 'Все вещи' : 'Ценности и сокровища'}
         </Button>
       </div>
-      <p data-testid="wallet">
-        Кошелёк · <strong>{walletLabel(coins)}</strong>
-      </p>
       {inventory.some((i) => i.pinned) && (
         <div className="gear__actions" aria-label="Быстрый доступ" role="group">
-          <span>Под рукой</span>
+          Под рукой{' '}
           {inventory
             .filter((i) => i.pinned)
             .map((i) => (
@@ -545,80 +661,6 @@ export function Backpack({
             ))}
         </div>
       )}
-      <SearchField
-        label="Найти предмет"
-        value={query}
-        onChange={search}
-        placeholder="Название предмета…"
-      />
-      <div className="gear__actions">
-        <SelectField label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="">По получению</option>
-          <option value="name">По названию</option>
-          <option value="weight">Сначала тяжёлые</option>
-        </SelectField>
-        {bags.length > 0 && (
-          <SelectField
-            label="Содержимое"
-            value={selectedBag}
-            onChange={(e) => setWhere(e.target.value)}
-          >
-            <option value="">Все вещи</option>
-            {bags.map((i) => (
-              <option key={i.stackId} value={i.stackId}>
-                {i.name} · {i.storage?.weightLb} из {i.storage?.limitLb} фн.
-              </option>
-            ))}
-          </SelectField>
-        )}
-      </div>
-      <ul className="gear__items">
-        {visible.map((i) => (
-          <li key={i.stackId}>
-            <Icon
-              name={
-                i.slotType === 'armor'
-                  ? 'armor'
-                  : i.slotType === 'main_hand'
-                    ? 'sword'
-                    : i.slotType === 'shield'
-                      ? 'shield'
-                      : 'backpack'
-              }
-            />
-            <button
-              type="button"
-              className="gear-item"
-              disabled={busy}
-              onClick={() => open(i.stackId)}
-            >
-              <strong>
-                {i.name}
-                {i.quantity > 1 ? ` × ${i.quantity}` : ''}
-              </strong>
-              <span className="caption">
-                {i.containerId &&
-                  `Внутри · ${bags.find((b) => b.stackId === i.containerId)?.name} · `}
-                {i.treasure && treasureLabel(i.treasure) + ' · '}
-                {i.source}
-              </span>
-            </button>
-            <span>
-              {i.offHandHeld
-                ? i.isPrimaryAttack
-                  ? 'Обе руки'
-                  : 'Вторая рука'
-                : i.location === 'held'
-                  ? 'В руке'
-                  : i.location === 'equipped'
-                    ? 'Надето'
-                    : ''}
-            </span>
-            <span>{weightText(i.weightLb === null ? null : i.weightLb * i.quantity)}</span>
-          </li>
-        ))}
-      </ul>
-      {!visible.length && <p>Предметов не найдено</p>}
       {opened === 'treasure' && <TreasureDialog close={close} apply={commit} />}
       {opened === 'shop' && (
         <Purchase

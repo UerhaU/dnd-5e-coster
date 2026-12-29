@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useApi } from '../api/api-context';
 import { Icon, type IconName } from '../components/Icon';
 import { describeHealth } from '../health-status';
-import engraving from '../theme/images/menu-engraving.webp';
+import camp from '../theme/images/camp.png';
 
 // Главное меню (Р33, макет design/d1/01-menu.html). Работают «Мои персонажи» (этап 4.1)
 // и «Справочник», остальные пункты видны, но неактивны.
@@ -56,7 +56,7 @@ export function MainMenu() {
 
   return (
     <main className="menu-screen">
-      <img className="menu-screen__art" src={engraving} alt="" />
+      <img className="menu-screen__art" src={camp} alt="" />
       <div className="menu-screen__panel">
         <h1 className="menu-screen__title">Костёр</h1>
         <p className="menu-screen__edition">

@@ -29,6 +29,7 @@ export const characterDetailsSchema = z.strictObject({
   age: text(40),
   height: text(40),
   weight: text(40),
+  artwork: z.enum(['forest', 'ranger']).optional(),
   appearance: text(4000),
   traits: text(4000),
   ideals: text(4000),
