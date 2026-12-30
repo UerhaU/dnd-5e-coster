@@ -2,7 +2,10 @@ import path from 'node:path';
 import { openUserDb } from '@koster/db';
 import { createServer, listenLocal } from '@koster/server';
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
-import { IPC_GET_SERVER_URL } from '../shared/ipc';
+import { IPC_GET_SERVER_URL, IPC_TABLETOP } from '../shared/ipc';
+import { existsSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
+import { buildTable } from './tabletop/object';
 import { openProgramCatalog } from './catalog';
 import { createLogger } from './log';
 import { originOf } from './origin';
@@ -98,6 +101,27 @@ async function start(paths: PortablePaths, log: (message: string) => void): Prom
   const window = new BrowserWindow(
     createWindowOptions(path.join(__dirname, '../preload/index.js')),
   );
+  ipcMain.handle(IPC_TABLETOP, async (event, input: unknown) => {
+    if (
+      event.senderFrame !== window.webContents.mainFrame ||
+      originOf(event.senderFrame.url) !== rendererOrigin
+    )
+      throw new Error('Запрос не из окна программы');
+    const json = await buildTable(serverUrl, input);
+    const docs = app.getPath('documents');
+    const saved = path.join(docs, 'My Games', 'Tabletop Simulator', 'Saves', 'Saved Objects');
+    const folder = existsSync(saved) ? saved : docs;
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const { canceled, filePath } = await dialog.showSaveDialog(window, {
+      title: 'Новый предмет для Tabletop Simulator',
+      defaultPath: path.join(folder, 'Koster-' + stamp + '.json'),
+      filters: [{ name: 'Предмет Tabletop Simulator', extensions: ['json'] }],
+    });
+    if (canceled || !filePath) return null;
+    if (path.extname(filePath).toLowerCase() !== '.json') throw new Error('Нужен файл .json');
+    await writeFile(filePath, json, { flag: 'wx' });
+    return filePath;
+  });
   lockDownWebContents(window.webContents, rendererOrigin, (url) => {
     void shell.openExternal(url);
   });

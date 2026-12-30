@@ -1,4 +1,5 @@
-import { createApiClient, REFERENCE_LIST_CATEGORIES } from '@koster/shared';
+import { createApiClient, REFERENCE_LIST_CATEGORIES, type TableExport } from '@koster/shared';
+import { Tabletop, TableContext } from './screens/Tabletop';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router';
@@ -28,12 +29,14 @@ import './theme/night.css';
 export interface AppProps {
   /** Возвращает адрес встроенного сервера. Окно получает его от главного процесса. */
   getServerUrl: () => Promise<string>;
+  exportTable: TableExport;
 }
 
 // Адреса экранов — после `#`: окно открыто как app://koster/index.html (Р44),
 // и обновление страницы не должно искать на диске файл `/reference`.
 const router = createHashRouter([
   { path: '/', element: <MainMenu /> },
+  { path: '/tabletop', element: <Tabletop /> },
   {
     // Справочник: общая раскладка — поиск по всему справочнику и категории слева.
     element: <ReferenceLayout />,
@@ -60,7 +63,7 @@ const router = createHashRouter([
 ]);
 
 /** Приложение: общий клиент API, TanStack Query и роутер. Стиль «Гравюра» (Р86, Р87). */
-export function App({ getServerUrl }: AppProps) {
+export function App({ getServerUrl, exportTable }: AppProps) {
   const [client] = useState(() => createApiClient(getServerUrl));
   const [queryClient] = useState(
     () =>
@@ -73,7 +76,9 @@ export function App({ getServerUrl }: AppProps) {
   return (
     <ApiProvider client={client}>
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={router} />
+        <TableContext.Provider value={exportTable}>
+          <RouterProvider router={router} />
+        </TableContext.Provider>
       </QueryClientProvider>
     </ApiProvider>
   );

@@ -9,6 +9,6 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <App getServerUrl={window.koster.getServerUrl} />
+    <App getServerUrl={window.koster.getServerUrl} exportTable={window.koster.exportTable} />
   </StrictMode>,
 );

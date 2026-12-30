@@ -5,8 +5,6 @@ import { Icon, type IconName } from '../components/Icon';
 import { describeHealth } from '../health-status';
 import camp from '../theme/images/camp.png';
 
-// Главное меню (Р33, макет design/d1/01-menu.html). Работают «Мои персонажи» (этап 4.1)
-// и «Справочник», остальные пункты видны, но неактивны.
 interface MenuItem {
   label: string;
   icon: IconName;
@@ -14,7 +12,7 @@ interface MenuItem {
 }
 
 const MAIN_ITEMS: MenuItem[] = [
-  { label: 'Подключиться к игре', icon: 'flame' },
+  { label: 'Tabletop Simulator', icon: 'flame', to: '/tabletop' },
   { label: 'Мои персонажи', icon: 'person', to: '/characters' },
   { label: 'Мои кампании', icon: 'map' },
   { label: 'Справочник', icon: 'book', to: '/reference' },
