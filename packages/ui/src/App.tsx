@@ -1,5 +1,6 @@
 import { createApiClient, REFERENCE_LIST_CATEGORIES, type TableExport } from '@koster/shared';
 import { Tabletop, TableContext } from './screens/Tabletop';
+import { LocalBattle } from './screens/LocalBattle';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router';
@@ -37,6 +38,7 @@ export interface AppProps {
 const router = createHashRouter([
   { path: '/', element: <MainMenu /> },
   { path: '/tabletop', element: <Tabletop /> },
+  { path: '/battle', element: <LocalBattle /> },
   {
     // Справочник: общая раскладка — поиск по всему справочнику и категории слева.
     element: <ReferenceLayout />,

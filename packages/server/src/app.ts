@@ -5,6 +5,7 @@ import { registerErrorHandling } from './errors';
 import { registerCatalogRoutes } from './routes/catalog';
 import { registerCharacterRoutes } from './routes/characters';
 import { registerHealthRoute } from './routes/health';
+import { registerBattleRoutes } from './routes/battle';
 
 export interface ServerOptions {
   appVersion: string;
@@ -32,6 +33,7 @@ export function createServer(options: ServerOptions): FastifyInstance {
     catalog: options.catalog,
   });
   registerCatalogRoutes(server, options.catalog);
+  registerBattleRoutes(server, options.userDb ?? null, options.catalog);
   registerCharacterRoutes(server, {
     catalog: options.catalog,
     userDb: options.userDb ?? null,

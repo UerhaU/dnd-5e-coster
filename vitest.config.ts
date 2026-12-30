@@ -6,5 +6,7 @@ export default defineConfig({
     environment: 'node',
     // Тесты с SQLite и сборкой каталога под общей нагрузкой иногда дольше 5 с.
     testTimeout: 20_000,
+    // Подготовка временной базы каталога в beforeAll тоже выполняется под нагрузкой.
+    hookTimeout: 20_000,
   },
 });

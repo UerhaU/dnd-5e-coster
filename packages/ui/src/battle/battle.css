@@ -1,0 +1,544 @@
+.battle-screen .screen__body {
+  background:
+    linear-gradient(#080e13c9, #080d12fa),
+    url('../theme/images/forest.png') center 53% / cover;
+}
+.save-label {
+  color: var(--color-success);
+  font-size: 15px;
+}
+.initiative {
+  max-width: 680px;
+  margin: 6vh auto;
+  padding: 32px;
+  background: #0b141aed;
+  border: 1px solid var(--color-border-strong);
+  text-align: center;
+}
+.initiative h1 {
+  font: 36px var(--font-heading);
+  margin: 0;
+  color: #f8cc85;
+}
+.init-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 118px 38px 35px 35px;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #6b543b;
+}
+.init-row b {
+  font: 26px var(--font-heading);
+  color: #ffc380;
+}
+.init-row > button,
+.lineup button,
+.action-row button,
+.arena-log button {
+  cursor: pointer;
+  background: #162127;
+  color: var(--color-ink);
+  border: 1px solid #536069;
+  font: inherit;
+  padding: 6px;
+}
+.init-row > button:disabled,
+.arena button:disabled:not(.battle-grid button) {
+  cursor: default;
+  opacity: 0.5;
+}
+.initiative > .button {
+  margin-top: 20px;
+  min-width: 220px;
+}
+.battle-face {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  border: 2px solid #97c3ce;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #000b;
+  overflow: hidden;
+  background: radial-gradient(#415d6a, #0c161b);
+  color: #d3dfe4;
+}
+.battle-face.elf-face {
+  background: url('../theme/images/arania.png') 50% 12% /180% auto;
+}
+.battle-face.foe-face {
+  color: #fcc394;
+  background: radial-gradient(#77392b, #1a0809);
+  border-color: #ed8e63;
+}
+.battle-face.mage-face {
+  background: radial-gradient(#473470, #170b24);
+  color: #e4c7ff;
+  border-color: #ad90df;
+}
+.battle-face > .icon,
+.battle-face img {
+  width: 78%;
+  height: auto;
+  max-height: 100%;
+}
+.battle-face img {
+  width: 100%;
+  object-fit: cover;
+}
+.arena {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(210px, 19fr) minmax(490px, 62fr) minmax(225px, 21fr);
+  grid-template-areas: 'line line line' 'active field target' 'actions actions log';
+  grid-template-rows: auto minmax(398px, 1fr) clamp(162px, 23vh, 242px);
+  gap: 10px;
+  width: min(100%, 1820px);
+  padding: 10px 1.4vw 14px;
+  min-height: 100%;
+  margin: auto;
+  font-size: clamp(15px, 1.15vw, 19px);
+}
+.arena h2,
+.arena h3,
+.arena p {
+  margin: 0;
+}
+.arena h2 {
+  color: #ffe0ac;
+  font: clamp(21px, 1.75vw, 29px)/1.1 var(--font-heading);
+  overflow-wrap: anywhere;
+}
+.arena h3 {
+  font: 16px var(--font-body);
+  letter-spacing: 1.6px;
+  color: #cdb388;
+  text-transform: uppercase;
+}
+.lineup {
+  grid-area: line;
+  display: flex;
+  gap: 7px;
+  overflow: auto;
+  align-items: center;
+  padding: 1px;
+  justify-content: safe center;
+}
+.lineup button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 160px;
+  max-width: 240px;
+  padding: 6px 12px;
+  text-align: left;
+  background: #10181ce6;
+  border-color: #48565e;
+}
+.lineup button .battle-face {
+  flex: 0 0 42px;
+  width: 42px;
+}
+.lineup button span:not(.battle-face) {
+  min-width: 0;
+}
+.lineup b,
+.lineup small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lineup small,
+.action-row small,
+.arena .effects,
+.arena .spell-pool,
+.field-hint {
+  font: 15px/1.26 var(--font-body);
+  color: #bdcacf;
+}
+.lineup i {
+  margin-left: auto;
+  font: 23px var(--font-heading);
+  color: #e4bb83;
+}
+.lineup-dense button {
+  min-width: 104px;
+  padding: 6px;
+  gap: 4px;
+}
+.lineup-dense button .battle-face {
+  display: none;
+}
+.lineup-dense i {
+  font-size: 17px;
+}
+.lineup-dense b,
+.lineup-dense small {
+  font-size: 14px;
+}
+.lineup button[aria-pressed='true']:not([aria-current]) {
+  border-color: #b08b5b;
+}
+.lineup button[aria-current],
+.action-row button[aria-pressed='true'] {
+  border-color: #e4b372;
+  background: linear-gradient(#493622, #251b13);
+  box-shadow: inset 0 0 0 2px #1c1511;
+}
+.lineup button:hover:enabled,
+.action-row button:hover:enabled,
+.init-row button:hover:enabled {
+  border-color: #f5ca85;
+  filter: brightness(1.3);
+}
+.arena-panel {
+  padding: clamp(12px, 1vw, 20px);
+  background: #0b1318ed;
+  border: 1px solid #775d3d;
+  box-shadow: 0 4px 12px #02050866;
+  min-width: 0;
+}
+.acting,
+.focus {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.acting {
+  grid-area: active;
+}
+.focus {
+  grid-area: target;
+}
+.focus-name {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.focus-name .battle-face {
+  flex: 0 0 clamp(44px, 4vw, 82px);
+  width: clamp(44px, 4vw, 82px);
+}
+.focus-name > div {
+  min-width: 0;
+}
+.focus-name > div > span {
+  display: block;
+  font-size: 0.95em;
+  color: #d4cbba;
+  margin-top: 3px;
+}
+.arena meter {
+  width: 100%;
+  height: 13px;
+  border: none;
+  display: block;
+}
+.arena meter::-webkit-meter-bar {
+  height: 7px;
+  background: #452626;
+  border: 0;
+  border-radius: 0;
+}
+.arena meter::-webkit-meter-optimum-value {
+  background: linear-gradient(90deg, #973424, #ef7359);
+}
+.acting dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px;
+  padding: 0;
+  margin: 3px 0;
+}
+.acting dt {
+  color: #bfced1;
+}
+.acting dd {
+  margin: 0;
+  text-align: right;
+}
+.arena-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: auto;
+}
+.arena-tools .button {
+  padding: 6px;
+  min-width: 0;
+}
+.arena-tools .button:last-child,
+.arena-tools .button:nth-last-child(n + 4) {
+  grid-column: 1/-1;
+}
+.arena .spell-pool {
+  color: #9ed4e4;
+}
+.field-box {
+  grid-area: field;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: 6px;
+  background: #080e11aa;
+}
+.battle-grid {
+  display: grid;
+  width: min(100%, max(620px, calc((100vh - 366px) * 1.6667)));
+  aspect-ratio: 15/9;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  border: 1px solid #af9063;
+  background:
+    linear-gradient(#06122255, #0a1a1e99),
+    url('../theme/images/forest.png') center 74% / cover;
+  box-shadow: inset 0 0 50px #081017;
+}
+.battle-grid button {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #f6e2ae19;
+  cursor: pointer;
+  background: transparent;
+}
+.battle-grid button:disabled {
+  cursor: default;
+}
+.battle-grid button.reachable {
+  background: #54828926;
+  border-color: #afd8da33;
+}
+.battle-grid button.route {
+  background: #d7ba7855;
+}
+.battle-grid button:hover:enabled {
+  border-color: #ffe8b5;
+  background: #ffbc5b55;
+}
+.battle-grid button.current .battle-face {
+  outline: 2px solid #f4c578;
+  box-shadow: 0 0 18px #f4c578;
+}
+.battle-grid button.aimed:before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px dashed #ffe49a;
+  border-radius: 50%;
+  z-index: 1;
+}
+.battle-grid .battle-face {
+  width: 90%;
+  margin: auto;
+}
+.battle-grid .down .battle-face {
+  filter: grayscale(1);
+}
+.battle-grid .token-number {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  border-radius: 50%;
+  background: #151312;
+  color: #fff4d8;
+  width: 17px;
+  font-size: 12px;
+  line-height: 17px;
+  z-index: 2;
+}
+.battle-grid meter {
+  position: absolute;
+  width: 82%;
+  left: 9%;
+  bottom: -3px;
+  z-index: 2;
+  height: 6px;
+}
+.battle-grid meter::-webkit-meter-bar {
+  height: 4px;
+}
+.hit-forecast {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 4px;
+  color: #d4c8b9;
+}
+.hit-forecast strong {
+  color: #ffdc95;
+  font: clamp(32px, 3vw, 54px)/1.1 var(--font-heading);
+}
+.hit-forecast small {
+  font-size: 0.96em;
+}
+.situations {
+  display: flex;
+  gap: 5px;
+}
+.focus select {
+  background: #182228;
+  padding: 6px 3px;
+  color: var(--color-ink);
+  border: 1px solid #726249;
+  font: 15px var(--font-body);
+  min-width: 0;
+  width: 100%;
+}
+.focus > .button {
+  width: 100%;
+  min-height: 38px;
+}
+.arena-actions {
+  grid-area: actions;
+  display: flex;
+  flex-direction: column;
+}
+.action-heading {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 1px solid #7d613d;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.action-heading span {
+  color: #e2c394;
+}
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-y: auto;
+  align-content: flex-start;
+}
+.action-row button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  max-width: 100%;
+  padding: 2px 8px;
+  background: linear-gradient(#1b2b32, #121c21);
+}
+.action-row small {
+  display: block;
+  font-size: 13px;
+}
+.action-row .icon {
+  color: #efc484;
+  flex: none;
+}
+.action-row span {
+  overflow-wrap: anywhere;
+}
+.arena-log {
+  grid-area: log;
+  overflow: auto;
+  font-size: 14px;
+}
+.arena-log button {
+  width: 100%;
+  color: #e3ba81;
+  background: #10191d;
+  position: sticky;
+  top: 0;
+  padding: 3px;
+}
+.arena-log ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.arena-log li {
+  border-bottom: 1px solid #e8ba6a26;
+  line-height: 1.26;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+.arena-log li:first-child {
+  color: #ffdda1;
+}
+.arena-log.open {
+  position: absolute;
+  inset: 10% 2% 2% auto;
+  width: min(90%, 490px);
+  z-index: 4;
+  font-size: 17px;
+  background: #0e161b;
+  box-shadow: 0 0 0 100vw #02040788;
+  grid-area: auto;
+}
+@media (max-width: 1000px) {
+  .arena {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: 'line line' 'field field' 'active target' 'actions actions' 'log log';
+  }
+  .battle-grid {
+    max-width: 610px;
+  }
+  .action-row {
+    max-height: 170px;
+  }
+  .arena-log {
+    max-height: 240px;
+  }
+  .arena-log.open {
+    max-height: none;
+    position: fixed;
+    top: 90px;
+  }
+  .battle-screen .toolbar__path,
+  .save-label {
+    display: none;
+  }
+}
+@media (max-height: 740px) and (min-width: 1001px) {
+  .arena {
+    grid-template-rows: auto minmax(350px, 1fr) 158px;
+  }
+  .focus,
+  .acting {
+    gap: 6px;
+  }
+  .battle-grid {
+    width: min(100%, max(510px, calc((100vh - 340px) * 1.6667)));
+  }
+  .arena-panel {
+    padding: 9px;
+  }
+  .lineup button .battle-face {
+    width: 33px;
+    flex-basis: 33px;
+  }
+}
+@media (max-height: 820px) and (min-width: 1001px) {
+  .arena-actions {
+    padding: 9px 13px;
+  }
+  .action-heading {
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+  }
+  .action-row button {
+    line-height: 1.15;
+  }
+  .action-row .icon {
+    width: 30px;
+    height: 30px;
+  }
+  .focus,
+  .acting {
+    gap: 7px;
+  }
+}

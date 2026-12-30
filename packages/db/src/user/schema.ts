@@ -65,3 +65,12 @@ export const portraits = sqliteTable(
 );
 
 export type PortraitRow = typeof portraits.$inferSelect;
+
+/** Последние шаги локальной тренировки. Ревизия растёт и при отмене. */
+export const battleSteps = sqliteTable('battle_steps', {
+  revision: integer('revision').primaryKey(),
+  requestId: text('request_id').notNull().unique(),
+  command: text('command').notNull(),
+  state: text('state').notNull(),
+  undo: integer('undo'),
+});

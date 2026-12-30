@@ -4,7 +4,7 @@ import type { EngineResult } from '@koster/rules';
 import combat from './combat.lua?raw';
 import panel from './panel.lua?raw';
 import controller from './controller.lua?raw';
-import { roster } from './roster';
+import { roster } from '@koster/rules';
 
 const base =
   'https://raw.githubusercontent.com/UerhaU/dnd-5e-coster/codex/level-up/design/tabletop/';

@@ -23,7 +23,9 @@ test('жетон Tabletop Simulator с героем и противниками 
     await app.evaluate(({ dialog }, dest) => {
       dialog.showSaveDialog = async () => ({ canceled: false, filePath: dest });
     }, file);
-    await window.getByRole('link', { name: 'Tabletop Simulator' }).click();
+    await window.getByRole('link', { name: 'Локальный бой' }).click();
+    await window.getByText('Как устроена тренировка').click();
+    await window.getByRole('link', { name: /экспериментальный экспорт/ }).click();
     await window.getByRole('checkbox', { name: /Лира/ }).uncheck();
     const save = window.getByRole('button', { name: 'Сохранить жетон' });
     await expect(save).toBeDisabled();

@@ -1,4 +1,5 @@
-import { parseDice, type CharacterSheet, type SheetSpell } from '@koster/rules';
+import { parseDice } from '../compute/dice.ts';
+import type { CharacterSheet, SheetSpell } from '../model/sheet.ts';
 import type { TableRequest } from '@koster/shared';
 
 // Никогда не включаем в сценарий текст из листа как код, разметку или ссылки.
@@ -9,10 +10,10 @@ function label(value: string) {
       .join('') || 'Без имени'
   );
 }
-interface Action {
+export interface BattleAction {
   name: string;
   icon: string;
-  kind: 'attack' | 'heal' | 'missile' | 'manual' | 'save';
+  kind: 'attack' | 'heal' | 'missile' | 'manual' | 'save' | 'shield';
   save?: 'dex' | 'con';
   dc?: number;
   hit: number;
@@ -28,8 +29,31 @@ interface Action {
   once?: boolean;
   free?: boolean;
   upcast?: boolean;
+  effect?: 'slow' | 'guide' | 'faith';
+  bonusSpell?: boolean;
+  spent?: boolean;
+  loading?: boolean;
 }
-function spellAction(s: SheetSpell, sheet: CharacterSheet): Action {
+type Action = BattleAction;
+export interface Combatant {
+  name: string;
+  hp: number;
+  max: number;
+  ac: number;
+  initiative: number;
+  dex: number;
+  con: number;
+  attacks: number;
+  actions: BattleAction[];
+  enemy?: boolean;
+  slots?: number[];
+  pact?: { count: number; level: number } | undefined;
+  ammo?: Record<string, number>;
+  resist?: string[];
+  immune?: string[];
+  weak?: string[];
+}
+function spellAction(s: SheetSpell, sheet: CharacterSheet, local: boolean): Action {
   const source = sheet.spellcasting.find((c) => c.key === s.sourceKey);
   const mod = source?.ability ? sheet.abilities[source.ability].modifier : 0;
   const base: Action = {
@@ -46,6 +70,53 @@ function spellAction(s: SheetSpell, sheet: CharacterSheet): Action {
     once: s.mode === 'oncePerRest',
     free: s.level === 0 || s.mode === 'atWill' || s.mode === 'oncePerRest',
   };
+  if (local) {
+    if (s.spellId === 'spell:shield') return { ...base, kind: 'shield', icon: 'shield' };
+    if (s.spellId === 'spell:healing-word' && source?.ability)
+      return {
+        ...base,
+        kind: 'heal',
+        icon: 'heart',
+        range: 60,
+        count: 1,
+        sides: 4,
+        bonus: mod,
+        upcast: true,
+        bonusSpell: true,
+      };
+    if (s.spellId === 'spell:shield-of-faith')
+      return {
+        ...base,
+        kind: 'heal',
+        icon: 'shield',
+        range: 60,
+        effect: 'faith',
+        bonusSpell: true,
+      };
+    if (s.spellId === 'spell:guiding-bolt' && source?.attackBonus)
+      return {
+        ...base,
+        kind: 'attack',
+        icon: 'radiant',
+        range: 120,
+        count: 4,
+        sides: 6,
+        type: 'radiant',
+        effect: 'guide',
+        upcast: true,
+      };
+    if (s.spellId === 'spell:ray-of-frost' && source?.attackBonus)
+      return {
+        ...base,
+        kind: 'attack',
+        icon: 'cold',
+        range: 60,
+        count: 1 + [5, 11, 17].filter((n) => sheet.level >= n).length,
+        sides: 8,
+        type: 'cold',
+        effect: 'slow',
+      };
+  }
   if (s.spellId === 'spell:magic-missile')
     return {
       ...base,
@@ -110,7 +181,7 @@ function spellAction(s: SheetSpell, sheet: CharacterSheet): Action {
   return base;
 }
 
-export function fromSheet(s: CharacterSheet) {
+export function fromSheet(s: CharacterSheet, local = false) {
   const actions: Action[] = [];
   const ammo: Record<string, number> = {};
   // Два одинаковых клинка могут лежать в одной стопке и давать одну запись Attack.
@@ -139,6 +210,7 @@ export function fromSheet(s: CharacterSheet) {
       offhand,
     };
     if (a.ammunition) {
+      if (local && a.itemId.includes('crossbow')) action.loading = true;
       action.ammo = label(a.ammunition.name);
       ammo[action.ammo] = a.ammunition.quantity;
     }
@@ -161,7 +233,7 @@ export function fromSheet(s: CharacterSheet) {
     const key = spell.sourceKey + '/' + spell.spellId;
     if (spell.mode === 'spellbook' || seen.has(key)) continue;
     seen.add(key);
-    actions.push(spellAction(spell, s));
+    actions.push(spellAction(spell, s, local));
   }
   const attacks = Math.max(
     1,
@@ -192,8 +264,8 @@ export function fromSheet(s: CharacterSheet) {
     weak: s.vulnerabilities.map((x) => x.value),
   };
 }
-export function roster(request: TableRequest, sheets: CharacterSheet[]) {
-  const units: object[] = sheets.map(fromSheet);
+export function roster(request: TableRequest, sheets: CharacterSheet[], local = false) {
+  const units: Combatant[] = sheets.map((s) => fromSheet(s, local));
   if (request.sample)
     units.push({
       name: 'Лира',

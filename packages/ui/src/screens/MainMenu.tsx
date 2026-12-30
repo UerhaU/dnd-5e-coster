@@ -12,7 +12,7 @@ interface MenuItem {
 }
 
 const MAIN_ITEMS: MenuItem[] = [
-  { label: 'Tabletop Simulator', icon: 'flame', to: '/tabletop' },
+  { label: 'Локальный бой', icon: 'flame', to: '/battle' },
   { label: 'Мои персонажи', icon: 'person', to: '/characters' },
   { label: 'Мои кампании', icon: 'map' },
   { label: 'Справочник', icon: 'book', to: '/reference' },

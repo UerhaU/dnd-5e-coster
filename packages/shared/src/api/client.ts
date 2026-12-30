@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import { battleResponseSchema, type BattleRequest, type BattleResponse } from './battle.ts';
 import { healthResponseSchema, type HealthResponse } from '../health.ts';
 import {
   catalogSearchResponseSchema,
@@ -65,6 +66,8 @@ export class ApiError extends Error {
 }
 
 export interface ApiClient {
+  battle(): Promise<BattleResponse>;
+  play(request: BattleRequest): Promise<BattleResponse>;
   health(): Promise<HealthResponse>;
   categories(): Promise<CategoriesResponse>;
   spells(params: SpellListParams): Promise<SpellListResponse>;
@@ -166,6 +169,8 @@ export function createApiClient(
 
   return {
     health: () => get('/api/health', healthResponseSchema),
+    battle: () => get('/api/battle', battleResponseSchema),
+    play: (request) => send('POST', '/api/battle', battleResponseSchema, request),
     categories: () => get('/api/catalog/categories', categoriesResponseSchema),
     spells: (params) => get(`/api/catalog/spell${toQueryString(params)}`, spellListResponseSchema),
     spellFacets: () => get('/api/catalog/spell/facets', spellFacetsResponseSchema),

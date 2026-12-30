@@ -15,6 +15,13 @@
       "when": 1794997090766,
       "tag": "0001_g3_portrait_details",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798654896274,
+      "tag": "0002_local_battle",
+      "breakpoints": true
     }
   ]
 }

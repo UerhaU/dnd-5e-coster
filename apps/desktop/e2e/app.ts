@@ -39,7 +39,13 @@ export async function launchBuiltApp(): Promise<RunningApp> {
     folder,
     close: async () => {
       await app.close();
-      fs.rmSync(folder, { recursive: true, force: true });
+      // На Windows после выхода Electron процессы GPU ещё могут держать файлы сборки.
+      await fs.promises.rm(folder, {
+        recursive: true,
+        force: true,
+        maxRetries: 8,
+        retryDelay: 200,
+      });
     },
   };
 }

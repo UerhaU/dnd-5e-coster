@@ -28,6 +28,18 @@ const fields = [
 ] as const;
 
 export function Tabletop() {
+  return <FightSetup />;
+}
+export function FightSetup({
+  local,
+}: {
+  local?: {
+    start: (party: TableRequest) => void;
+    busy: boolean;
+    resume?: () => void;
+    error: string;
+  };
+}) {
   const api = useApi();
   const save = useContext(TableContext);
   const query = useQuery({
@@ -62,13 +74,22 @@ export function Tabletop() {
   const count = plan.heroes.length + Number(plan.sample);
   return (
     <Screen
-      toolbar={<Toolbar back={{ to: '/', label: 'Главное меню' }} path={['Tabletop Simulator']} />}
+      toolbar={
+        <Toolbar
+          back={{ to: '/', label: 'Главное меню' }}
+          path={[local ? 'Локальный бой' : 'Tabletop Simulator']}
+        />
+      }
     >
       <main className="table-kit">
         <header>
           <span>КОСТЁР / 5e 2014</span>
           <h1>Подготовка боя</h1>
-          <p>Один жетон для всего стола. Карту и фигурки выбираете в Tabletop Simulator.</p>
+          <p>
+            {local
+              ? 'Тренировка на этом компьютере. Броски и ходы сохраняются автоматически.'
+              : 'Один жетон для всего стола. Карту и фигурки выбираете в Tabletop Simulator.'}
+          </p>
         </header>
         <div className="table-grid">
           <div>
@@ -200,74 +221,126 @@ export function Tabletop() {
               </Button>
             </section>
           </div>
-          <aside>
-            <h2>За игровым столом</h2>
-            <ol>
-              <li>
-                Сохраните жетон в <b>Saved Objects</b>. «Костёр» затем можно закрыть.
-              </li>
-              <li>
-                Откройте стол в Tabletop Simulator. В меню <b>Objects → Saved Objects</b> найдите
-                Koster и перетащите на стол.
-              </li>
-              <li>
-                Выделите фигурку для каждого участника, нажимая «Связать». Проверьте размер клетки и
-                бросьте инициативу.
-              </li>
-            </ol>
-            <p>
-              Общий доступ к именам и боевым данным получат все за столом. Изменения хранятся в
-              сохранении стола, обратно в листы не попадают.
-            </p>
-            <label className="party-member">
-              <input
-                type="checkbox"
-                checked={plan.images}
-                onChange={() => patch({ images: !plan.images })}
-              />
-              Загрузить значки с GitHub в игре
-            </label>
-            <Button
-              variant="primary"
-              loading={write.isPending}
-              disabledReason={
-                !tableRequestSchema.safeParse(plan).success
-                  ? count < 1 || count > 6
-                    ? 'Выберите от одного до шести героев'
-                    : 'Проверьте имена и числа противников'
-                  : undefined
-              }
-              onClick={() => write.mutate(plan)}
-            >
-              Сохранить жетон
-            </Button>
-            {write.data && (
-              <p role="status">
-                Жетон сохранён
-                <br />
-                {write.data}
-              </p>
-            )}
-            {write.isError && (
-              <p role="alert">
-                Не удалось сохранить. Проверьте листы героев и выберите новое имя файла в доступной
-                папке.
-              </p>
-            )}
-            <details>
-              <summary>Что считается автоматически</summary>
+          {local ? (
+            <aside>
+              <h2>Лесная поляна</h2>
               <p>
-                Атаки оружием, Огненный снаряд, Священное пламя, Ядовитые брызги, Волшебная стрела в
-                одну цель, Нанесение ран и Лечение ран. Для остальных заклинаний можно отметить
-                расход ячейки. Их эффекты и время применения проверяет ведущий. Урон и лечение
-                вручную можно внести через правый щелчок по жетону.
+                Управляйте обеими сторонами. Сначала бросьте инициативу, затем подтвердите порядок
+                ходов. При равных результатах можно выбрать, кто начнёт.
               </p>
               <p>
-                Расстояние считается по квадратной сетке. Стены, высоту, укрытия, реакции и особые
-                свойства существ учитывает ведущий. Участники с нулём ОЗ пропускают ход.
+                Для первого боя оставьте Лиру и налётчика. Экипировка и ресурсы в исходном листе
+                останутся без изменений.
               </p>
-            </details>
-          </aside>
+              <p>
+                Выбрано героев · {count} Противников · {plan.enemies.length}
+              </p>
+              {local.resume && <p>Новый бой заменит текущее сохранение после подтверждения.</p>}
+              <Button
+                style={{ marginTop: 18 }}
+                variant="primary"
+                loading={local.busy}
+                disabledReason={
+                  !tableRequestSchema.safeParse(plan).success
+                    ? count < 1 || count > 6
+                      ? 'Выберите от одного до шести героев'
+                      : 'Проверьте характеристики и имена противников'
+                    : undefined
+                }
+                onClick={() => local.start({ ...plan, images: false })}
+              >
+                Бросить инициативу
+              </Button>
+              {local.resume && (
+                <Button onClick={local.resume} disabled={local.busy}>
+                  Вернуться к бою
+                </Button>
+              )}
+              {local.error && <p role="alert">{local.error}</p>}
+              <details>
+                <summary>Как устроена тренировка</summary>
+                <p>
+                  Открытое поле, 5 футов в клетке. Без стен и препятствий. Движение, атаки, реакции,
+                  предметы в руках и поддержанные заклинания рассчитываются по правилам 2014 года.
+                  Недоступные эффекты помечены в бою.
+                </p>
+                <p>
+                  Отдельно сохранён{' '}
+                  <Link to="/tabletop">экспериментальный экспорт в Tabletop Simulator</Link>. Для
+                  игры здесь он не нужен.
+                </p>
+              </details>
+            </aside>
+          ) : (
+            <aside>
+              <h2>За игровым столом</h2>
+              <ol>
+                <li>
+                  Сохраните жетон в <b>Saved Objects</b>. «Костёр» затем можно закрыть.
+                </li>
+                <li>
+                  Откройте стол в Tabletop Simulator. В меню <b>Objects → Saved Objects</b> найдите
+                  Koster и перетащите на стол.
+                </li>
+                <li>
+                  Выделите фигурку для каждого участника, нажимая «Связать». Проверьте размер клетки
+                  и бросьте инициативу.
+                </li>
+              </ol>
+              <p>
+                Общий доступ к именам и боевым данным получат все за столом. Изменения хранятся в
+                сохранении стола, обратно в листы не попадают.
+              </p>
+              <label className="party-member">
+                <input
+                  type="checkbox"
+                  checked={plan.images}
+                  onChange={() => patch({ images: !plan.images })}
+                />
+                Загрузить значки с GitHub в игре
+              </label>
+              <Button
+                variant="primary"
+                loading={write.isPending}
+                disabledReason={
+                  !tableRequestSchema.safeParse(plan).success
+                    ? count < 1 || count > 6
+                      ? 'Выберите от одного до шести героев'
+                      : 'Проверьте имена и числа противников'
+                    : undefined
+                }
+                onClick={() => write.mutate(plan)}
+              >
+                Сохранить жетон
+              </Button>
+              {write.data && (
+                <p role="status">
+                  Жетон сохранён
+                  <br />
+                  {write.data}
+                </p>
+              )}
+              {write.isError && (
+                <p role="alert">
+                  Не удалось сохранить. Проверьте листы героев и выберите новое имя файла в
+                  доступной папке.
+                </p>
+              )}
+              <details>
+                <summary>Что считается автоматически</summary>
+                <p>
+                  Атаки оружием, Огненный снаряд, Священное пламя, Ядовитые брызги, Волшебная стрела
+                  в одну цель, Нанесение ран и Лечение ран. Для остальных заклинаний можно отметить
+                  расход ячейки. Их эффекты и время применения проверяет ведущий. Урон и лечение
+                  вручную можно внести через правый щелчок по жетону.
+                </p>
+                <p>
+                  Расстояние считается по квадратной сетке. Стены, высоту, укрытия, реакции и особые
+                  свойства существ учитывает ведущий. Участники с нулём ОЗ пропускают ход.
+                </p>
+              </details>
+            </aside>
+          )}
         </div>
       </main>
     </Screen>

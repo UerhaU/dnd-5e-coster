@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { sparringPartner, tableRequestSchema } from '@koster/shared';
 import { run } from '../../../../../packages/rules/src/fixtures/helpers';
 import { TIEFLING_WIZARD } from '../../../../../packages/rules/src/fixtures/characters';
-import { fromSheet, roster } from './roster';
+import { fromSheet, roster } from '@koster/rules';
 import { savedObject } from './object';
 import mock from './mock.lua?raw';
 

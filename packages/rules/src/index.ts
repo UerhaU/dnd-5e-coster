@@ -2,6 +2,8 @@
 
 /** Редакция правил, которую поддерживает программа. */
 export const RULES_EDITION = 'dnd5e-2014';
+export * from './battle/roster.ts';
+export * from './battle/encounter.ts';
 
 export * from './model/rule-grant.ts';
 export * from './model/choice.ts';
